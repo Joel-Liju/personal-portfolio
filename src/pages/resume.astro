@@ -10,7 +10,7 @@ const experience = [
     title: 'Independent Developer',
     details: 'Jul 2026 – Present (relocated to India)',
     bullets: [
-      'Designed and built the English/Arabic website for Topline, a UAE HVAC contractor, using Astro (toplinemep.ae).',
+      'Built the English and Arabic website for Topline, a UAE HVAC contractor, using Astro (toplinemep.ae).',
       'Built and maintain my portfolio site with project case studies (joellijujacob.com).',
     ],
   },
@@ -18,43 +18,43 @@ const experience = [
     title: 'Programmer Analyst — Niagara College (ESS)',
     details: 'Welland, ON · Jul 2023 – Jun 2026',
     bullets: [
-      'Built the Niagara Career Fair registration system in C#, Blazor (.NET 10) and SQL Server, with an organizer dashboard tracking registrations, attendance, food requests and fundraising.',
-      'Developed, debugged, and maintained automated reporting scripts for 4 departments (ITS, Enrolment, Finance, HR), cutting a manual reporting cycle of nearly 2 weeks down to a few minutes.',
-      'Architected a standardized CI/CD pipeline for the test environment, replacing a manual email-based approval chain that took 30 minutes to 2 days with one-click approvals, cutting staging deployment times to under 15 minutes.',
-      'Collaborated across business and tech teams to gather requirements and define clear acceptance criteria, consistently closing 20% more tickets per sprint than the team average.',
+      'Built an internal, recurring Career Fair registration system in C#, Blazor (.NET 10) and SQL Server, with APIs for vendor spot requests and an organizer dashboard for registrations, attendance, food requests and fundraising. Azure handled authentication; tests ran through Azure DevOps.',
+      'Developed and maintained reporting solutions for four departments (ITS, Enrolment, Finance and HR) using PeopleSoft, C#, Python and SQL as needed; reduced a manual reporting cycle from nearly two weeks to a few minutes.',
+      'Standardized the Azure DevOps CI/CD pipeline for the test environment, replacing email approvals that took 30 minutes to two days with one-click approvals and bringing staging deployments to under 15 minutes.',
+      'Worked with business and technical teams to define requirements and acceptance criteria; closed 20% more tickets per sprint than the team average.',
     ],
   },
   {
     title: 'Junior Developer (Co-op) — Digital Garage, MTO',
     details: 'St. Catharines, ON · May 2022 – Aug 2022',
     bullets: [
-      'Delivered full-stack features for an internal web application using C#, React, and SQL in an Agile team; refactored repeated logic into shared functions and split overbloated functions into focused components to improve maintainability across the site.',
-      'Prototyped an automated Azure-based virus-scanning API for the data-ingestion pipeline, mitigating vulnerabilities from uploaded documents.',
-      'Built a decentralized application prototype using Solidity and Truffle, evaluating blockchain ledger immutability for task-state management.',
-      'Researched QA testing by developing automated test scripts in Katalon.',
+      'Delivered full-stack features for an internal web application using C#, React and SQL; refactored repeated logic into shared functions and split oversized functions into focused components.',
+      'Prototyped an Azure-based virus-scanning API for the data-ingestion pipeline to scan uploaded documents.',
+      'Built a Solidity and Truffle decentralized-application prototype to evaluate blockchain immutability for task-state management.',
+      'Developed automated test scripts in Katalon while researching QA testing approaches.',
     ],
   },
   {
     title: 'Junior Technical Analyst (Co-op) — MTO',
     details: 'St. Catharines, ON · Jun 2020 – Aug 2020',
     bullets: [
-      'Optimized Azure cloud governance by analyzing, auditing, and restructuring tagging schemas across resource groups to map asset utilization.',
-      'Facilitated cross-functional meetings to present technical findings, securing stakeholder consensus to decommission redundant cloud resources.',
-      'Audited and eliminated unneeded infrastructure, reducing Azure subscription costs by 38% in the primary environment and 18% in the secondary.',
+      'Audited Azure resource groups and restructured tagging schemas to map asset utilization.',
+      'Presented findings to cross-functional stakeholders, securing agreement to decommission redundant cloud resources.',
+      'Eliminated unneeded infrastructure, reducing Azure subscription costs by 38% in the primary environment and 18% in the secondary.',
     ],
   },
 ];
 
 const projects = [
   {
-    title: 'Capstone — CI/CD Microservice Deployment (Apr 2022)',
+    title: 'COSC4P02 Python Application Integration (2022)',
     description:
-      'Automated CI/CD pipelines with Docker and GitHub Actions to containerize and deploy microservices to Heroku, minimizing environment drift; built data-cleaning workflows turning unstructured campus/event data into standardized, AI-ready datasets; ran system-integration testing across git workflows for stable releases.',
+      'Built supporting backend functionality and infrastructure around a separately developed AI backend, connected application services to the frontend, and automated deployment. Built a Python chess API in Docker that accepts frontend moves and validates legal moves.',
   },
   {
-    title: 'Document Reconstruction Engine — Genetic Algorithm (Mar 2020)',
+    title: 'Spoken Digit Recognition and Recipe Scraper',
     description:
-      'Designed a structural reconstruction system using genetic algorithms to solve shredded-document reordering; compared three crossover models (Order, PMX, Alternative Position) in Python (Pandas) and Java, with quantitative analysis synthesized into a technical whitepaper.',
+      'Prepared 33,000 audio recordings, trained a Python CNN, tracked the dataset and model with DVC, and contributed to the Python UI. Created a Python scraper that extracts recipe information from available microdata and lets users download recipes.',
   },
 ];
 
@@ -62,12 +62,12 @@ const leadership = [
   {
     title: 'Computer Science Club President (2020–2021)',
     description:
-      'led coordination between club executives and external stakeholders to plan, scope, and deploy hybrid workshops; managed end-to-end event lifecycles and scaled a recurring workshop framework delivering technical training to a diverse student body.',
+      'coordinated club executives and external stakeholders to plan hybrid workshops and deliver technical training.',
   },
   {
     title: 'International Collegiate Programming Contest (2021)',
     description:
-      'analyzed complex logic problems in a high-pressure team setting, designing optimized algorithmic solutions under strict runtime and data constraints.',
+      'collaborated on algorithmic problems under runtime and data constraints.',
   },
 ];
 
@@ -75,12 +75,12 @@ const additionalExperience = [
   {
     title: 'Drop-in Tutor, Brock University (2022–2023)',
     description:
-      'translated complex CS concepts into accessible lessons for a diverse student body; designed and delivered a structured C++ curriculum covering foundational object-oriented programming and system logic.',
+      'designed and taught a C++ curriculum covering object-oriented programming and system logic.',
   },
   {
     title: "Crew / Team Lead, McDonald's (2019–2023)",
     description:
-      'led kitchen operations and cross-functional teams under high-pressure conditions; awarded Employee of the Year.',
+      'led kitchen operations and cross-functional teams; awarded Employee of the Year.',
   },
 ];
 
@@ -88,12 +88,12 @@ const volunteerWork = [
   {
     title: 'Church Volunteer, St. Catharines (2019–2026)',
     description:
-      'run graphics, lighting, and audio for weekly services; assist with setup and teardown of the sanctuary; lead a weekly young-adults scripture group.',
+      'operated graphics, lighting and audio for weekly services and led a weekly young-adults group.',
   },
   {
     title: 'Canada Games 2022 Niagara (Aug 2022)',
     description:
-      'provided tech support resolving technical issues during events, and served as a food provisioner coordinating meals for volunteers.',
+      'provided event technical support and coordinated meal distribution for volunteers.',
   },
 ];
 
@@ -153,12 +153,14 @@ const resumeSections = [
         <div class="max-w-2xl">
           <p class="text-signal mb-4 font-mono text-xs tracking-[0.2em] uppercase">Resume</p>
           <h1 class="font-display text-ink text-4xl font-medium sm:text-6xl">{SITE.name}</h1>
-          <p class="text-signal mt-2 font-display text-xl sm:text-2xl">Software Engineer</p>
+          <p class="text-signal mt-2 font-display text-xl sm:text-2xl">Software Engineer — .NET Backend and Full Stack</p>
           <p class="text-ink-soft mt-6 max-w-2xl leading-relaxed">
-            Software Engineer with 3 years of experience building backend and full-stack systems,
-            including C#/.NET applications on ASP.NET Core (Blazor) with SQL Server. Cut staging
-            deployment time to under 15 minutes with a standardized CI/CD pipeline and automated
-            reporting for 4 departments. Immediate joiner, open to relocation across India.
+            Software engineer with 3 years of experience building backend and full-stack
+            applications with C#, .NET, Blazor and SQL Server. Built APIs and internal systems,
+            automated reporting for four departments, and standardized Azure DevOps deployment
+            workflows that brought staging deployments under 15 minutes. Also brings hands-on
+            Python project experience in backend integration, model training, APIs and web
+            scraping. Immediate joiner, open to relocation across India.
           </p>
         </div>
         <div class="flex shrink-0 flex-wrap gap-3">
@@ -241,7 +243,7 @@ const resumeSections = [
     </section>
 
     <section id="resume-projects" tabindex="-1" class="mt-14">
-      <SectionHeading eyebrow="Academic Projects" />
+      <SectionHeading eyebrow="Selected Python Projects" />
       <div class="grid gap-4 md:grid-cols-2">
         {projects.map((project) => (
           <article class="border-line bg-surface rounded-2xl border p-5 sm:p-7">
