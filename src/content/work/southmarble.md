@@ -1,6 +1,6 @@
 ---
 title: South Marble
-summary: I designed this catalogue to make it easier for customers to browse countertop options and contact the owner about a project.
+summary: I designed and built a catalogue site so customers could browse marble countertop options and contact the owner about their project.
 role: Lead Software Engineer
 date: 2026-05-10
 tags: [UI Design, Astro, Business Solution, Cloudflare]
@@ -9,6 +9,14 @@ featured: false
 draft: false
 ---
 
-This is aimed to be a website that was created, so that, clients can simply see a brochure, or the catalog of options for marble that is available as a counter tops for kitchens and sinks. In addition to that, a contact us page was created used Whatsapp link, to make the clients have an easy way of connecting with the owner of the company, and indicate what is needed, or if a quick quote is needed for their homes.
+> **Preview only:** this site never went into production, because the client didn't have the resources to see it through. It was close to finished, so the link above goes to the preview I deployed on Cloudflare.
 
-This never ended up being in production, as the end users didn't have the resources to see it to finish, but figured I will still showcase it, as it was pretty close to being done.
+## The problem
+
+South Marble sells marble for kitchen countertops and sinks. They needed a brochure-style site where customers could browse the options available and easily get in touch about their own home.
+
+## What I built
+
+- **Catalogue:** I designed and built the site in Astro, so customers can browse the marble options like a catalogue.
+- **Contact:** a contact page that uses a WhatsApp link, so customers can message the owner directly with what they need or ask for a quick quote.
+- **Hosting:** the preview is deployed on Cloudflare.
