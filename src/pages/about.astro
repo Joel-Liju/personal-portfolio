@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/Button.astro';
 import Skills from '@/components/Skills.astro';
+import TiltPortrait from '@/components/TiltPortrait.astro';
 import { SITE } from '@/site.config';
 ---
 
@@ -42,15 +43,17 @@ import { SITE } from '@/site.config';
         </div>
       </div>
 
-      <img
-        src="/Me.jpeg"
-        alt="Joel wearing a blue suit outdoors"
-        class="border-line aspect-[4/5] w-full rounded-2xl border object-cover object-center shadow-lg md:mt-1"
-        width="727"
-        height="1024"
-        loading="lazy"
-        decoding="async"
-      />
+      <TiltPortrait class="w-full md:mt-1" radius="rounded-2xl">
+        <img
+          src="/Me.jpeg"
+          alt="Joel wearing a blue suit outdoors"
+          class="border-line block aspect-[4/5] w-full rounded-2xl border object-cover object-center shadow-lg"
+          width="727"
+          height="1024"
+          loading="lazy"
+          decoding="async"
+        />
+      </TiltPortrait>
     </div>
 
     <Skills class="mt-10" />

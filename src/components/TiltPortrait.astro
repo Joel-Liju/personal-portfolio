@@ -1,0 +1,173 @@
+---
+/**
+ * Wraps an image so it tilts gently toward the mouse pointer, with a soft
+ * moving highlight for depth. No library: a few lines of CSS and JS.
+ * The effect is off for touch/coarse pointers and prefers-reduced-motion,
+ * where the image simply sits still.
+ */
+interface Props {
+  /** Classes for the outer wrapper (layout, size, entry animation). */
+  class?: string;
+  /** Border-radius class matching the image, so the highlight lines up. */
+  radius?: string;
+  /** Maximum tilt in degrees. */
+  maxTilt?: number;
+}
+
+const { class: className = '', radius = 'rounded-2xl', maxTilt = 7 } = Astro.props;
+---
+
+<div class:list={['tilt-portrait', className]} data-tilt data-max-tilt={maxTilt}>
+  <div class="tilt-portrait__layer relative">
+    <slot />
+    <span class:list={['tilt-portrait__glare', radius]} aria-hidden="true"></span>
+  </div>
+</div>
+
+<style>
+  .tilt-portrait {
+    perspective: 900px;
+  }
+
+  .tilt-portrait__layer {
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))
+      scale(var(--tilt-scale, 1));
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .tilt-portrait__glare {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--glare-opacity, 0);
+    background: radial-gradient(
+      circle at var(--glare-x, 50%) var(--glare-y, 50%),
+      rgb(255 255 255 / 0.28),
+      transparent 60%
+    );
+    mix-blend-mode: soft-light;
+  }
+</style>
+
+<script>
+  const ACTIVE_QUERY = '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
+  const EASE = 0.12; // fraction of remaining distance covered per frame
+  const REACH = 300; // px: tilt reaches ~75% of max this far from the image centre, then levels off
+
+  type TiltState = {
+    el: HTMLElement;
+    layer: HTMLElement;
+    max: number;
+    current: { x: number; y: number; s: number; g: number };
+    target: { x: number; y: number; s: number; g: number };
+  };
+
+  let states: TiltState[] = [];
+  let frame = 0;
+  let pointer: { x: number; y: number } | null = null;
+  let controller: AbortController | undefined;
+
+  function setTargets() {
+    for (const state of states) {
+      if (!pointer) {
+        state.target = { x: 0, y: 0, s: 1, g: 0 };
+        continue;
+      }
+      const rect = state.el.getBoundingClientRect();
+      const dx = pointer.x - (rect.left + rect.width / 2);
+      const dy = pointer.y - (rect.top + rect.height / 2);
+      const nx = Math.tanh(dx / REACH);
+      const ny = Math.tanh(dy / REACH);
+      const over =
+        pointer.x >= rect.left && pointer.x <= rect.right && pointer.y >= rect.top && pointer.y <= rect.bottom;
+      state.target = {
+        // Turn toward the pointer: moving right rotates around Y, moving down tips the top back.
+        x: -ny * state.max,
+        y: nx * state.max,
+        s: over ? 1.02 : 1,
+        g: over ? 1 : 0.5,
+      };
+    }
+  }
+
+  function tick() {
+    let moving = false;
+    for (const state of states) {
+      const { current: c, target: t } = state;
+      for (const key of ['x', 'y', 's', 'g'] as const) {
+        const diff = t[key] - c[key];
+        if (Math.abs(diff) > 0.001) {
+          c[key] += diff * EASE;
+          moving = true;
+        } else {
+          c[key] = t[key];
+        }
+      }
+      const style = state.layer.style;
+      style.setProperty('--tilt-x', `${c.x.toFixed(3)}deg`);
+      style.setProperty('--tilt-y', `${c.y.toFixed(3)}deg`);
+      style.setProperty('--tilt-scale', c.s.toFixed(4));
+      style.setProperty('--glare-opacity', c.g.toFixed(3));
+      // Highlight sits opposite the tilt, like light catching a raised edge.
+      style.setProperty('--glare-x', `${50 + (c.y / state.max) * 40}%`);
+      style.setProperty('--glare-y', `${50 - (c.x / state.max) * 40}%`);
+    }
+    frame = moving ? requestAnimationFrame(tick) : 0;
+  }
+
+  function schedule() {
+    setTargets();
+    if (!frame) frame = requestAnimationFrame(tick);
+  }
+
+  function reset() {
+    pointer = null;
+    schedule();
+  }
+
+  function initTilt() {
+    controller?.abort();
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    pointer = null;
+    states = [];
+
+    const media = window.matchMedia(ACTIVE_QUERY);
+    const elements = document.querySelectorAll<HTMLElement>('[data-tilt]');
+    if (!elements.length) return;
+
+    controller = new AbortController();
+    const { signal } = controller;
+
+    // If the user turns on reduced motion (or plugs in a touch screen) mid-visit, settle and stop.
+    media.addEventListener('change', () => initTilt(), { signal });
+    if (!media.matches) {
+      elements.forEach((el) => el.querySelector<HTMLElement>('.tilt-portrait__layer')?.removeAttribute('style'));
+      return;
+    }
+
+    states = [...elements].flatMap((el) => {
+      const layer = el.querySelector<HTMLElement>('.tilt-portrait__layer');
+      if (!layer) return [];
+      const max = Number(el.dataset.maxTilt) || 7;
+      const zero = { x: 0, y: 0, s: 1, g: 0 };
+      return [{ el, layer, max, current: { ...zero }, target: { ...zero } }];
+    });
+
+    window.addEventListener(
+      'pointermove',
+      (event) => {
+        if (event.pointerType !== 'mouse') return;
+        pointer = { x: event.clientX, y: event.clientY };
+        schedule();
+      },
+      { signal, passive: true },
+    );
+    document.documentElement.addEventListener('pointerleave', reset, { signal });
+    window.addEventListener('blur', reset, { signal });
+    window.addEventListener('scroll', () => pointer && schedule(), { signal, passive: true });
+  }
+
+  document.addEventListener('astro:page-load', initTilt);
+</script>
