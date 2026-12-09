@@ -4,7 +4,6 @@ summary: This was my first project at Niagara College -> I rebuilt the golf tour
 role: Software Developer
 date: 2023-10-12
 tags: [Azure DevOps, SQL Server, .Net, Blazor]
-url: https://wcsvpw3web02.niagaracollege.ca/Forms/GolfClassic
 featured: true
 draft: false
 ---
