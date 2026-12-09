@@ -1,6 +1,6 @@
 ---
 title: Niagara College Golf
-summary: This was my first project at Niagara College -> I rebuilt the golf tournament registration site and designed the database behind it.
+summary: My first project at Niagara College. I rebuilt the golf tournament registration site in Blazor (.NET) and designed the SQL Server database behind it.
 role: Software Developer
 date: 2023-10-12
 tags: [Azure DevOps, SQL Server, .Net, Blazor]
@@ -8,15 +8,27 @@ featured: true
 draft: false
 ---
 
-Cleared technical debt within the company, as the original website was written in VB. I was tasked with recreating the website from scratch.
+> **No live link:** this form is hosted and run by [Niagara College](https://www.niagaracollege.ca/), not by me, and it is only open while golf tournament registration is running. Outside of that it shows a "not available" message, so I've described the project here instead of linking to it.
 
-This project was the first one I was tasked with, when I joined [Niagara College](https://www.niagaracollege.ca/), as they had a webform which was written in VB, however, it was very old and support was being dropped by Microsoft. 
-Thanks to that, I was able to practice my skills I learned in University. I created the database schema, and designed how every table connects to each other. Then using a Data layer, connected it back to the front end which was written in blazor (dot net). 
+## The problem
 
-This was an amazing learning experience, as then I was able to learn from all the mistakes I made from making that design. 
-Here are some of the lessons I learned. 
-1. Ensure that, each section only knows about what it needs, and uses only objects it have. 
-2. Define the responsibilities of each function, class, and layer, as if there is too much overlap, then code change can break everything. 
-3. Use javascript sparsely, otherwise, the entire process will become more confusing. (That is ensure that, processing is only done server side)
+This was the first project I was given when I joined Niagara College. The golf tournament registration form was an old web form written in VB, and Microsoft was dropping support for it. That left the college carrying technical debt on a form it relied on every year, so I was tasked with rebuilding the site from scratch.
 
-Overall, I am still proud of this project, but I have hence improved from this.
+## What I built
+
+- **Database:** I designed the SQL Server schema myself, including every table and how they relate to each other.
+- **Data layer:** I wrote a data layer between the database and the front end, so the UI never talks to the database directly.
+- **Front end:** I rebuilt the registration form in Blazor (.NET), keeping the processing on the server side instead of in JavaScript.
+- **Delivery:** the work was tracked and delivered through Azure DevOps.
+
+This was where I first put the skills I learned in university into practice on a real production system.
+
+## What I learned
+
+I made mistakes on this design, and learning from them is what made it such a valuable project. The lessons I took from it:
+
+1. Each part of the system should only know about what it needs, and only use the objects it owns.
+2. Define the responsibility of each function, class, and layer clearly. When they overlap too much, one code change can break everything.
+3. Use JavaScript sparingly and keep the processing on the server side, otherwise the whole flow becomes hard to follow.
+
+I'm still proud of this project, and I've grown a lot as an engineer since building it. I carried these lessons straight into my later work at the college, including the rewrite of the [Career Fair form](/work/niagaravendor).
