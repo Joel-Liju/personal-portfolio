@@ -5,6 +5,7 @@ import Button from '@/components/Button.astro';
 import WorkRow from '@/components/WorkRow.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import StatusPill from '../components/StatusPill.astro';
+import TiltPortrait from '@/components/TiltPortrait.astro';
 import { SITE } from '@/site.config';
 
 const allWork = await getCollection('work', ({ data }) => !data.draft);
@@ -36,15 +37,17 @@ const selected = [...featured, ...rest].slice(0, 5);
         </div>
       </div>
 
-      <img
-        src="/Me.jpeg"
-        alt="Joel wearing a blue suit outdoors"
-        class="hero-enter hero-portrait border-line mx-auto aspect-[4/5] w-full max-w-[19rem] rounded-[2rem] border object-cover object-center shadow-xl lg:rotate-2"
-        width="727"
-        height="1024"
-        fetchpriority="high"
-        decoding="async"
-      />
+      <TiltPortrait class="mx-auto w-full max-w-[19rem] lg:rotate-2" radius="rounded-[2rem]">
+        <img
+          src="/Me.jpeg"
+          alt="Joel wearing a blue suit outdoors"
+          class="hero-enter hero-portrait border-line block aspect-[4/5] w-full rounded-[2rem] border object-cover object-center shadow-xl"
+          width="727"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </TiltPortrait>
     </section>
 
     <section id="work" class="mx-auto max-w-5xl px-6 pb-20">
