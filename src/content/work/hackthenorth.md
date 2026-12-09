@@ -1,6 +1,6 @@
 ---
 title: Hack the North
-summary: My team built a Chrome extension to make long GitHub README files easier to navigate.
+summary: My team of four built a Chrome extension that adds a navigation bar to long GitHub README files.
 role: Coder
 date: 2023-3-23
 tags: [JavaScript, Open Source, Chrome Extension]
@@ -9,8 +9,12 @@ featured: false
 draft: false
 ---
 
-For the [Hack the North](https://hackthenorth.com/) competition, 4 of us collaborated on a Chrome extension which aimed to improve the usage of GitHub readmes. 
+## The problem
 
-As we struggled to navigate through the entire read me file, which sometimes is long and detailed, we decided to create a chrome extension which can create a navbar for quick navigation for the read me sections. 
+At the [Hack the North](https://hackthenorth.com/) hackathon, our team of four kept running into the same frustration: long, detailed GitHub README files are hard to get around.
 
-This idea was before GitHub implemented their own version of read me parser.
+## What we built
+
+We built a Chrome extension in JavaScript that reads a README and creates a navigation bar, so you can jump straight to any section.
+
+We built this before GitHub added its own README outline, so it solved a real gap at the time.

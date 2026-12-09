@@ -1,6 +1,6 @@
 ---
 title: Chess Game
-summary: I built a chess engine for a school project and learned firsthand how search depth and memory use shape performance.
+summary: I built a chess engine in Java with a friend for a class project, and learned firsthand how search depth and memory use shape performance.
 role: Software Developer
 date: 2020-12-23
 tags: [Java, AI, Java GUI]
@@ -8,9 +8,18 @@ featured: false
 draft: false
 ---
 
-As a project for my class, me and my friend, developed a chess engine using alpha beta pruning. We used coding patterns such as contracts, factories, and abstract data classes. To ensure a good structured solution was provided. This repo is kept private so that, students from Brock university cannot copy code for their own project.
+> **Private repository:** the code is kept private so that Brock University students can't copy it for their own projects.
+
+## What I built
+
+For a class project, a friend and I built a chess engine in Java with a Java GUI. The engine picks its moves with alpha-beta pruning, which cuts branches of the decision tree that can't change the result.
+
+To keep the solution well structured, we used design patterns such as contracts, factories, and abstract data types.
 
 ![Chess Game](./pictures/chess.png)
 
+## What I learned
 
-The biggest issue with this solution was that, it was memory hungry, and we couldn't really go beyond a certain level of depth for the decision tree, as we used a 2d array with all the piece information, and created a copy of that each time. It was slow and extremely heavy, and if next time I create this game again, I have learned a quite a few lessons from this adventure.
+The biggest weakness was memory. We stored the board as a 2D array holding every piece's information, and copied that whole array for each move we explored. That made the engine slow and heavy, and it capped how deep the decision tree could go.
+
+It taught me how much the choice of data structure decides what an algorithm can do. If I built this game again, how I represent and copy the board would be the first thing I'd change.

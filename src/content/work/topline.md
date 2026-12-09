@@ -1,6 +1,6 @@
 ---
 title: Topline
-summary: I built Topline’s website to help the team present its services and make it easier for potential clients to start a conversation.
+summary: I built Topline's website so the team can present its services and potential clients can easily start a conversation.
 role: Lead Software Engineer
 date: 2026-07-13
 tags: [UI Design, Astro, Business Solution]
@@ -9,7 +9,12 @@ featured: true
 draft: false
 ---
 
-This is a simple brochure website for the company based out of UAE called Topline. It is primarily going to be used to showcase the work done by the company, and have a point of reference for the different services offered. In addition to that, this website offers a way for the clients to get in contact with the company.
+## The problem
 
-**Result:** A simple website was created with Astro, and using AI, the template that was used was improved. In addition to that, used emailing services to be able to receive emails from clients. 
-Finally, integrated whatsapp business into the website, so that clients can access the business information via the whatsapp interface.
+Topline is a company based in the UAE. They needed a brochure website to showcase their work, act as a reference for the services they offer, and give clients a way to get in touch.
+
+## What I built
+
+- **Site:** I built it in Astro, starting from a template that I improved with the help of AI.
+- **Contact form:** I connected an email service so the team receives messages from clients directly.
+- **WhatsApp Business:** I integrated WhatsApp Business, so clients can see the company's information and reach the team through WhatsApp.

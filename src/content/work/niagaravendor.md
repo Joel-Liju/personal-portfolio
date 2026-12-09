@@ -1,17 +1,26 @@
 ---
 title: Niagara College Career Fair Form
-summary: I rebuilt the career fair registration experience and added a dashboard to help organizers track registrations, attendance, food requests, and fundraising.
+summary: I rebuilt the career fair registration site in .NET and added a dashboard so organizers can track registrations, attendance, food requests, and fundraising.
 role: Software Developer
 date: 2025-10-12
 tags: [Azure DevOps, SQL Server, .Net, Axe DevTools]
-url: https://wcsvpw3web02.niagaracollege.ca/VendorRegistration
 featured: true
 draft: false
 ---
-A project created for Niagara College when working with them, to provide a webform which can be used by companies to sign up for a career fair, where the company can hire prospects from the College. This is created so that, it is easy for the company to register for the fair, request food, or any other potential requirements that they have. 
 
-In addition to that, it gives the organizers of this event, the ability to see the statistics for the event and know how much money has been raised, how many companies have registered, how many individuals are coming to the event, what are the food that is required. Essentially giving the client a dashboard to view data regarding the event. 
+> **No live link:** this form is hosted and run by [Niagara College](https://www.niagaracollege.ca/), not by me, so I've described the project here instead of linking to it.
 
-This required a full rewrite, from dotnet to dotnet, as initially there was quite a lot of javascript, and a lot of requirements changed for this website. Therefore, a full rewrite was done, and added a new dashboard into it as well.
+## The problem
 
-It is now an integral part of the college's fund raising efforts.
+Niagara College runs a career fair where companies come to hire students and graduates. Companies needed a simple way to register for the fair and tell the college what they need, such as food. The existing form relied heavily on JavaScript, and a lot of the requirements had changed since it was built.
+
+## What I built
+
+- **Full rewrite:** I rebuilt the site from scratch, .NET to .NET, moving the logic out of JavaScript and onto the server.
+- **Registration:** companies can register for the fair and make their requests, like food, in one place.
+- **Organizer dashboard:** I added a new dashboard that shows how much money has been raised, how many companies have registered, how many people are attending, and what food is needed.
+- **Data and delivery:** the data lives in SQL Server, the work was delivered through Azure DevOps, and I used Axe DevTools to check accessibility.
+
+## The result
+
+The form is now an integral part of the college's fundraising efforts. Coming back to a rewrite after the [Golf project](/work/niagaragolf), I was able to apply what I had learned there about clear layers and keeping the processing on the server.
