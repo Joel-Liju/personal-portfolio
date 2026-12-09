@@ -4,7 +4,7 @@ summary: I built a chess engine for a school project and learned firsthand how s
 role: Software Developer
 date: 2020-12-23
 tags: [Java, AI, Java GUI]
-featured: true
+featured: false
 draft: false
 ---
 

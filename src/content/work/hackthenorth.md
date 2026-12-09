@@ -5,7 +5,7 @@ role: Coder
 date: 2023-3-23
 tags: [JavaScript, Open Source, Chrome Extension]
 repo: https://github.com/Joel-Liju/HackTheNorthProject
-featured: true
+featured: false
 draft: false
 ---
 

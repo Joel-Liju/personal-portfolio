@@ -11,7 +11,7 @@ const allWork = (await getCollection('work', ({ data }) => !data.draft)).sort(
 
 <BaseLayout
   title="Work"
-  description="Selected projects in product design and frontend engineering."
+  description="Backend and full-stack projects in .NET, SQL Server, Python and Astro."
 >
   <section class="mx-auto max-w-5xl px-6 pt-16 pb-24 sm:pt-24">
     <SectionHeading eyebrow="Projects" count={allWork.length} />

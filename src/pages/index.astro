@@ -22,17 +22,17 @@ const selected = [...featured, ...rest].slice(0, 5);
           <StatusPill />
         </p>
 
-        <h1 class="hero-enter hero-title font-display text-ink max-w-4xl text-6xl leading-none font-medium sm:text-8xl">
-          A <span class="tagline-wavy inline-block transition-transform duration-300 ease-out hover:-translate-y-1 hover:decoration-signal/80 underline decoration-signal decoration-wavy decoration-2 underline-offset-4 cursor-pointer"><a href="/work">problem-solver</a></span> and a <span class="tagline-dotted inline-block transition-all duration-300 ease-out hover:decoration-ink hover:tracking-wide underline decoration-ink/40 decoration-dotted decoration-2 underline-offset-4 cursor-pointer"><a href="/hobbies">chef</a></span>.
+        <h1 class="hero-enter hero-title font-display text-ink max-w-4xl text-5xl leading-none font-medium sm:text-7xl">
+          I build reliable backends in <span class="underline decoration-signal decoration-wavy decoration-2 underline-offset-4">.NET</span> and <span class="underline decoration-signal decoration-wavy decoration-2 underline-offset-4">Python</span>.
         </h1>
 
-        <p class="hero-enter hero-copy text-ink-soft mt-6 max-w-md">
-          {SITE.role}
+        <p class="hero-enter hero-copy text-ink-soft mt-6 max-w-lg">
+          {SITE.role} working in C#, Blazor, Python, SQL Server and Azure DevOps. I spent three years shipping internal systems at Niagara College. Open to full-time and contract roles, remote or with relocation.
         </p>
 
         <div class="hero-enter hero-actions mt-8 flex flex-wrap items-center gap-3">
-          <Button href="/work" variant="solid">View the work →</Button>
-          <Button href="/contact" variant="accent">Say hello ↗</Button>
+          <Button href="/resume" variant="solid">View resume →</Button>
+          <Button href="/contact" variant="accent">Contact me ↗</Button>
         </div>
       </div>
 
@@ -77,7 +77,7 @@ const selected = [...featured, ...rest].slice(0, 5);
         <SectionHeading eyebrow="About" />
       </div>
       <p data-reveal class="text-ink-soft max-w-xl">
-        I'm Joel Liju Jacob — a software engineer who sometimes wonders if he should have been a chef. I love to cook and I love to code; both are problem-solving, and I'm drawn to elegant solutions to complex ones. I write about both to clarify my thinking and share what I learn.
+        I'm Joel Liju Jacob — a software engineer who sometimes wonders if he should have been a <a href="/hobbies" class="text-signal hover:underline">chef</a>. I love to cook and I love to code; both are problem-solving, and I'm drawn to elegant solutions to complex ones. I write about both to clarify my thinking and share what I learn.
       </p>
       <a data-reveal href="/about" class="text-signal mt-4 inline-block font-mono text-xs hover:underline">
         More about how I work →
@@ -89,7 +89,7 @@ const selected = [...featured, ...rest].slice(0, 5);
         <SectionHeading eyebrow="Let's talk" />
       </div>
       <p data-reveal class="font-display text-ink max-w-lg text-2xl sm:text-3xl">
-        Looking for a software engineer? Let’s talk.
+        Hiring for a backend, full-stack or software engineering role? Let’s talk.
       </p>
       <a
         data-reveal
