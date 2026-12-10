@@ -57,7 +57,7 @@ const selected = [...featured, ...rest].slice(0, 5);
       <div>
         {selected.map((entry, index) => (
           <div data-reveal style={`--reveal-delay: ${Math.min(index, 3) * 70}ms`}>
-            <WorkRow entry={entry} />
+            <WorkRow entry={entry} number={index + 1} />
           </div>
         ))}
       </div>
