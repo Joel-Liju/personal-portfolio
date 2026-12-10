@@ -175,3 +175,30 @@ a:is(:hover, :focus-visible) > .ink-link,
       color var(--dur-fast) var(--ease-out);
   }
 }
+
+.section-rule {
+  position: relative;
+  padding-bottom: calc(0.75rem + 1px);
+}
+
+.section-rule::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready .section-rule::after {
+    transform: scaleX(0);
+    transition: transform var(--dur-slow) var(--ease-out) 100ms;
+  }
+
+  .motion-ready .section-rule.is-visible::after {
+    transform: scaleX(1);
+  }
+}
