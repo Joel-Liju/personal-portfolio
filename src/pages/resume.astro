@@ -148,7 +148,7 @@ const resumeSections = [
   description={`Resume for ${SITE.name}, Software Engineer.`}
 >
   <article class="resume-page mx-auto max-w-5xl px-6 pt-12 pb-24 sm:pt-20">
-    <header id="resume-overview" tabindex="-1" class="resume-intro border-line bg-surface rounded-3xl border p-6 shadow-sm sm:p-10">
+    <header id="resume-overview" tabindex="-1" class="resume-intro border-line bg-surface rounded-3xl border p-6 sm:p-10">
       <div class="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
         <div class="max-w-2xl">
           <p class="text-signal mb-4 font-mono text-xs tracking-[0.2em] uppercase">Resume</p>
@@ -367,10 +367,6 @@ const resumeSections = [
 </BaseLayout>
 
 <style>
-  .resume-intro {
-    background-image: linear-gradient(135deg, color-mix(in srgb, var(--color-signal) 7%, var(--color-surface)), var(--color-surface) 58%);
-  }
-
   .resume-section-rail {
     position: fixed;
     z-index: 20;
@@ -433,7 +429,7 @@ const resumeSections = [
 
   .resume-role {
     position: relative;
-    transition: border-color 180ms ease, box-shadow 180ms ease;
+    transition: border-color 180ms ease;
   }
 
   .resume-role:hover {
@@ -442,7 +438,6 @@ const resumeSections = [
 
   .resume-role-featured {
     border-left: 3px solid var(--color-signal);
-    box-shadow: 0 8px 28px color-mix(in srgb, var(--color-signal) 9%, transparent);
   }
 
   .resume-date {
@@ -457,12 +452,11 @@ const resumeSections = [
 
   .resume-credential {
     border-top: 2px solid color-mix(in srgb, var(--color-signal) 42%, var(--color-line));
-    transition: border-color 180ms ease, box-shadow 180ms ease;
+    transition: border-color 180ms ease;
   }
 
   .resume-credential:hover {
     border-color: color-mix(in srgb, var(--color-signal) 58%, var(--color-line));
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--color-signal) 8%, transparent);
   }
 
   .resume-credential-mark {
@@ -516,8 +510,6 @@ const resumeSections = [
       border-left: 3px solid var(--color-signal);
       border-radius: 0.875rem;
       background: color-mix(in srgb, var(--color-surface) 90%, var(--color-signal));
-      box-shadow: 0 10px 26px color-mix(in srgb, var(--color-ink) 12%, transparent);
-      backdrop-filter: blur(12px);
     }
 
     .resume-section-menu summary {
