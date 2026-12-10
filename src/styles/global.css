@@ -94,14 +94,6 @@
     outline-offset: 3px;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    body {
-      transition:
-        background-color 200ms ease,
-        color 200ms ease;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .motion-ready [data-reveal] {
       opacity: 1;
@@ -200,5 +192,24 @@ a:is(:hover, :focus-visible) > .ink-link,
 
   .motion-ready .section-rule.is-visible::after {
     transform: scaleX(1);
+  }
+}
+
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    fill var(--dur-base) var(--ease-out),
+    stroke var(--dur-base) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-switching,
+  html.theme-switching * {
+    transition: none;
   }
 }
