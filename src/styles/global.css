@@ -138,8 +138,8 @@
   background-image:
     linear-gradient(currentColor, currentColor),
     linear-gradient(
-      color-mix(in srgb, currentColor 60%, transparent),
-      color-mix(in srgb, currentColor 60%, transparent)
+      color-mix(in srgb, currentColor 80%, transparent),
+      color-mix(in srgb, currentColor 80%, transparent)
     );
   background-size: 0% 1px, var(--rest-w) 1px;
   -webkit-box-decoration-break: clone;

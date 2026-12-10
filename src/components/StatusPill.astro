@@ -45,8 +45,7 @@ const words = staticText.split(" ").map((word) => {
       const el = document.getElementById("status-live");
       if (!el) return;
       el.textContent = ` · ${temp != null ? temp + "°C · " : ""}${t}`;
-      el.style.transitionDelay = Math.max(0, 1300 - (performance.now() - t0)) + "ms";
-      requestAnimationFrame(() => el.classList.add("is-ready"));
+      setTimeout(() => el.classList.add("is-ready"), Math.max(0, 1300 - (performance.now() - t0)));
     }
 
     renderStatus(null);
