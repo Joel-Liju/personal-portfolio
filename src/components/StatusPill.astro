@@ -1,5 +1,5 @@
 ---
-// src/components/StatusPills.astro
+// src/components/StatusPill.astro
 interface Props {
   latitude?: number;
   longitude?: number;
@@ -15,91 +15,42 @@ const {
   locationName = "Kottayam, Kerala",
   statusText = "Open to new roles · remote or relocation"
 } = Astro.props;
+
+const staticText = `${statusText} — ${locationName}`;
+const total = staticText.length;
+let idx = 0;
+const words = staticText.split(" ").map((word) => {
+  const chars = [...word].map((c) => ({ c, delay: 300 + Math.round((idx++ * 1000) / total) }));
+  idx++; // the space after this word
+  return chars;
+});
 ---
 
-<div class="status-container">
-  <!-- Status Badge -->
-  <div class="pill glow-green">
-    <span class="pulsing-dot"></span>
-    <span class="label">ACTIVE:</span>
-    <span class="text">{statusText}</span>
-  </div>
-
-  <!-- Location & Weather Badge -->
-  <div class="pill glow-red">
-    <svg class="map-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-    </svg>
-    <span class="loc-label">[LOC]</span>
-    <span class="text">[{locationName}]</span>
-    <span class="weather-time" id="weather-timestamp">(Loading...)</span>
-  </div>
-</div>
+<p class="status-line">
+  <span class="sr-only">{staticText}</span>
+  <span aria-hidden="true">
+    <span class="dot"></span>{words.map((chars, i) => (<Fragment>{i > 0 && " "}<span class="w">{chars.map(({ c, delay }) => <span class="ch" style={`animation-delay:${delay}ms`}>{c}</span>)}</span></Fragment>))}<span class="caret"></span><span class="live" id="status-live"></span>
+  </span>
+</p>
 
 <script is:inline define:vars={{ latitude, longitude, timezone }}>
   const weatherCacheKey = `status-pill-weather-${latitude}-${longitude}`;
   const weatherCacheTtl = 10 * 60 * 1000;
 
-  function getWeatherEmoji(code) {
-  // Clear sky
-  if (code === 0) return "☀️";
-
-  // Mainly clear, partly cloudy, overcast
-  if (code >= 1 && code <= 3) {
-    if (code === 1) return "🌤️";
-    if (code === 2) return "⛅";
-    return "☁️";
-  }
-
-  // Fog & Depositing rime fog
-  if (code === 45 || code === 48) return "🌫️";
-
-  // Drizzle (Light, Moderate, Dense)
-  if (code >= 51 && code <= 55) return "🌧️";
-
-  // Freezing Drizzle
-  if (code === 56 || code === 57) return "🥶🌧️";
-
-  // Rain (Slight, Moderate, Heavy)
-  if (code >= 61 && code <= 65) return "🌧️";
-
-  // Freezing Rain
-  if (code === 66 || code === 67) return "🧊🌧️";
-
-  // Snow fall & Snow grains
-  if ((code >= 71 && code <= 75) || code === 77) return "🌨️";
-
-  // Rain showers
-  if (code >= 80 && code <= 82) return "🌦️";
-
-  // Snow showers
-  if (code === 85 || code === 86) return "🌨️";
-
-  // Thunderstorm
-  if (code === 95) return "🌩️";
-
-  // Thunderstorm with hail
-  if (code === 96 || code === 99) return "⛈️";
-
-  // Default fallback
-  return "🌡️";
-}
-  function renderStatus(temperature, weatherCode) {
-    const weatherEmoji = getWeatherEmoji(weatherCode);
-    const localTime = new Date().toLocaleTimeString("en-US", {
-      timeZone: timezone,
-      hour: "numeric",
-      minute: "2-digit",
-      hour12: true,
-    });
-    const target = document.getElementById("weather-timestamp");
-
-    if (target) {
-      target.innerText = `(${temperature}°C ${weatherEmoji}, ${localTime})`;
-    }
-  }
-
   async function updateStatus() {
+    const t0 = performance.now();
+
+    function renderStatus(temp) {
+      const t = new Date().toLocaleTimeString("en-US", { timeZone: timezone, hour: "numeric", minute: "2-digit", hour12: true });
+      const el = document.getElementById("status-live");
+      if (!el) return;
+      el.textContent = ` · ${temp != null ? temp + "°C · " : ""}${t}`;
+      el.style.transitionDelay = Math.max(0, 1300 - (performance.now() - t0)) + "ms";
+      requestAnimationFrame(() => el.classList.add("is-ready"));
+    }
+
+    renderStatus(null);
+
     let cachedStatus;
 
     try {
@@ -109,7 +60,7 @@ const {
     }
 
     if (cachedStatus) {
-      renderStatus(cachedStatus.temperature, cachedStatus.weatherCode);
+      renderStatus(cachedStatus.temperature);
       if (Date.now() - cachedStatus.cachedAt < weatherCacheTtl) {
         return;
       }
@@ -130,7 +81,7 @@ const {
         cachedAt: Date.now(),
       };
 
-      renderStatus(status.temperature, status.weatherCode);
+      renderStatus(status.temperature);
       try {
         sessionStorage.setItem(weatherCacheKey, JSON.stringify(status));
       } catch (error) {
@@ -138,118 +89,26 @@ const {
       }
     } catch (error) {
       console.error("Failed to load status widget data:", error);
-      if (!cachedStatus) {
-        const target = document.getElementById("weather-timestamp");
-        if (target) {
-          target.innerText = "(Weather unavailable)";
-        }
-      }
     }
   }
 
-  document.addEventListener("astro:page-load", updateStatus);
   updateStatus();
 </script>
 
 <style>
-  .status-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    align-items: center;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.875rem;
+  .status-line { font: 0.75rem/1.6 var(--font-mono); color: var(--ink-soft); margin: 0; }
+  .dot { display: inline-block; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--signal); margin-right: 0.6rem; vertical-align: middle; }
+  .w { white-space: nowrap; }
+  .caret { display: inline-block; position: relative; width: 0; }
+  .caret::after { content: ''; position: absolute; left: 0.15ch; bottom: -0.15em; width: 0.5ch; height: 1.1em; background: var(--signal); opacity: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ch { opacity: 0; animation: ch-show 0.01s linear forwards; }
+    .caret::after { animation: caret-blink 600ms steps(1, end) 1300ms 3 forwards; }
+    .live { opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
+    .live.is-ready { opacity: 1; }
   }
 
-  .pill {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.4rem 0.85rem;
-    border-radius: 9999px;
-    background: var(--surface);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-  }
-
-  /* Green Glow Pill */
-  .glow-green {
-    border-color: #22c55e;
-    box-shadow: 0 0 10px rgba(34, 197, 94, 0.25);
-  }
-  .glow-green:hover {
-    box-shadow: 0 0 16px rgba(34, 197, 94, 0.45);
-  }
-
-  /* Red Glow Pill */
-  .glow-red {
-    border-color: #ef4444;
-    box-shadow: 0 0 10px rgba(239, 68, 68, 0.25);
-  }
-  .glow-red:hover {
-    box-shadow: 0 0 16px rgba(239, 68, 68, 0.45);
-  }
-
-  /* Pulsing Green Dot */
-  .pulsing-dot {
-    width: 8px;
-    height: 8px;
-    background-color: #22c55e;
-    border-radius: 50%;
-    box-shadow: 0 0 6px #22c55e;
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-    0% {
-      transform: scale(0.95);
-      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
-    }
-    70% {
-      transform: scale(1);
-      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
-    }
-    100% {
-      transform: scale(0.95);
-      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
-    }
-  }
-
-  /* Map Pin Icon */
-  .map-icon {
-    width: 1rem;
-    height: 1rem;
-    color: #ef4444;
-    filter: drop-shadow(0 0 3px rgba(239, 68, 68, 0.5));
-  }
-
-  /* Text Elements using Theme Variables */
-  .label {
-    color: #16a34a; /* Slightly darker green in light mode for readability */
-    font-weight: 600;
-  }
-
-  .loc-label {
-    color: #dc2626; /* Slightly darker red in light mode for readability */
-    font-weight: 600;
-  }
-
-  .text {
-    color: var(--ink);
-  }
-
-  .weather-time {
-    color: var(--ink-soft);
-  }
-
-  /* Optional Dark Mode Adjustments for High-Contrast Accents */
-  @media (prefers-color-scheme: dark) {
-    .label {
-      color: #4ade80;
-    }
-    .loc-label {
-      color: #f87171;
-    }
-  }
+  @keyframes ch-show { to { opacity: 1; } }
+  @keyframes caret-blink { 0%, 49.99% { opacity: 1; } 50%, 100% { opacity: 0; } }
 </style>
