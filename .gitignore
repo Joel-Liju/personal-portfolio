@@ -24,3 +24,7 @@ pnpm-debug.log*
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# claude generated
+.playwright-mcp/
+design-shots/
