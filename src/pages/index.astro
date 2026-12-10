@@ -24,7 +24,7 @@ const selected = [...featured, ...rest].slice(0, 5);
         </div>
 
         <h1 class="hero-enter hero-title font-display text-ink max-w-4xl text-5xl leading-[1.05] font-medium sm:text-7xl">
-          I build reliable backends in <span class="underline decoration-signal decoration-wavy decoration-2 underline-offset-4">.NET</span> and <span class="underline decoration-signal decoration-wavy decoration-2 underline-offset-4">Python</span>.
+          I build reliable backends in <span class="squiggle">.NET</span> and <span class="squiggle squiggle--2">Python</span>.
         </h1>
 
         <p class="hero-enter hero-copy text-ink-soft mt-6 max-w-lg">
@@ -136,6 +136,41 @@ const selected = [...featured, ...rest].slice(0, 5);
 
   .hero-portrait {
     animation-delay: 340ms;
+  }
+
+  .squiggle {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .squiggle::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    bottom: -0.09em;
+    height: 0.17em;
+    background: var(--signal);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3Q3 .2 6 3T12 3' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") repeat-x left center / 0.26em 100%;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3Q3 .2 6 3T12 3' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") repeat-x left center / 0.26em 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .squiggle::after {
+      clip-path: inset(0 100% 0 0);
+      animation: squiggle-draw var(--dur-slow) var(--ease-out) 700ms forwards;
+    }
+
+    .squiggle--2::after {
+      animation-delay: 850ms;
+    }
+  }
+
+  @keyframes squiggle-draw {
+    to {
+      clip-path: inset(0 0 0 0);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
