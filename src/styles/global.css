@@ -19,6 +19,10 @@
   --signal: #a3361b; /* the one accent color */
   --line: #d9d3c7; /* borders, rules */
   --surface: #ffffff; /* cards, raised panels */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 600ms;
 }
 
 .dark {
@@ -131,7 +135,43 @@
   font-family: var(--font-display);
   font-weight: 500;
 }
+.ink-link,
+.ink-link-rest,
 .prose :where(a) {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  --rest-w: 0%;
+  text-decoration: none;
+  padding-bottom: 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%, 0 100%;
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(
+      color-mix(in srgb, currentColor 60%, transparent),
+      color-mix(in srgb, currentColor 60%, transparent)
+    );
+  background-size: 0% 1px, var(--rest-w) 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.ink-link-rest,
+.prose :where(a) {
+  --rest-w: 100%;
+}
+
+.ink-link:is(:hover, :focus-visible),
+.ink-link-rest:is(:hover, :focus-visible),
+a:is(:hover, :focus-visible) > .ink-link,
+.prose :where(a):is(:hover, :focus-visible) {
+  background-size: 100% 1px, var(--rest-w) 1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ink-link,
+  .ink-link-rest,
+  .prose :where(a) {
+    transition:
+      background-size var(--dur-base) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
 }
