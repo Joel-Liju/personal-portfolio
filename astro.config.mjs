@@ -26,9 +26,9 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Space Grotesk',
+      name: 'Newsreader',
       cssVariable: '--ff-display',
-      weights: ['400', '500', '600'],
+      weights: ['400', '500'],
       styles: ['normal', 'italic'],
       subsets: ['latin'],
     },

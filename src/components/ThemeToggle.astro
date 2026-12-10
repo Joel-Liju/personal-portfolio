@@ -8,10 +8,10 @@
   type="button"
   data-theme-toggle
   aria-label="Switch between light and dark theme"
-  class="text-ink-soft hover:border-signal hover:text-signal border-line flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors"
+  class="relative text-ink-soft hover:border-signal hover:text-signal border-line flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors"
 >
   <svg
-    class="h-4 w-4 dark:hidden"
+    class="theme-icon theme-icon--sun"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -26,7 +26,7 @@
     ></path>
   </svg>
   <svg
-    class="hidden h-4 w-4 dark:block"
+    class="theme-icon theme-icon--moon"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -46,7 +46,13 @@
     button.dataset.bound = 'true';
 
     button.addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
+      const root = document.documentElement;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('theme-switching');
+        clearTimeout((window as any).__themeSwitchT);
+        (window as any).__themeSwitchT = setTimeout(() => root.classList.remove('theme-switching'), 350);
+      }
+      const isDark = root.classList.toggle('dark');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
     });
   }
@@ -55,3 +61,22 @@
   // navigation done by <ClientRouter />, so the button stays wired up.
   document.addEventListener('astro:page-load', initThemeToggle);
 </script>
+
+<style>
+  .theme-icon {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 1rem;
+    height: 1rem;
+  }
+  .theme-icon--sun { opacity: 1; transform: rotate(0) scale(1); }
+  .theme-icon--moon { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+  :global(.dark) .theme-icon--sun { opacity: 0; transform: rotate(90deg) scale(0.6); }
+  :global(.dark) .theme-icon--moon { opacity: 1; transform: rotate(0) scale(1); }
+  @media (prefers-reduced-motion: no-preference) {
+    .theme-icon {
+      transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+    }
+  }
+</style>

@@ -1,7 +1,7 @@
 ---
 /**
- * Wraps an image so it tilts gently toward the mouse pointer, with a soft
- * moving highlight for depth. No library: a few lines of CSS and JS.
+ * Wraps an image so it tilts gently toward the mouse pointer.
+ * No library: a few lines of CSS and JS.
  * The effect is off for touch/coarse pointers and prefers-reduced-motion,
  * where the image simply sits still.
  */
@@ -14,13 +14,12 @@ interface Props {
   maxTilt?: number;
 }
 
-const { class: className = '', radius = 'rounded-2xl', maxTilt = 7 } = Astro.props;
+const { class: className = '', maxTilt = 7 } = Astro.props;
 ---
 
 <div class:list={['tilt-portrait', className]} data-tilt data-max-tilt={maxTilt}>
   <div class="tilt-portrait__layer relative">
     <slot />
-    <span class:list={['tilt-portrait__glare', radius]} aria-hidden="true"></span>
   </div>
 </div>
 
@@ -34,19 +33,6 @@ const { class: className = '', radius = 'rounded-2xl', maxTilt = 7 } = Astro.pro
       scale(var(--tilt-scale, 1));
     transform-style: preserve-3d;
     will-change: transform;
-  }
-
-  .tilt-portrait__glare {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: var(--glare-opacity, 0);
-    background: radial-gradient(
-      circle at var(--glare-x, 50%) var(--glare-y, 50%),
-      rgb(255 255 255 / 0.28),
-      transparent 60%
-    );
-    mix-blend-mode: soft-light;
   }
 </style>
 
@@ -108,10 +94,6 @@ const { class: className = '', radius = 'rounded-2xl', maxTilt = 7 } = Astro.pro
       style.setProperty('--tilt-x', `${c.x.toFixed(3)}deg`);
       style.setProperty('--tilt-y', `${c.y.toFixed(3)}deg`);
       style.setProperty('--tilt-scale', c.s.toFixed(4));
-      style.setProperty('--glare-opacity', c.g.toFixed(3));
-      // Highlight sits opposite the tilt, like light catching a raised edge.
-      style.setProperty('--glare-x', `${50 + (c.y / state.max) * 40}%`);
-      style.setProperty('--glare-y', `${50 - (c.x / state.max) * 40}%`);
     }
     frame = moving ? requestAnimationFrame(tick) : 0;
   }
