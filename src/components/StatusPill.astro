@@ -33,7 +33,7 @@ const words = staticText.split(" ").map((word) => {
   </span>
 </p>
 
-<script is:inline define:vars={{ latitude, longitude, timezone }}>
+<script is:inline data-astro-rerun define:vars={{ latitude, longitude, timezone }}>
   const weatherCacheKey = `status-pill-weather-${latitude}-${longitude}`;
   const weatherCacheTtl = 10 * 60 * 1000;
 
