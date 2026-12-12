@@ -1,4 +1,5 @@
 ---
+import { ArrowRight } from '@lucide/astro';
 import type { CollectionEntry } from 'astro:content';
 import { formatDate } from '@/utils/formatDate';
 
@@ -41,9 +42,9 @@ const n = number ? String(number).padStart(2, '0') : null;
     </span>
     <span
       aria-hidden="true"
-      class="work-row__arrow text-ink-soft group-hover:text-signal group-focus-visible:text-signal"
+      class="work-row__arrow text-ink-soft group-hover:text-signal group-focus-visible:text-signal inline-flex"
     >
-      →
+      <ArrowRight size={16} stroke-width={1.75} />
     </span>
   </span>
 </a>

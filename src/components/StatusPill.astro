@@ -1,5 +1,6 @@
 ---
 // src/components/StatusPill.astro
+import { MapPin } from '@lucide/astro';
 interface Props {
   latitude?: number;
   longitude?: number;
@@ -24,12 +25,14 @@ const words = staticText.split(" ").map((word) => {
   idx++; // the space after this word
   return chars;
 });
+// The location starts right after the "—" separator; a pin marks it.
+const pinIndex = staticText.split(" ").indexOf("—") + 1;
 ---
 
 <p class="status-line" data-lat={latitude} data-lon={longitude} data-tz={timezone}>
   <span class="sr-only">{staticText}</span>
   <span aria-hidden="true">
-    <span class="dot"></span>{words.map((chars, i) => (<Fragment>{i > 0 && " "}<span class="w">{chars.map(({ c, delay }) => <span class="ch" style={`animation-delay:${delay}ms`}>{c}</span>)}</span></Fragment>))}<span class="caret"></span><span class="live" id="status-live"></span>
+    <span class="dot"></span>{words.map((chars, i) => (<Fragment>{i > 0 && " "}{i === pinIndex && <span class="ch pin" style={`animation-delay:${chars[0].delay}ms`}><MapPin size={12} stroke-width={1.75} /></span>}<span class="w">{chars.map(({ c, delay }) => <span class="ch" style={`animation-delay:${delay}ms`}>{c}</span>)}</span></Fragment>))}<span class="caret"></span><span class="live" id="status-live"></span>
   </span>
 </p>
 
@@ -106,6 +109,8 @@ const words = staticText.split(" ").map((word) => {
   .status-line { font: 0.75rem/1.6 var(--font-mono); color: var(--ink-soft); margin: 0; }
   .dot { display: inline-block; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--signal); margin-right: 0.6rem; vertical-align: middle; }
   .w { white-space: nowrap; }
+  .pin { display: inline-block; margin-right: 0.25rem; vertical-align: -0.1em; color: var(--signal); }
+  .pin :global(svg) { display: block; }
   .caret { display: inline-block; position: relative; width: 0; }
   .caret::after { content: ''; position: absolute; left: 0.15ch; bottom: -0.15em; width: 0.5ch; height: 1.1em; background: var(--signal); opacity: 0; }
 

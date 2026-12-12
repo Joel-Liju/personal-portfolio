@@ -1,4 +1,5 @@
 ---
+import { ArrowLeft, ArrowUpRight } from '@lucide/astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { formatDate } from '@/utils/formatDate';
@@ -27,7 +28,7 @@ const { Content, headings } = await render(entry);
       href="/hobbies/board-games"
       class="text-ink-soft hover:text-signal font-mono text-xs transition-colors"
     >
-      ← All board games
+      <ArrowLeft aria-hidden="true" size={14} stroke-width={1.75} class="inline-block shrink-0 align-[-0.15em]" /> All board games
     </a>
 
     <p class="text-ink-soft mt-8 font-mono text-xs tracking-[0.2em] uppercase">Board game</p>
@@ -92,7 +93,7 @@ const { Content, headings } = await render(entry);
           rel="noreferrer"
           class="text-signal mt-10 inline-flex font-mono text-xs hover:underline"
         >
-          More about this game →
+          More about this game <ArrowUpRight aria-hidden="true" size={14} stroke-width={1.75} class="inline-block shrink-0 align-[-0.15em]" />
         </a>
       )
     }

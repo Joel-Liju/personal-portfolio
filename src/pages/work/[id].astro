@@ -1,4 +1,5 @@
 ---
+import { ArrowLeft, ArrowUpRight } from '@lucide/astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/Button.astro';
@@ -26,7 +27,7 @@ const formattedDate = formatDate(date);
 <BaseLayout title={title} description={summary}>
   <article class="mx-auto max-w-5xl px-6 pt-16 pb-24 sm:pt-24">
     <a href="/work" class="text-ink-soft hover:text-signal font-mono text-xs transition-colors">
-      ← All projects
+      <ArrowLeft aria-hidden="true" size={14} stroke-width={1.75} class="inline-block shrink-0 align-[-0.15em]" /> All projects
     </a>
 
     <h1 class="font-display text-ink mt-6 max-w-2xl text-3xl font-medium sm:text-4xl">
@@ -80,7 +81,7 @@ const formattedDate = formatDate(date);
       {
         url && (
           <Button href={url} variant="solid">
-            View live project →
+            View live project <ArrowUpRight aria-hidden="true" size={14} stroke-width={1.75} class="inline-block shrink-0 align-[-0.15em]" />
           </Button>
         )
       }
