@@ -1,14 +1,19 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { BriefcaseBusiness, CodeXml, Mail, MessageCircle } from '@lucide/astro';
+import { ArrowUpRight, Mail, MessageCircle } from '@lucide/astro';
+import BrandIcon from '@/components/BrandIcon.astro';
 import { SITE } from '@/site.config';
 
+const brandFor = (label: string) =>
+  label === 'GitHub' ? 'github' : label === 'LinkedIn' ? 'linkedin' : undefined;
+
 const contactMethods = [
-  { label: 'Email', href: `mailto:${SITE.email}`, Icon: Mail },
+  { label: 'Email', href: `mailto:${SITE.email}`, Icon: Mail, brand: undefined },
   ...SITE.social.map(({ label, href }) => ({
     label,
     href,
-    Icon: label === 'GitHub' ? CodeXml : label === 'LinkedIn' ? BriefcaseBusiness : MessageCircle,
+    Icon: MessageCircle,
+    brand: brandFor(label) as 'github' | 'linkedin' | undefined,
   })),
 ];
 
@@ -23,7 +28,7 @@ const contactMethods = [
     </h1>
 
     <div class="mt-12 flex max-w-2xl flex-col gap-3">
-      {contactMethods.map(({ label, href, Icon }) => (
+      {contactMethods.map(({ label, href, Icon, brand }) => (
         <a
           class="group flex min-h-16 items-center justify-between gap-4 rounded-full border border-line bg-surface px-6 py-4 text-ink transition-colors duration-300 hover:border-signal hover:bg-signal hover:text-paper focus-visible:bg-signal focus-visible:text-paper"
           href={href}
@@ -32,11 +37,11 @@ const contactMethods = [
         >
           <span class="flex items-center gap-3">
             <span class="grid size-10 shrink-0 place-items-center rounded-full bg-paper text-signal transition-colors duration-300 group-hover:bg-paper/20 group-hover:text-paper group-focus-visible:bg-paper/20 group-focus-visible:text-paper">
-              <Icon aria-hidden="true" size={18} stroke-width={1.8} />
+              {brand ? <BrandIcon name={brand} size={16} /> : <Icon aria-hidden="true" size={18} stroke-width={1.8} />}
             </span>
             <span class="font-display text-lg font-medium">{label}</span>
           </span>
-          <span aria-hidden="true" class="shrink-0 text-lg transition-transform duration-300 group-hover:translate-x-1">↗</span>
+          <ArrowUpRight aria-hidden="true" size={20} stroke-width={1.6} class="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </a>
       ))}
     </div>

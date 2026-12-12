@@ -1,4 +1,5 @@
 ---
+import { ArrowRight } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/Button.astro';
 ---
@@ -14,13 +15,13 @@ import Button from '@/components/Button.astro';
         This page isn't on the board. Let's get you back in the game.
       </p>
       <div class="mt-8 flex flex-wrap items-center gap-3">
-        <Button href="/" variant="solid">Back to home <span aria-hidden="true">→</span></Button>
+        <Button href="/" variant="solid">Back to home <ArrowRight aria-hidden="true" size={14} stroke-width={1.75} class="inline-block shrink-0 align-[-0.15em]" /></Button>
         <a
           href="/hobbies"
           class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-signal hover:text-signal"
           data-random-destination
         >
-          Explore hobbies →
+          <span data-destination-text>Explore hobbies</span> <ArrowRight aria-hidden="true" size={14} stroke-width={1.75} class="inline-block shrink-0 align-[-0.15em]" />
         </a>
       </div>
     </div>
@@ -97,6 +98,7 @@ import Button from '@/components/Button.astro';
   ] as const;
 
   const destinationLink = document.querySelector<HTMLAnchorElement>('[data-random-destination]');
+  const destinationText = destinationLink?.querySelector<HTMLElement>('[data-destination-text]');
   const board = document.querySelector<HTMLElement>('[data-destination-board]');
   const category = board?.querySelector<HTMLElement>('[data-destination-category]');
   const label = board?.querySelector<HTMLElement>('[data-destination-label]');
@@ -104,13 +106,13 @@ import Button from '@/components/Button.astro';
   const short = board?.querySelector<HTMLElement>('[data-destination-short]');
   const caption = board?.querySelector<HTMLElement>('[data-destination-caption]');
 
-  if (!destinationLink || !board || !category || !label || !icon || !short || !caption) {
+  if (!destinationLink || !destinationText || !board || !category || !label || !icon || !short || !caption) {
     throw new Error('404 destination guide is missing required elements.');
   }
 
   const destination = destinations[Math.floor(Math.random() * destinations.length)];
   destinationLink.href = destination.href;
-  destinationLink.textContent = `Try ${destination.label} →`;
+  destinationText.textContent = `Try ${destination.label}`;
   category.textContent = destination.category;
   label.textContent = 'NEXT UP';
   icon.textContent = destination.icon;

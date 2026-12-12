@@ -1,12 +1,13 @@
 ---
 import { SITE } from '@/site.config';
-import { ArrowUpRight, BriefcaseBusiness, CodeXml, Mail, MessageCircle } from '@lucide/astro';
+import { ArrowUpRight, Mail, MessageCircle } from '@lucide/astro';
+import BrandIcon from '@/components/BrandIcon.astro';
 
 const year = new Date().getFullYear();
 const whatsappMessage = `Hi ${SITE.name}, I came across your portfolio and would love to get in touch.`;
-const footerLinks = [
-  { label: 'GitHub', href: SITE.social[1].href, Icon: CodeXml, external: true },
-  { label: 'LinkedIn', href: SITE.social[2].href, Icon: BriefcaseBusiness, external: true },
+const footerLinks: { label: string; href: string; Icon?: typeof Mail; brand?: 'github' | 'linkedin'; external: boolean }[] = [
+  { label: 'GitHub', href: SITE.social[1].href, brand: 'github', external: true },
+  { label: 'LinkedIn', href: SITE.social[2].href, brand: 'linkedin', external: true },
   { label: 'Email', href: `mailto:${SITE.email}`, Icon: Mail, external: false },
   {
     label: 'WhatsApp',
@@ -25,7 +26,7 @@ const footerLinks = [
 
     <nav class="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Contact and social links">
       {
-        footerLinks.map(({ label, href, Icon, external }) => (
+        footerLinks.map(({ label, href, Icon, brand, external }) => (
           <a
             href={href}
             class="group inline-flex min-h-9 items-center gap-1.5 text-ink-soft transition-colors duration-200 hover:text-signal focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
@@ -33,7 +34,11 @@ const footerLinks = [
             rel={external ? 'me noreferrer' : undefined}
             aria-label={label === 'Email' ? `Email ${SITE.name}` : label}
           >
-            <Icon aria-hidden="true" size={14} stroke-width={1.7} class="opacity-70 transition-opacity group-hover:opacity-100" />
+            {brand ? (
+              <BrandIcon name={brand} size={12} class="opacity-70 transition-opacity group-hover:opacity-100" />
+            ) : (
+              Icon && <Icon aria-hidden="true" size={14} stroke-width={1.7} class="opacity-70 transition-opacity group-hover:opacity-100" />
+            )}
             <span class="ink-link">{label}</span>
             <ArrowUpRight aria-hidden="true" size={11} class="-translate-y-px opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-70" />
           </a>

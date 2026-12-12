@@ -1,4 +1,5 @@
 ---
+import { ArrowLeft, ArrowRight } from '@lucide/astro';
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
@@ -14,7 +15,7 @@ const games = (await getCollection('boardGames', ({ data }) => !data.draft)).sor
 >
   <section class="mx-auto max-w-5xl px-6 pt-16 pb-24 sm:pt-24">
     <a href="/hobbies" class="text-ink-soft hover:text-signal font-mono text-xs transition-colors">
-      ← All hobbies
+      <ArrowLeft aria-hidden="true" size={14} stroke-width={1.75} class="inline-block shrink-0 align-[-0.15em]" /> All hobbies
     </a>
 
     <h1 class="font-display text-ink mt-6 text-4xl font-medium sm:text-5xl">Board games</h1>
@@ -42,12 +43,7 @@ const games = (await getCollection('boardGames', ({ data }) => !data.draft)).sor
                   <span class="text-ink-soft hidden font-mono text-[11px] sm:block">
                     {game.data.minPlayers}–{game.data.maxPlayers} players · {game.data.playTime}
                   </span>
-                  <span
-                    aria-hidden="true"
-                    class="text-ink-soft group-hover:text-signal transition-all group-hover:translate-x-1"
-                  >
-                    →
-                  </span>
+                  <ArrowRight aria-hidden="true" size={16} stroke-width={1.75} class="text-ink-soft group-hover:text-signal transition-all group-hover:translate-x-1" />
                 </span>
               </a>
             ))}

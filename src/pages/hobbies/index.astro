@@ -1,4 +1,5 @@
 ---
+import { ArrowRight, ChefHat, Dices, Wine } from '@lucide/astro';
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
@@ -35,7 +36,7 @@ const wines = await getCollection('wines', ({ data }) => !data.draft);
           href="/hobbies/food"
           class="group border-line hover:border-signal bg-surface flex min-h-64 flex-col border p-6 transition-colors"
         >
-          <span class="text-signal font-mono text-xs">01 / COOKING</span>
+          <span class="flex items-center justify-between text-signal font-mono text-xs"><span>01 / COOKING</span><ChefHat aria-hidden="true" size={22} stroke-width={1.5} /></span>
           <span
             class="font-display text-ink group-hover:text-signal mt-10 text-3xl transition-colors"
           >
@@ -47,7 +48,7 @@ const wines = await getCollection('wines', ({ data }) => !data.draft);
           <span class="text-signal mt-auto pt-8 font-mono text-xs">
             Browse {recipes.length}
             {recipes.length === 1 ? ' recipe' : ' recipes'}
-            <span aria-hidden="true">→</span>
+            <ArrowRight aria-hidden="true" size={14} stroke-width={1.75} class="ml-1 inline-block shrink-0 align-[-0.15em]" />
           </span>
         </a>
 
@@ -55,7 +56,7 @@ const wines = await getCollection('wines', ({ data }) => !data.draft);
           href="/hobbies/board-games"
           class="group border-line hover:border-signal bg-surface flex min-h-64 flex-col border p-6 transition-colors"
         >
-          <span class="text-signal font-mono text-xs">02 / GAME NIGHT</span>
+          <span class="flex items-center justify-between text-signal font-mono text-xs"><span>02 / GAME NIGHT</span><Dices aria-hidden="true" size={22} stroke-width={1.5} /></span>
           <span
             class="font-display text-ink group-hover:text-signal mt-10 text-3xl transition-colors"
           >
@@ -67,7 +68,7 @@ const wines = await getCollection('wines', ({ data }) => !data.draft);
           <span class="text-signal mt-auto pt-8 font-mono text-xs">
             Browse {boardGames.length}
             {boardGames.length === 1 ? ' game' : ' games'}
-            <span aria-hidden="true">→</span>
+            <ArrowRight aria-hidden="true" size={14} stroke-width={1.75} class="ml-1 inline-block shrink-0 align-[-0.15em]" />
           </span>
         </a>
 
@@ -75,7 +76,7 @@ const wines = await getCollection('wines', ({ data }) => !data.draft);
           href="/hobbies/wine"
           class="group border-line hover:border-signal bg-surface flex min-h-64 flex-col border p-6 transition-colors"
         >
-          <span class="text-signal font-mono text-xs">03 / TASTING NOTES</span>
+          <span class="flex items-center justify-between text-signal font-mono text-xs"><span>03 / TASTING NOTES</span><Wine aria-hidden="true" size={22} stroke-width={1.5} /></span>
           <span
             class="font-display text-ink group-hover:text-signal mt-10 text-3xl transition-colors"
           >
@@ -87,7 +88,7 @@ const wines = await getCollection('wines', ({ data }) => !data.draft);
           <span class="text-signal mt-auto pt-8 font-mono text-xs">
             Browse {wines.length}
             {wines.length === 1 ? ' wine' : ' wines'}
-            <span aria-hidden="true">→</span>
+            <ArrowRight aria-hidden="true" size={14} stroke-width={1.75} class="ml-1 inline-block shrink-0 align-[-0.15em]" />
           </span>
         </a>
       </div>
