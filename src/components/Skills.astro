@@ -1,6 +1,7 @@
 ---
-import { CodeXml, Database } from '@lucide/astro';
 import SectionHeading from '@/components/SectionHeading.astro';
+import ToolMark, { type Tool } from '@/components/ToolMark.astro';
+import { layOutBelt } from '@/utils/belt';
 import angularLogo from 'devicon/icons/angular/angular-original.svg';
 import astroLogo from 'devicon/icons/astro/astro-original.svg';
 import azureLogo from 'devicon/icons/azure/azure-original.svg';
@@ -15,7 +16,6 @@ import cppLogo from 'devicon/icons/cplusplus/cplusplus-original.svg';
 import djangoLogo from 'devicon/icons/django/django-plain.svg';
 import dockerLogo from 'devicon/icons/docker/docker-original.svg';
 import dotnetCoreLogo from 'devicon/icons/dotnetcore/dotnetcore-original.svg';
-import eclipseLogo from 'devicon/icons/eclipse/eclipse-original.svg';
 import fastApiLogo from 'devicon/icons/fastapi/fastapi-original.svg';
 import filezillaLogo from 'devicon/icons/filezilla/filezilla-original.svg';
 import flaskLogo from 'devicon/icons/flask/flask-original.svg';
@@ -24,7 +24,6 @@ import githubLogo from 'devicon/icons/github/github-original.svg';
 import githubActionsLogo from 'devicon/icons/githubactions/githubactions-original.svg';
 import githubCopilotLogo from '@/assets/images/githubcopilot.svg';
 import jiraLogo from 'devicon/icons/jira/jira-original.svg';
-import javaLogo from 'devicon/icons/java/java-original.svg';
 import javascriptLogo from 'devicon/icons/javascript/javascript-original.svg';
 import jetbrainsLogo from 'devicon/icons/jetbrains/jetbrains-original.svg';
 import latexLogo from 'devicon/icons/latex/latex-original.svg';
@@ -36,7 +35,6 @@ import notionLogo from 'devicon/icons/notion/notion-original.svg';
 import nodejsLogo from 'devicon/icons/nodejs/nodejs-original.svg';
 import npmLogo from 'devicon/icons/npm/npm-original-wordmark.svg';
 import nugetLogo from 'devicon/icons/nuget/nuget-original.svg';
-import phpLogo from 'devicon/icons/php/php-original.svg';
 import pnpmLogo from 'devicon/icons/pnpm/pnpm-original.svg';
 import postgresqlLogo from 'devicon/icons/postgresql/postgresql-original.svg';
 import postmanLogo from 'devicon/icons/postman/postman-original.svg';
@@ -56,46 +54,44 @@ import xamarinLogo from 'devicon/icons/xamarin/xamarin-original.svg';
 interface Props {
   class?: string;
   id?: string;
+  /** belt = interactive dust belt; list = every tool at once, for the resume. */
+  variant?: 'belt' | 'list';
 }
 
-const { class: className = 'mt-14', id } = Astro.props;
+const { class: className = 'mt-14', id, variant = 'belt' } = Astro.props;
 
-type Tool = { label: string; logo?: { src: string }; icon?: typeof Database };
-
-const skills: { label: string; items: Tool[] }[] = [
+const groups: { label: string; items: Tool[] }[] = [
   {
     label: 'Languages',
     items: [
-      { label: 'Python', logo: pythonLogo },
-      { label: 'C#', logo: csharpLogo },
-      { label: 'Java', logo: javaLogo },
+      { label: 'Python', logo: pythonLogo, recent: true },
+      { label: 'C#', logo: csharpLogo, recent: true },
       { label: 'JavaScript', logo: javascriptLogo },
-      { label: 'PeopleCode', icon: CodeXml },
+      { label: 'PeopleCode', mark: 'PPL' },
       { label: 'C++', logo: cppLogo },
-      { label: 'SQL', icon: Database },
-      { label: 'PHP', logo: phpLogo },
+      { label: 'SQL', mark: 'SQL' },
     ],
   },
   {
     label: 'Frameworks',
     items: [
-      { label: '.NET Core', logo: dotnetCoreLogo },
+      { label: '.NET Core', logo: dotnetCoreLogo, tone: 'lift', recent: true },
       { label: 'Xamarin', logo: xamarinLogo },
       { label: 'Angular', logo: angularLogo },
-      { label: 'Astro', logo: astroLogo },
-      { label: 'Blazor', logo: blazorLogo },
+      { label: 'Astro', logo: astroLogo, tone: 'white', recent: true },
+      { label: 'Blazor', logo: blazorLogo, tone: 'lift', recent: true },
       { label: 'Bootstrap', logo: bootstrapLogo },
-      { label: 'Django', logo: djangoLogo },
-      { label: 'Flask', logo: flaskLogo },
+      { label: 'Django', logo: djangoLogo, tone: 'white' },
+      { label: 'Flask', logo: flaskLogo, tone: 'white' },
       { label: 'Node.js', logo: nodejsLogo },
-      { label: 'React', logo: reactLogo },
+      { label: 'React', logo: reactLogo, recent: true },
       { label: 'FastAPI', logo: fastApiLogo },
     ],
   },
   {
-    label: 'Database',
+    label: 'Databases',
     items: [
-      { label: 'Microsoft SQL Server', logo: microsoftSqlServerLogo },
+      { label: 'SQL Server', logo: microsoftSqlServerLogo, recent: true },
       { label: 'PostgreSQL', logo: postgresqlLogo },
       { label: 'SQLite', logo: sqliteLogo },
       { label: 'MongoDB', logo: mongodbLogo },
@@ -106,96 +102,342 @@ const skills: { label: string; items: Tool[] }[] = [
     label: 'Cloud & DevOps',
     items: [
       { label: 'Azure', logo: azureLogo },
-      { label: 'Azure DevOps', logo: azureDevopsLogo },
+      { label: 'Azure DevOps', logo: azureDevopsLogo, recent: true },
       { label: 'Git', logo: gitLogo },
-      { label: 'GitHub', logo: githubLogo },
+      { label: 'GitHub', logo: githubLogo, tone: 'white' },
       { label: 'GitHub Actions', logo: githubActionsLogo },
       { label: 'Cloudflare', logo: cloudflareLogo },
       { label: 'Docker', logo: dockerLogo },
     ],
   },
   {
-    label: 'IDEs',
+    label: 'Editors',
     items: [
       { label: 'VS Code', logo: vscodeLogo },
       { label: 'Visual Studio', logo: visualStudioLogo },
       { label: 'Xcode', logo: xcodeLogo },
-      { label: 'Eclipse', logo: eclipseLogo },
       { label: 'JetBrains', logo: jetbrainsLogo },
+      { label: 'Vim', logo: vimLogo },
     ],
   },
   {
-    label: 'AI Toolkit',
+    label: 'AI tools',
     items: [
       { label: 'Claude Code', logo: claudeLogo },
       { label: 'Codex', logo: codexLogo },
-      { label: 'GitHub Copilot', logo: githubCopilotLogo },
+      { label: 'GitHub Copilot', logo: githubCopilotLogo, tone: 'ink' },
     ],
   },
   {
-    label: 'Package Managers',
+    label: 'Other tools',
     items: [
-      { label: 'pnpm', logo: pnpmLogo },
+      { label: 'pnpm', logo: pnpmLogo, tone: 'rim' },
       { label: 'npm', logo: npmLogo },
       { label: 'PyPI', logo: pypiLogo },
-      { label: 'NuGet', logo: nugetLogo },
-    ],
-  },
-  {
-    label: 'Software',
-    items: [
+      { label: 'NuGet', logo: nugetLogo, tone: 'lift' },
       { label: 'Jira', logo: jiraLogo },
       { label: 'Postman', logo: postmanLogo },
       { label: 'Notion', logo: notionLogo },
       { label: 'FileZilla', logo: filezillaLogo },
-    ],
-  },
-  {
-    label: 'Other Tools',
-    items: [
-      { label: 'Linux', logo: linuxLogo },
-      { label: 'SSH', logo: sshLogo },
+      { label: 'Linux', logo: linuxLogo, tone: 'rim' },
+      { label: 'SSH', logo: sshLogo, tone: 'white' },
       { label: 'Raspberry Pi', logo: raspberryPiLogo },
-      { label: 'Markdown', logo: markdownLogo },
-      { label: 'Vim', logo: vimLogo },
-      { label: 'LaTeX', logo: latexLogo },
+      { label: 'Markdown', logo: markdownLogo, tone: 'white' },
+      { label: 'LaTeX', logo: latexLogo, tone: 'white' },
     ],
   },
 ];
+
+const RECENT = 'Recent work';
+const tools = groups.flatMap(({ label, items }) =>
+  items.map((tool) => ({ ...tool, group: label })),
+);
+const points = layOutBelt(tools.map((tool) => (tool.recent ? [tool.group, RECENT] : [tool.group])));
+const panels = [{ label: RECENT, items: tools.filter((tool) => tool.recent) }, ...groups];
 ---
 
 <section id={id} tabindex="-1" class={className}>
   <SectionHeading eyebrow="Tool Belt" />
-  <dl class="border-line border-t">
-    {
-      skills.map((skill) => (
-        <div class="row border-line grid gap-x-6 gap-y-2 border-b py-4 sm:grid-cols-[11rem_minmax(0,1fr)]">
-          <dt class="text-ink font-medium">{skill.label}</dt>
-          <dd class="text-ink-soft flex flex-wrap gap-x-5 gap-y-2">
-            {skill.items.map(({ label, logo, icon: Icon }: Tool) => (
-              <span class="inline-flex items-center gap-2">
-                {/* White tile: several logos are black and vanish on the dark page. */}
-                <span class="grid size-6 place-items-center rounded bg-white text-[#111830]">
-                  {/* Images, not inline SVG: the logos reuse the same gradient ids. */}
-                  {logo && (
-                    <img
-                      src={logo.src}
-                      alt=""
-                      width="16"
-                      height="16"
-                      class="size-4"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  )}
-                  {Icon && <Icon class="size-4" aria-hidden="true" />}
+  {
+    variant === 'list' ? (
+      <dl class="tool-list border-line border-t">
+        {groups.map((group) => (
+          <div class="row border-line grid gap-x-6 gap-y-3 border-b py-4 sm:grid-cols-[11rem_minmax(0,1fr)]">
+            <dt class="text-ink font-medium">{group.label}</dt>
+            <dd class="text-ink-soft flex flex-wrap gap-x-5 gap-y-2">
+              {group.items.map((tool) => (
+                <span class="inline-flex items-center gap-2">
+                  <ToolMark tool={tool} />
+                  {tool.label}
                 </span>
-                {label}
-              </span>
-            ))}
-          </dd>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    ) : (
+      <div data-tool-belt>
+        <p class="belt-only text-ink-soft max-w-xl">
+          There are {tools.length} tools in this belt. Pick a group to pull its rocks out.
+        </p>
+        <div class="belt-only belt-groups" role="group" aria-label="Tool groups">
+          {panels.map(({ label, items }) => (
+            <button
+              type="button"
+              data-group={label}
+              aria-pressed={label === RECENT ? 'true' : 'false'}
+            >
+              {label} <span class="count">{items.length}</span>
+            </button>
+          ))}
         </div>
-      ))
-    }
-  </dl>
+        {/* Decorative: the lists below carry the same names for screen readers. */}
+        <div class="belt belt-only" aria-hidden="true">
+          <canvas class="asteroids" />
+          {tools.map((tool, i) => (
+            <span
+              class:list={['speck', { 'is-on': tool.recent }]}
+              data-groups={JSON.stringify(tool.recent ? [tool.group, RECENT] : [tool.group])}
+              style={`left:${points[i].x}%;top:${points[i].y}%;--phase:${-((i * 37) % 60)}s`}
+            >
+              <span class="speck-logo">
+                <ToolMark tool={tool} />
+              </span>
+              <span class="speck-name">{tool.label}</span>
+            </span>
+          ))}
+        </div>
+        {panels.map(({ label, items }) => (
+          <div
+            class:list={['panel', { 'is-on': label === RECENT, 'panel-recent': label === RECENT }]}
+            data-panel={label}
+          >
+            <h3 class="text-ink font-medium">{label}</h3>
+            <ul>
+              {items.map((tool) => (
+                <li>
+                  <ToolMark tool={tool} />
+                  {tool.label}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    )
+  }
 </section>
+
+<style>
+  .tool-list {
+    --mark: 1.25rem;
+  }
+
+  /* Without scripts, and on paper: every group as a plain list. */
+  .belt-only,
+  .panel-recent {
+    display: none;
+  }
+  .panel {
+    --mark: 1.75rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+    break-inside: avoid;
+  }
+  .panel ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: 1.25rem 0.5rem;
+    margin-top: 1rem;
+  }
+  .panel li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    color: var(--ink-soft);
+  }
+
+  @media screen and (scripting: enabled) {
+    .belt-only {
+      display: block;
+    }
+    .panel:not(.is-on) {
+      display: none;
+    }
+    .panel.is-on {
+      display: block;
+    }
+
+    .belt {
+      position: relative;
+      height: 9rem;
+      margin-block: 2.5rem 2rem;
+    }
+    /* Drawn by asteroidBelt.ts. Reaches past the text column where there is room. */
+    .asteroids {
+      --bleed: clamp(1.5rem, (100vw - 66rem) / 2, 14rem);
+      position: absolute;
+      inset: -3rem calc(-1 * var(--bleed));
+      width: calc(100% + 2 * var(--bleed));
+      height: calc(100% + 6rem);
+      pointer-events: none;
+      mask-image: linear-gradient(to right, transparent, #000 12% 88%, transparent);
+    }
+    .speck {
+      position: absolute;
+      width: 0;
+      height: 0;
+    }
+    /* Phones: picked rocks glow in the belt; the list below shows the logos. */
+    .speck-logo,
+    .speck-name {
+      display: none;
+    }
+
+    .belt-groups {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 1.5rem;
+      margin-top: 0.75rem;
+    }
+    .belt-groups button {
+      min-height: 2.75rem;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: color var(--dur-fast) var(--ease-out);
+    }
+    .belt-groups button:hover {
+      color: var(--ink);
+    }
+    .belt-groups button[aria-pressed='true'] {
+      color: var(--signal);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.5rem;
+    }
+    .count {
+      font-size: 0.8125rem;
+    }
+    .panel {
+      margin-top: 0.75rem;
+    }
+    .panel h3 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  @media screen and (scripting: enabled) and (min-width: 48rem) {
+    .belt {
+      height: 20rem;
+      margin-block: 2.5rem 3rem;
+    }
+    .speck-logo,
+    .speck-name {
+      display: block;
+      position: absolute;
+      opacity: 0;
+      transition:
+        opacity var(--dur-base) var(--ease-out),
+        transform 450ms var(--ease-out);
+    }
+    .speck-logo {
+      --mark: 2.125rem;
+      width: var(--mark);
+      transform: translate(-50%, -50%) scale(0.15);
+    }
+    .speck-name {
+      top: 1.375rem;
+      transform: translateX(-50%);
+      font-size: 0.75rem;
+      line-height: 1;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+    .speck.is-on .speck-logo {
+      opacity: 1;
+      transform: translate(-50%, -50%);
+    }
+    .speck.is-on .speck-name {
+      opacity: 1;
+    }
+    /* The belt shows the names here; the list stays for screen readers. */
+    .panel.is-on {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    /* Picked tools hold their place and float a little. */
+    .speck.is-on {
+      animation: float 7s ease-in-out var(--phase) infinite alternate;
+    }
+    /* Show the logo once its rock has nearly arrived. */
+    .speck.is-on .speck-logo,
+    .speck.is-on .speck-name {
+      transition-delay: 850ms;
+    }
+  }
+  @keyframes float {
+    from {
+      translate: 0 -3px;
+    }
+    to {
+      translate: 0 3px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .speck-logo,
+    .speck-name {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  import { startAsteroidBelt } from '@/utils/asteroidBelt';
+
+  let asteroids: ReturnType<typeof startAsteroidBelt> | undefined;
+  document.addEventListener('astro:page-load', () => {
+    asteroids?.stop();
+    const belt = document.querySelector<HTMLElement>('[data-tool-belt] .belt');
+    asteroids = belt ? startAsteroidBelt(belt) : undefined;
+  });
+  document.addEventListener('astro:before-swap', () => asteroids?.stop());
+
+  // Delegated so it keeps working after <ClientRouter /> swaps the page.
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>(
+      '[data-tool-belt] [data-group]',
+    );
+    const belt = button?.closest('[data-tool-belt]');
+    if (!button || !belt) return;
+
+    const group = button.dataset.group!;
+    belt.querySelectorAll<HTMLElement>('[data-group]').forEach((other) => {
+      other.setAttribute('aria-pressed', String(other === button));
+    });
+    belt.querySelectorAll<HTMLElement>('[data-panel]').forEach((panel) => {
+      panel.classList.toggle('is-on', panel.dataset.panel === group);
+    });
+    belt.querySelectorAll<HTMLElement>('[data-groups]').forEach((speck) => {
+      speck.classList.toggle('is-on', JSON.parse(speck.dataset.groups!).includes(group));
+    });
+    asteroids?.redraw();
+  });
+</script>
