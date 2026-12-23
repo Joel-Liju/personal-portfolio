@@ -1,6 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ArrowLeft } from '@lucide/astro';
 import { formatDate } from '@/utils/formatDate';
 
 export async function getStaticPaths() {
@@ -27,7 +28,7 @@ const { Content, headings } = await render(entry);
       href="/hobbies/board-games"
       class="text-ink-soft hover:text-signal text-sm transition-colors"
     >
-      ← All board games
+      <ArrowLeft aria-hidden="true" size={14} stroke-width={1.75} class="inline-block shrink-0 align-[-0.15em]" /> All board games
     </a>
 
     <h1 class="font-display text-ink mt-6 max-w-2xl text-4xl font-medium sm:text-5xl">{title}</h1>

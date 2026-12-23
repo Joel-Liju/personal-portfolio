@@ -4,6 +4,8 @@ import Button from '@/components/Button.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import Skills from '@/components/Skills.astro';
 import { SITE } from '@/site.config';
+import { Download, Mail, MapPin, Phone } from '@lucide/astro';
+import BrandIcon from '@/components/BrandIcon.astro';
 
 const experience = [
   {
@@ -166,16 +168,16 @@ const resumeSections = [
           </p>
         </div>
         <div class="flex shrink-0 flex-wrap gap-3">
-          <Button href="/resume.pdf">Download PDF <span aria-hidden="true">↓</span></Button>
+          <Button href="/resume.pdf">Download PDF <Download aria-hidden="true" size={15} stroke-width={1.75} /></Button>
         </div>
       </div>
 
       <div class="border-line text-ink-soft mt-8 flex flex-wrap gap-x-6 gap-y-2 border-y py-5">
-        <span>Kottayam, Kerala</span>
-        <a class="hover:text-signal transition-colors" href={`mailto:${SITE.email}`}><!--email_off-->{SITE.email}<!--/email_off--></a>
-        <a class="hover:text-signal transition-colors" href="tel:+919544759865">+91 95447 59865</a>
-        <a class="hover:text-signal transition-colors" href={SITE.social[1].href}>GitHub</a>
-        <a class="hover:text-signal transition-colors" href={SITE.social[2].href}>LinkedIn</a>
+        <span class="inline-flex items-center gap-1.5"><MapPin aria-hidden="true" size={15} stroke-width={1.75} />Kottayam, Kerala</span>
+        <a class="hover:text-signal inline-flex items-center gap-1.5 transition-colors" href={`mailto:${SITE.email}`}><Mail aria-hidden="true" size={15} stroke-width={1.75} /><!--email_off-->{SITE.email}<!--/email_off--></a>
+        <a class="hover:text-signal inline-flex items-center gap-1.5 transition-colors" href="tel:+919544759865"><Phone aria-hidden="true" size={15} stroke-width={1.75} />+91 95447 59865</a>
+        <a class="hover:text-signal inline-flex items-center gap-1.5 transition-colors" href={SITE.social[1].href}><BrandIcon name="github" size={14} />GitHub</a>
+        <a class="hover:text-signal inline-flex items-center gap-1.5 transition-colors" href={SITE.social[2].href}><BrandIcon name="linkedin" size={13} />LinkedIn</a>
       </div>
     </header>
 

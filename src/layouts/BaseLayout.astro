@@ -1,4 +1,5 @@
 ---
+import { ChevronUp } from '@lucide/astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import { SITE } from '@/site.config';
@@ -35,9 +36,7 @@ const { title, description = SITE.description, image = '/og-image.png' } = Astro
       tabindex="-1"
       class="fixed right-6 bottom-6 z-50 inline-flex size-12 translate-y-2 items-center justify-center rounded-full border border-line bg-surface text-ink opacity-0 pointer-events-none transition-all duration-200 hover:border-signal hover:text-signal focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal motion-reduce:transition-none"
     >
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-5">
-        <path d="m18 15-6-6-6 6" />
-      </svg>
+      <ChevronUp aria-hidden="true" size={20} stroke-width={1.8} />
     </button>
   </body>
 </html>
@@ -60,11 +59,14 @@ const { title, description = SITE.description, image = '/og-image.png' } = Astro
     button.tabIndex = visible ? 0 : -1;
   }
 
-  document.querySelector<HTMLButtonElement>('#back-to-top')?.addEventListener('click', () => {
+  // Delegated so it keeps working after <ClientRouter /> swaps the button in.
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest('#back-to-top')) return;
     window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   });
   window.addEventListener('scroll', updateBackToTop, { passive: true });
   updateBackToTop();
+  document.addEventListener('astro:page-load', updateBackToTop);
 
   function collectRevealUnits(element: HTMLElement, depth = 0): HTMLElement[] {
     const children = Array.from(element.children).filter(

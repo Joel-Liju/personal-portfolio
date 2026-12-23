@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ArrowLeft } from '@lucide/astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import { formatDate } from '@/utils/formatDate';
 
@@ -12,7 +13,7 @@ const allRecipes = (await getCollection('recipes', ({ data }) => !data.draft)).s
 <BaseLayout title="Recipes" description="A collection of recipes I enjoy making.">
   <section class="mx-auto max-w-5xl px-6 pt-16 pb-24 sm:pt-24">
     <a href="/hobbies" class="text-ink-soft hover:text-signal text-sm transition-colors">
-      ← All hobbies
+      <ArrowLeft aria-hidden="true" size={14} stroke-width={1.75} class="inline-block shrink-0 align-[-0.15em]" /> All hobbies
     </a>
 
     <h1 class="font-display text-ink mt-6 text-4xl font-medium sm:text-5xl">Recipes</h1>

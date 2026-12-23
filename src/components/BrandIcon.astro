@@ -1,0 +1,27 @@
+---
+// Single-colour brand marks (GitHub, LinkedIn) that sit next to Lucide icons.
+// Lucide ships no brand logos, so these come from devicon (already a dependency)
+// and are recoloured to currentColor to match the surrounding text.
+import githubSvg from 'devicon/icons/github/github-original.svg?raw';
+import linkedinSvg from 'devicon/icons/linkedin/linkedin-plain.svg?raw';
+
+interface Props {
+  name: 'github' | 'linkedin';
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 18, class: className } = Astro.props;
+const source = { github: githubSvg, linkedin: linkedinSvg }[name];
+
+const svg = source
+  .replace(/\sfill="[^"]*"/g, '')
+  .replace(
+    '<svg ',
+    `<svg fill="currentColor" width="${size}" height="${size}" aria-hidden="true" focusable="false"${
+      className ? ` class="${className}"` : ''
+    } `,
+  );
+---
+
+<Fragment set:html={svg} />
