@@ -4,7 +4,6 @@ import { ArrowUpRight, Mail, MessageCircle } from '@lucide/astro';
 import BrandIcon from '@/components/BrandIcon.astro';
 
 const year = new Date().getFullYear();
-const whatsappMessage = `Hi ${SITE.name}, I came across your portfolio and would love to get in touch.`;
 const footerLinks: { label: string; href: string; Icon?: typeof Mail; brand?: 'github' | 'linkedin'; external: boolean }[] = [
   { label: 'GitHub', href: SITE.social[1].href, brand: 'github', external: true },
   { label: 'LinkedIn', href: SITE.social[2].href, brand: 'linkedin', external: true },
@@ -20,7 +19,7 @@ const footerLinks: { label: string; href: string; Icon?: typeof Mail; brand?: 'g
 
 <footer class="border-line border-t">
   <div
-    class="text-ink-soft mx-auto flex max-w-5xl flex-col gap-4 px-6 py-8 font-mono text-xs sm:flex-row sm:items-center sm:justify-between"
+    class="text-ink-soft mx-auto flex max-w-5xl flex-col gap-4 px-6 pt-8 pb-24 text-sm sm:flex-row sm:items-center sm:justify-between"
   >
     <p>© {year} {SITE.name}</p>
 

@@ -1,66 +1,33 @@
 ---
-import { ArrowRight } from '@lucide/astro';
 import type { CollectionEntry } from 'astro:content';
 import { formatDate } from '@/utils/formatDate';
 
 interface Props {
   entry: CollectionEntry<'work'>;
-  number?: number;
 }
 
-const { entry, number } = Astro.props;
+const { entry } = Astro.props;
 const { title, summary, date, tags } = entry.data;
-
-const stamp = formatDate(date, "compact");
-const n = number ? String(number).padStart(2, '0') : null;
 ---
 
 <a
   href={`/work/${entry.id}`}
-  class="work-row group border-line hover:border-signal grid grid-cols-[1fr_auto] items-start gap-x-4 gap-y-1 border-b py-5 transition-colors sm:grid-cols-[2rem_4.5rem_1fr_auto] sm:items-center sm:gap-6"
+  class="row group border-line grid items-center gap-x-8 border-b py-6 transition-colors md:grid-cols-[minmax(0,1fr)_11rem]"
 >
-  {n && <span aria-hidden="true" class="text-signal hidden font-mono text-xs sm:block">{n}</span>}
-
-  <span class="text-ink-soft col-span-2 font-mono text-xs sm:col-span-1">
-    {n && <span aria-hidden="true" class="text-signal sm:hidden">{n} · </span>}
-    {stamp}
-    {tags[0] && <span class="sm:hidden"> · {tags[0]}</span>}
-  </span>
-
-  <span class="min-w-0">
+  <span class="min-w-0 wrap-anywhere">
     <span
-      class="work-row__title font-display text-ink group-hover:text-signal group-focus-visible:text-signal block text-lg leading-snug"
+      class="font-display text-ink group-hover:text-signal group-focus-visible:text-signal block text-lg leading-snug transition-colors"
     >
       {title}
     </span>
-    <span class="text-ink-soft mt-1 line-clamp-2 text-sm sm:mt-0">{summary}</span>
+    <span class="text-ink-soft mt-2 block">{summary}</span>
+    <span class="text-ink-soft mt-2 block text-sm md:hidden"
+      >{[formatDate(date, 'medium'), ...tags.slice(0, 2)].join(' · ')}</span
+    >
   </span>
 
-  <span class="flex items-center gap-4 self-center">
-    <span class="text-ink-soft hidden font-mono text-[11px] md:block">
-      {tags.slice(0, 2).join(' · ')}
-    </span>
-    <span
-      aria-hidden="true"
-      class="work-row__arrow text-ink-soft group-hover:text-signal group-focus-visible:text-signal inline-flex"
-    >
-      <ArrowRight size={16} stroke-width={1.75} />
-    </span>
+  <span class="text-ink-soft hidden text-right text-sm md:block">
+    <span class="block">{formatDate(date, 'medium')}</span>
+    <span class="mt-1 block">{tags.slice(0, 2).join(', ')}</span>
   </span>
 </a>
-
-<style>
-  @media (prefers-reduced-motion: no-preference) {
-    .work-row__title {
-      transition: color var(--dur-fast) var(--ease-out), transform var(--dur-base) var(--ease-out);
-    }
-    .work-row__arrow {
-      transition: color var(--dur-fast) var(--ease-out), opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
-    }
-    @media (hover: hover) {
-      .work-row__arrow { opacity: 0; transform: translateX(-0.5rem); }
-    }
-    .work-row:is(:hover, :focus-visible) .work-row__title { transform: translateX(0.5rem); }
-    .work-row:is(:hover, :focus-visible) .work-row__arrow { opacity: 1; transform: translateX(0); }
-  }
-</style>

@@ -16,6 +16,9 @@ import { Moon, Sun } from '@lucide/astro';
 </button>
 
 <script>
+  let latest: ViewTransition | undefined;
+  let fadeTimer: ReturnType<typeof setTimeout>;
+
   function initThemeToggle() {
     const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
     if (!button || button.dataset.bound) return;
@@ -23,13 +26,39 @@ import { Moon, Sun } from '@lucide/astro';
 
     button.addEventListener('click', () => {
       const root = document.documentElement;
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const flip = () => {
+        const isDark = root.classList.toggle('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      };
+
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+      if (!document.startViewTransition) {
         root.classList.add('theme-switching');
-        clearTimeout((window as any).__themeSwitchT);
-        (window as any).__themeSwitchT = setTimeout(() => root.classList.remove('theme-switching'), 350);
+        clearTimeout(fadeTimer);
+        fadeTimer = setTimeout(() => root.classList.remove('theme-switching'), 350);
+        return flip();
       }
-      const isDark = root.classList.toggle('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+
+      // Sweep from the hole if it is on screen, otherwise from this button.
+      const onScreen = (element: Element | null) => {
+        const box = element?.getBoundingClientRect();
+        return box && box.bottom > 80 && box.top < innerHeight ? box : undefined;
+      };
+      const box =
+        onScreen(document.querySelector('[data-black-hole]')) ?? button.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.style.setProperty('--wave-x', `${x}px`);
+      root.style.setProperty('--wave-y', `${y}px`);
+      root.style.setProperty('--wave-reach', `${reach}px`);
+      root.classList.add('theme-wave');
+
+      const transition = document.startViewTransition(flip);
+      latest = transition;
+      transition.finished.finally(() => {
+        if (latest === transition) root.classList.remove('theme-wave');
+      });
     });
   }
 

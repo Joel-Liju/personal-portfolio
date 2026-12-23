@@ -3,11 +3,12 @@
 Site: joellijujacob.com, a personal portfolio built with Astro.
 Audience: hiring managers and engineers looking at backend and full-stack work.
 
-## Theme: minimal, modern, retro (editorial print)
-- Off-white paper background, near-black text, one warm accent colour.
-- Retro comes from typography: a serif for headings, monospace for dates and tags.
-- Thin rules and generous space. Projects read like a numbered index.
-- No textures, gradients or decorative animation.
+## Theme: space
+- Dark (the default) is the night around a black hole. Light is a fully white page, header included, lit by a white hole that throws matter outwards.
+- One centrepiece: a black hole on the home page, and a white hole in its place in light mode. No planet icons: small drawn ones look low-definition.
+- Colour comes from the subject: deep blue-black, starlight. Accents and hovers: accretion-disk orange in dark, white-hole blue in light. No neon or purple.
+- Unbounded for headings, Figtree for text. Plain sentence case, no spaced capitals or numbered labels.
+- Plain copy. No slogans.
 
 ## Must keep
 - All existing content, links and pages, including the resume PDF.

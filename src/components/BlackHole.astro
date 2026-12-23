@@ -1,0 +1,491 @@
+---
+/**
+ * A black hole drawn live in WebGL: light rays are bent around it, so the far
+ * side of the disk shows above and below the shadow. No library.
+ * Light mode swaps in a white hole, its time-reversed twin: nothing falls in, and
+ * matter and light stream out along the disk, from the poles and in all directions.
+ * The camera leans a little with the mouse.
+ * Renders one still frame for reduced motion, and pauses when off screen.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div class={className} aria-hidden="true">
+  <div class="black-hole">
+    <canvas data-black-hole></canvas>
+  </div>
+</div>
+
+<style>
+  .black-hole {
+    position: relative;
+    height: 100%;
+  }
+
+  .black-hole canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent);
+    mask-image: radial-gradient(closest-side, #000 72%, transparent);
+  }
+
+  :global(html:not(.dark)) .black-hole:global(.no-webgl)::after {
+    background: #fff;
+    box-shadow:
+      0 0 0 2px #1648c8,
+      0 0 3rem 0.75rem #6fa0ff;
+  }
+
+  /* Shown only when WebGL is unavailable. */
+  .black-hole:global(.no-webgl)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 45%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #000;
+    box-shadow:
+      0 0 0 2px #ffe3bd,
+      0 0 3rem 0.75rem #c4651f;
+  }
+</style>
+
+<script>
+  const VERTEX = `attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }`;
+
+  // Units: the event horizon has radius 1.
+  const HEAD = `
+    precision highp float;
+    uniform vec2 size;
+    uniform float time;
+    uniform vec2 lean; // -1 to 1, from the mouse
+
+    float noise(vec2 p) {
+      vec2 i = floor(p), f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      vec4 h = fract(sin(vec4(0.0, 1.0, 57.0, 58.0) + i.x + i.y * 57.0) * 43758.5453);
+      return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y);
+    }
+
+    // Camera: slightly above the disk plane, rolled a little, leaning with the mouse.
+    float roll() { return -0.22 + lean.x * 0.07; }
+    vec3 eye() { return vec3(0.0, 2.1 + lean.y * 0.8, -15.0); }
+    vec3 ray(vec2 uv) {
+      float a = roll();
+      uv = mat2(cos(a), -sin(a), sin(a), cos(a)) * uv;
+      vec3 forward = normalize(-eye());
+      vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), forward));
+      return normalize(forward * 1.55 + right * uv.x + cross(forward, right) * uv.y);
+    }
+  `;
+
+  const BLACK_HOLE = `
+    ${HEAD}
+
+    float gas(float d, float angle, float phase) {
+      float swirl = angle + (phase - 0.5) * 58.0 / pow(d, 1.5);
+      vec2 q = vec2(cos(swirl), sin(swirl)) * 3.0;
+      return noise(vec2(d * 4.0, 0.0) + q * 0.6) * 0.65 + noise(vec2(d * 11.0, 3.0) + q) * 0.35;
+    }
+
+    void main() {
+      vec2 uv = (gl_FragCoord.xy * 2.0 - size) / min(size.x, size.y);
+      vec3 pos = eye();
+      vec3 vel = ray(uv);
+
+      vec3 h = cross(pos, vel);
+      float h2 = dot(h, h);
+      vec3 colour = vec3(0.0);
+      float alpha = 0.0;
+      // Later crossings form a ring thinner than a pixel, which only flickers.
+      int crossings = 0;
+
+      for (int i = 0; i < 260; i++) {
+        float r = length(pos);
+        if (r < 1.0) { alpha = 1.0; break; }
+        if (r > 22.0) break;
+        float dt = clamp(r * 0.07, 0.03, 0.6);
+        vec3 prev = pos;
+        vel += -1.5 * h2 * pos / (r * r * r * r * r) * dt;
+        pos += vel * dt;
+
+        if (prev.y * pos.y < 0.0) {
+          crossings++;
+          if (crossings > 2) continue;
+          vec3 hit = mix(prev, pos, prev.y / (prev.y - pos.y));
+          float d = length(hit.xz);
+          if (d > 2.4 && d < 9.5) {
+            float angle = atan(hit.z, hit.x);
+            // Inner gas orbits faster, which would wind the streaks ever tighter.
+            // So fade between two copies that each unwind and restart.
+            float phase = fract(time / 24.0);
+            float streaks = mix(gas(d, angle, phase), gas(d, angle, fract(phase + 0.5)), abs(phase * 2.0 - 1.0));
+            float heat = pow(2.4 / d, 1.6);
+            float edge = smoothstep(2.4, 2.9, d) * (1.0 - smoothstep(6.0, 9.5, d));
+            // Gas moving towards the camera looks brighter.
+            float beam = 1.0 + 0.55 * cos(angle);
+            vec3 glow = mix(vec3(0.75, 0.24, 0.05), vec3(1.0, 0.9, 0.75), clamp(heat, 0.0, 1.0));
+            float density = clamp(edge * (0.25 + streaks * 1.1), 0.0, 1.0);
+            // Light bent under the hole is fainter, so it does not read as a second ring.
+            if (prev.y < 0.0 && hit.z > 0.0) density *= 0.45;
+            colour += (1.0 - alpha) * glow * density * beam * (0.35 + heat * 1.3);
+            alpha += (1.0 - alpha) * density;
+            if (alpha > 0.99) break;
+          }
+        }
+      }
+
+      colour = 1.0 - exp(-colour * 1.5);
+      alpha = max(alpha, max(colour.r, max(colour.g, colour.b)));
+      gl_FragColor = vec4(colour, alpha);
+    }
+  `;
+
+  // Drawn for a white page: matter is ink, light is the page showing through.
+  const WHITE_HOLE = `
+    ${HEAD}
+    // Noise that repeats every \`lanes\` across and every 64 along, so nothing ever jumps.
+    float stream(vec2 p, float lanes) {
+      vec2 i = floor(p), f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      vec2 x = mod(vec2(i.x, i.x + 1.0), lanes), y = mod(vec2(i.y, i.y + 1.0), 64.0) * 157.0;
+      vec4 h = fract(sin(vec4(x + y.x, x + y.y)) * 43758.5453);
+      return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y);
+    }
+
+    void main() {
+      vec2 uv = (gl_FragCoord.xy * 2.0 - size) / min(size.x, size.y);
+      vec3 pos = eye();
+      vec3 vel = ray(uv);
+      vec3 h = cross(pos, vel);
+      float h2 = dot(h, h);
+      // How far off centre this ray aims: below 1 it ends on the hole itself.
+      float aim = sqrt(h2) / 2.598;
+      vec3 deep = vec3(0.04, 0.17, 0.62), sky = vec3(0.30, 0.60, 1.0);
+      vec3 colour = vec3(0.0);
+      float alpha = 0.0;
+      bool core = false;
+      int crossings = 0;
+
+      for (int i = 0; i < 260; i++) {
+        float r = length(pos);
+        if (r < 1.0) { core = true; break; }
+        if (r > 22.0) break;
+        float dt = clamp(r * 0.07, 0.03, 0.6);
+        vec3 prev = pos;
+        vel += -1.5 * h2 * pos / (r * r * r * r * r) * dt;
+        pos += vel * dt;
+
+        // Jets leaving both poles.
+        float height = abs(pos.y);
+        float across = length(pos.xz) / (0.2 + height * 0.1);
+        if (height > 1.0 && across < 2.5) {
+          float flow = stream(vec2(atan(pos.z, pos.x) * 1.2732 + 4.0, height * 1.5 - time * 2.0), 8.0);
+          float jet = exp(-across * across) * (0.1 + 1.3 * flow * flow) * (1.0 - smoothstep(1.5, 7.0, height)) * dt * 1.3;
+          jet = min(jet, 1.0) * (1.0 - alpha);
+          colour += jet * mix(deep, sky, min(height / 6.0, 1.0));
+          alpha += jet;
+        }
+
+        // Matter streaming outwards along the disk.
+        if (prev.y * pos.y < 0.0) {
+          crossings++;
+          if (crossings > 2) continue;
+          vec3 hit = mix(prev, pos, prev.y / (prev.y - pos.y));
+          float d = length(hit.xz);
+          if (d > 2.0 && d < 9.8) {
+            float lane = fract(atan(hit.z, hit.x) / 6.2832 + 0.16 * log(d));
+            float n = stream(vec2(lane * 56.0, d * 0.7 - time), 56.0) * 0.5
+                    + stream(vec2(lane * 190.0, d * 1.4 - time * 2.0), 190.0) * 0.5;
+            float edge = smoothstep(2.0, 2.6, d) * (1.0 - smoothstep(3.0, 8.8, d));
+            float density = edge * smoothstep(0.28, 0.8, n) * 0.85;
+            if (prev.y < 0.0 && hit.z > 0.0) density *= 0.5;
+            density *= 1.0 - alpha;
+            colour += density * mix(deep, sky, clamp((d - 2.2) / 5.0, 0.0, 1.0));
+            alpha += density;
+          }
+        }
+      }
+
+      if (core) {
+        // Brighter than anything around it, shaded only at the limb.
+        vec3 light = mix(vec3(1.0), vec3(0.22, 0.48, 0.98), pow(min(aim, 1.0), 8.0));
+        alpha *= 0.55;
+        colour = colour * 0.55 + (1.0 - alpha) * light;
+        alpha = 1.0;
+      } else {
+        // Light pouring off the edge, in slow pulses.
+        float gap = max(aim - 1.0, 0.0);
+        float pulse = pow(0.5 + 0.5 * cos(6.2832 * (gap * 0.9 - time / 4.0)), 6.0);
+        float glow = 0.5 * exp(gap * -9.0) + 0.3 * exp(gap * -1.8) + 0.13 * pulse * exp(gap * -0.9);
+        glow = min(glow, 1.0) * (1.0 - alpha);
+        colour += glow * mix(sky, vec3(0.12, 0.38, 0.95), exp(gap * -8.0));
+        alpha += glow;
+      }
+      gl_FragColor = vec4(colour, alpha);
+    }
+  `;
+
+  // Ejected matter. Each streak flies outwards from the hole; its place depends only
+  // on time, so nothing is stored between frames.
+  const EJECTA_COUNT = 3200;
+  const EJECTA_VERTEX = `
+    ${HEAD}
+    attribute vec4 seed;
+    attribute vec2 corner;
+    uniform float age; // seconds since the hole opened
+    varying vec4 tint;
+    varying float side;
+    varying float place; // 0 tail, 1 head
+
+    vec2 project(vec3 p) {
+      vec3 forward = normalize(-eye());
+      vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), forward));
+      vec3 v = p - eye();
+      vec2 uv = vec2(dot(v, right), dot(v, cross(forward, right))) * 1.55 / dot(v, forward);
+      float a = roll();
+      return mat2(cos(a), sin(a), -sin(a), cos(a)) * uv;
+    }
+
+    void main() {
+      float rate = 0.10 + 0.22 * seed.y * seed.y;
+      float life = fract(seed.x + time * rate);
+      float angle = seed.z * 6.2832;
+      // Half stays near the disk, a quarter leaves by the poles, the rest goes anywhere.
+      float kind = fract(seed.w * 7.31);
+      float lift = kind < 0.5 ? (seed.w - 0.5) * 0.35 : kind < 0.75 ? 6.0 * sign(seed.w - 0.5) : (seed.w - 0.5) * 4.0;
+      vec3 way = normalize(vec3(cos(angle), lift, sin(angle)));
+      // Streaks stretch as they speed up; a third are only specks of dust.
+      float far = 1.6 + 7.6 * life * (0.6 + 0.4 * life);
+      float dust = step(0.67, fract(seed.w * 17.3));
+      float reach = mix(0.25 + (0.5 + 2.2 * life) * seed.y, 0.05, dust);
+      vec2 head = project(way * far);
+      vec2 tail = project(way * max(far - reach, 0.8));
+      vec2 along = head - tail;
+      vec2 out2 = length(along) > 0.0001 ? normalize(along) : vec2(1.0, 0.0);
+      float width = (0.7 + 0.9 * fract(seed.w * 31.7) + 0.5 * dust) * max(1.0, min(size.x, size.y) / 700.0) * 2.0 / min(size.x, size.y);
+      vec2 at = mix(tail, head, corner.x) + vec2(-out2.y, out2.x) * corner.y * width;
+
+      float show = smoothstep(0.24, 0.34, length(head)) * (1.0 - smoothstep(0.4, 1.0, life));
+      // Not yet reached since the hole opened.
+      if (life / rate > age) show = 0.0;
+      vec3 ink = mix(vec3(0.05, 0.20, 0.72), vec3(0.22, 0.55, 1.0), fract(seed.z * 13.7));
+      if (fract(seed.x * 91.3) > 0.92) ink = vec3(0.90, 0.46, 0.06); // the hot matter that once fell in
+      tint = vec4(ink, show * (0.3 + 0.55 * seed.y + 0.2 * dust));
+      place = corner.x;
+      side = corner.y;
+      gl_Position = vec4(at * min(size.x, size.y) / size, 0.0, 1.0);
+    }
+  `;
+  const EJECTA_FRAGMENT = `
+    precision highp float;
+    varying vec4 tint;
+    varying float side;
+    varying float place;
+    void main() {
+      // Bright near the head, thinning to nothing along the tail.
+      float a = tint.a * (1.0 - side * side) * place * place * (1.0 - smoothstep(0.92, 1.0, place));
+      gl_FragColor = vec4(tint.rgb * a, a);
+    }
+  `;
+
+  let stop = () => {};
+
+  function start() {
+    stop();
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-black-hole]');
+    if (!canvas) return;
+
+    const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false });
+    if (!gl) {
+      canvas.parentElement?.classList.add('no-webgl');
+      return;
+    }
+
+    const build = (vertex: string, fragment: string) => {
+      const program = gl.createProgram()!;
+      for (const [type, source] of [
+        [gl.VERTEX_SHADER, vertex],
+        [gl.FRAGMENT_SHADER, fragment],
+      ] as const) {
+        const shader = gl.createShader(type)!;
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        gl.attachShader(program, shader);
+      }
+      gl.linkProgram(program);
+      return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : undefined;
+    };
+    const blackHole = build(VERTEX, BLACK_HOLE);
+    const whiteHole = build(VERTEX, WHITE_HOLE);
+    const ejecta = build(EJECTA_VERTEX, EJECTA_FRAGMENT);
+    if (!blackHole || !whiteHole || !ejecta) {
+      canvas.parentElement?.classList.add('no-webgl');
+      return;
+    }
+
+    const buffer = (data: Float32Array) => {
+      const made = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, made);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      return made;
+    };
+    const screen = buffer(new Float32Array([-1, -1, 3, -1, -1, 3]));
+    // Two triangles per streak: four random numbers, then which corner this is.
+    const corners = [0, -1, 1, -1, 1, 1, 0, -1, 1, 1, 0, 1];
+    const streaks = buffer(
+      new Float32Array(
+        Array.from({ length: EJECTA_COUNT }, () => {
+          const seed = Array.from({ length: 4 }, Math.random);
+          return Array.from({ length: 6 }, (_, i) => [
+            ...seed,
+            corners[i * 2]!,
+            corners[i * 2 + 1]!,
+          ]);
+        }).flat(2),
+      ),
+    );
+
+    const use = (program: WebGLProgram, time: number) => {
+      gl.useProgram(program);
+      gl.uniform2f(gl.getUniformLocation(program, 'size'), canvas.width, canvas.height);
+      gl.uniform2f(gl.getUniformLocation(program, 'lean'), lean.x, lean.y);
+      gl.uniform1f(gl.getUniformLocation(program, 'time'), time);
+    };
+    const attribute = (
+      program: WebGLProgram,
+      name: string,
+      count: number,
+      stride = 0,
+      start = 0,
+    ) => {
+      const at = gl.getAttribLocation(program, name);
+      gl.enableVertexAttribArray(at);
+      gl.vertexAttribPointer(at, count, gl.FLOAT, false, stride, start);
+    };
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const maxPixels = window.matchMedia('(pointer: coarse)').matches ? 520 : 900;
+    let frame = 0;
+    let last = 0;
+    let visible = true;
+    const isLight = () => !document.documentElement.classList.contains('dark');
+    let light = isLight();
+    let flow = 0; // seconds of motion so far
+    let opened = -60; // when the white hole last opened; long ago on a fresh page
+    const lean = { x: 0, y: 0, toX: 0, toY: 0 };
+
+    const draw = () => {
+      gl.disable(gl.BLEND);
+      gl.bindBuffer(gl.ARRAY_BUFFER, screen);
+      const hole = light ? whiteHole : blackHole;
+      // The white hole's streams repeat every 64 units, so its clock can wrap unseen.
+      use(hole, light ? (flow * 1.3) % 64 : flow);
+      attribute(hole, 'p', 2);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (!light) return;
+
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.bindBuffer(gl.ARRAY_BUFFER, streaks);
+      use(ejecta, flow);
+      gl.uniform1f(gl.getUniformLocation(ejecta, 'age'), flow - opened);
+      attribute(ejecta, 'seed', 4, 24, 0);
+      attribute(ejecta, 'corner', 2, 24, 16);
+      gl.drawArrays(gl.TRIANGLES, 0, EJECTA_COUNT * 6);
+    };
+
+    const loop = (now: number) => {
+      frame = requestAnimationFrame(loop);
+      // 30 frames a second is enough for a slow disk and saves battery.
+      if (now - last < 32) return;
+      flow += Math.min((now - last) / 1000, 0.1);
+      last = now;
+      lean.x += (lean.toX - lean.x) * 0.06;
+      lean.y += (lean.toY - lean.y) * 0.06;
+      draw();
+    };
+
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (still.matches) {
+        lean.x = lean.y = 0;
+        draw();
+      } else if (visible) frame = requestAnimationFrame(loop);
+    };
+
+    const follow = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return;
+      lean.toX = (event.clientX / window.innerWidth) * 2 - 1;
+      lean.toY = 1 - (event.clientY / window.innerHeight) * 2;
+    };
+    const settle = () => (lean.toX = lean.toY = 0);
+    window.addEventListener('pointermove', follow, { passive: true });
+    document.documentElement.addEventListener('pointerleave', settle);
+
+    const resize = new ResizeObserver(() => {
+      // Cap the pixel count: every pixel traces its own light ray.
+      const scale = Math.min(
+        window.devicePixelRatio || 1,
+        maxPixels / Math.max(canvas.clientWidth, 1),
+      );
+      canvas.width = Math.round(canvas.clientWidth * scale);
+      canvas.height = Math.round(canvas.clientHeight * scale);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      draw();
+    });
+    resize.observe(canvas);
+
+    const inView = new IntersectionObserver(([entry]) => {
+      visible = entry!.isIntersecting;
+      update();
+    });
+    inView.observe(canvas);
+    still.addEventListener('change', update);
+    const theme = new MutationObserver(() => {
+      if (light === isLight()) return;
+      light = isLight();
+      // Open with a burst, unless motion is off.
+      opened = still.matches ? flow - 60 : flow;
+      draw();
+    });
+    theme.observe(document.documentElement, { attributeFilter: ['class'] });
+    update();
+
+    // The browser can drop the context, for example after a GPU reset.
+    const lost = (event: Event) => {
+      event.preventDefault();
+      stop();
+      canvas.addEventListener('webglcontextrestored', start, { once: true });
+    };
+    canvas.addEventListener('webglcontextlost', lost);
+
+    stop = () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('pointermove', follow);
+      document.documentElement.removeEventListener('pointerleave', settle);
+      resize.disconnect();
+      inView.disconnect();
+      theme.disconnect();
+      still.removeEventListener('change', update);
+      canvas.removeEventListener('webglcontextlost', lost);
+      stop = () => {};
+    };
+  }
+
+  document.addEventListener('astro:page-load', start);
+  document.addEventListener('astro:before-swap', () => {
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-black-hole]');
+    if (!canvas) return;
+    stop();
+    // Free the GPU context now instead of waiting for garbage collection.
+    canvas.getContext('webgl')?.getExtension('WEBGL_lose_context')?.loseContext();
+  });
+</script>

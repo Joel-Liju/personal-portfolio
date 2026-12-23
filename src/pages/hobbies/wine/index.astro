@@ -1,7 +1,7 @@
 ---
-import { ArrowLeft, ArrowRight } from '@lucide/astro';
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ArrowLeft } from '@lucide/astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import { formatDate } from '@/utils/formatDate';
 
@@ -10,15 +10,15 @@ const wines = (await getCollection('wines', ({ data }) => !data.draft)).sort(
 );
 ---
 
-<BaseLayout title="Wine" description="Bottles worth remembering, tasting notes, and pairings.">
+<BaseLayout title="Wine" description="Tasting notes on bottles I've tried.">
   <section class="mx-auto max-w-5xl px-6 pt-16 pb-24 sm:pt-24">
-    <a href="/hobbies" class="text-ink-soft hover:text-signal font-mono text-xs transition-colors">
+    <a href="/hobbies" class="text-ink-soft hover:text-signal text-sm transition-colors">
       <ArrowLeft aria-hidden="true" size={14} stroke-width={1.75} class="inline-block shrink-0 align-[-0.15em]" /> All hobbies
     </a>
 
     <h1 class="font-display text-ink mt-6 text-4xl font-medium sm:text-5xl">Wine notes</h1>
     <p class="text-ink-soft mt-4 max-w-xl leading-relaxed">
-      Bottles worth remembering, tasting notes, and pairings to revisit.
+      Bottles I've tried, and what I thought of them.
     </p>
 
     <div class="mt-12">
@@ -29,7 +29,7 @@ const wines = (await getCollection('wines', ({ data }) => !data.draft)).sort(
             {wines.map((wine) => (
               <a
                 href={`/hobbies/wine/${wine.id}`}
-                class="group border-line hover:border-signal grid grid-cols-[1fr_auto] items-center gap-4 border-b py-5 transition-colors sm:gap-6"
+                class="row group border-line grid grid-cols-[1fr_auto] items-center gap-4 border-b py-5 transition-colors sm:gap-6"
               >
                 <span class="min-w-0">
                   <span class="font-display text-ink group-hover:text-signal block text-lg transition-colors">
@@ -38,10 +38,9 @@ const wines = (await getCollection('wines', ({ data }) => !data.draft)).sort(
                   <span class="text-ink-soft mt-1 block text-sm">{wine.data.summary}</span>
                 </span>
                 <span class="flex items-center gap-4">
-                  <span class="text-ink-soft hidden font-mono text-[11px] sm:block">
+                  <span class="text-ink-soft hidden text-xs sm:block">
                     {wine.data.region} · {formatDate(wine.data.date, 'compact')}
                   </span>
-                  <ArrowRight aria-hidden="true" size={16} stroke-width={1.75} class="text-ink-soft group-hover:text-signal transition-all group-hover:translate-x-1" />
                 </span>
               </a>
             ))}

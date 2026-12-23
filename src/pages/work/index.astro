@@ -14,9 +14,9 @@ const allWork = (await getCollection('work', ({ data }) => !data.draft)).sort(
   description="Backend and full-stack projects in .NET, SQL Server, Python and Astro."
 >
   <section class="mx-auto max-w-5xl px-6 pt-16 pb-24 sm:pt-24">
-    <SectionHeading eyebrow="Projects" count={allWork.length} />
+    <SectionHeading as="h1" eyebrow="Projects" count={allWork.length} />
     <div>
-      {allWork.map((entry, i) => <WorkRow entry={entry} number={i + 1} />)}
+      {allWork.map((entry) => <WorkRow entry={entry} />)}
     </div>
   </section>
 </BaseLayout>

@@ -22,28 +22,20 @@ export default defineConfig({
   // Astro's built-in Fonts API: self-hosts and optimizes these at build time
   // (no Google-hosted requests, no extra npm packages, automatic preloading).
   // Each cssVariable below is consumed in src/styles/global.css inside the
-  // Tailwind @theme block (--font-display, --font-body, --font-mono).
+  // Tailwind @theme block (--font-display, --font-body).
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Newsreader',
+      name: 'Unbounded',
       cssVariable: '--ff-display',
       weights: ['400', '500'],
-      styles: ['normal', 'italic'],
       subsets: ['latin'],
     },
     {
       provider: fontProviders.google(),
-      name: 'Lato',
+      name: 'Figtree',
       cssVariable: '--ff-body',
       weights: ['400', '500', '600'],
-      subsets: ['latin'],
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'JetBrains Mono',
-      cssVariable: '--ff-mono',
-      weights: ['400', '700'],
       subsets: ['latin'],
     },
   ],

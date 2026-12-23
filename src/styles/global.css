@@ -5,20 +5,18 @@
    preference, so the toggle in <ThemeToggle /> can override the system. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ---------------------------------------------------------------------
-   Design tokens (light values). Edit these five colors to re-skin the
-   entire site — every component reads from the tokens below, nothing
-   hardcodes a hex value.
-   --------------------------------------------------------------------- */
+/* Design tokens. Every component reads from these. Dark (the default) is the
+   night around a black hole; light is the space a white hole has filled. */
 :root {
   color-scheme: light;
 
-  --paper: #f7f5f0; /* page background */
-  --ink: #1a1816; /* primary text */
-  --ink-soft: #5a544c; /* secondary text */
-  --signal: #a3361b; /* the one accent color */
-  --line: #d9d3c7; /* borders, rules */
-  --surface: #ffffff; /* cards, raised panels */
+  --paper: #ffffff; /* page background */
+  --ink: #0c1533; /* primary text */
+  --ink-soft: #48516e; /* secondary text */
+  --signal: #1648c8; /* white-hole blue; dark mode uses disk orange */
+  --line: #d5ddee; /* borders */
+  --surface: #f4f7ff; /* cards, raised panels */
+  --starlight: rgb(22 72 200 / 0.09); /* pool of light under the pointer */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 150ms;
   --dur-base: 250ms;
@@ -28,12 +26,13 @@
 .dark {
   color-scheme: dark;
 
-  --paper: #141210;
-  --ink: #f2eee6;
-  --ink-soft: #b8b0a3;
-  --signal: #e0704f;
-  --line: #4a433b;
-  --surface: #26221e;
+  --paper: #05070e;
+  --ink: #e9edf8;
+  --ink-soft: #a8b1ca;
+  --signal: #ffab5e;
+  --line: #252c42;
+  --surface: #0d111f;
+  --starlight: rgb(170 196 255 / 0.1);
 }
 
 /* `inline` keeps these resolving against the live --paper/--ink/etc custom
@@ -48,16 +47,15 @@
   --color-surface: var(--surface);
 
   /* Astro's Fonts API exposes the loaded families on --ff-* (see
-     astro.config.mjs). These map them to font-display / font-body /
-     font-mono utility classes. */
+     astro.config.mjs). These map them to font-display / font-body
+     utility classes. */
   --font-display: var(--ff-display);
   --font-body: var(--ff-body);
-  --font-mono: var(--ff-mono);
 }
 
 @layer base {
   * {
-    border-color: var(--color-line);
+    border-color: var(--line);
   }
 
   body {
@@ -65,6 +63,18 @@
     color: var(--color-ink);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2 {
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
   }
 
   [data-reveal] {
@@ -90,8 +100,14 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-signal);
+    outline: 2px solid var(--signal);
     outline-offset: 3px;
+  }
+
+  /* Jump targets receive focus from in-page links; they are not controls. */
+  section[tabindex='-1']:focus-visible,
+  header[tabindex='-1']:focus-visible {
+    outline: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -120,8 +136,17 @@
   --tw-prose-bullets: var(--color-signal);
   --tw-prose-hr: var(--color-line);
   --tw-prose-quotes: var(--color-ink);
-  --tw-prose-quote-borders: var(--color-signal);
   --tw-prose-code: var(--color-ink);
+}
+.prose :where(blockquote) {
+  border: 0;
+  padding: 0;
+  font-style: normal;
+  font-weight: 400;
+}
+.prose :where(blockquote p)::before,
+.prose :where(blockquote p)::after {
+  content: none;
 }
 .prose :where(h2, h3, h4) {
   font-family: var(--font-display);
@@ -168,33 +193,6 @@ a:is(:hover, :focus-visible) > .ink-link,
   }
 }
 
-.section-rule {
-  position: relative;
-  padding-bottom: calc(0.75rem + 1px);
-}
-
-.section-rule::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: var(--line);
-  transform-origin: left;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .motion-ready .section-rule::after {
-    transform: scaleX(0);
-    transition: transform var(--dur-slow) var(--ease-out) 100ms;
-  }
-
-  .motion-ready .section-rule.is-visible::after {
-    transform: scaleX(1);
-  }
-}
-
 html.theme-switching,
 html.theme-switching *,
 html.theme-switching *::before,
@@ -210,6 +208,115 @@ html.theme-switching *::after {
 @media (prefers-reduced-motion: reduce) {
   html.theme-switching,
   html.theme-switching * {
+    transition: none;
+  }
+}
+
+/* The theme sweeps out of the white hole, or back into the black one. Origin and
+   reach (--wave-*) are set in ThemeToggle. */
+@property --wave {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes wave-out {
+  from {
+    --wave: -12rem;
+  }
+  to {
+    --wave: var(--wave-reach);
+  }
+}
+html.theme-wave * {
+  view-transition-name: none !important;
+}
+html.theme-wave::view-transition {
+  pointer-events: none;
+}
+html.theme-wave::view-transition-old(root),
+html.theme-wave::view-transition-new(root) {
+  animation: none !important;
+  mix-blend-mode: normal;
+}
+html.theme-wave:not(.dark)::view-transition-new(root),
+html.theme-wave.dark::view-transition-old(root) {
+  z-index: 1;
+  -webkit-mask-image: radial-gradient(
+    circle at var(--wave-x) var(--wave-y),
+    #000 var(--wave),
+    transparent calc(var(--wave) + 12rem)
+  );
+  mask-image: radial-gradient(
+    circle at var(--wave-x) var(--wave-y),
+    #000 var(--wave),
+    transparent calc(var(--wave) + 12rem)
+  );
+}
+html.theme-wave:not(.dark)::view-transition-new(root) {
+  animation: wave-out 1300ms cubic-bezier(0.45, 0, 0.25, 1) both !important;
+}
+html.theme-wave.dark::view-transition-old(root) {
+  animation: wave-out 1100ms cubic-bezier(0.45, 0, 0.25, 1) reverse both !important;
+}
+
+/* Small phones with enlarged text: keep long title words on the screen. */
+@media (max-width: 15em) {
+  main h1 {
+    font-size: min(2rem, 12vw);
+  }
+}
+
+/* Rows catch light: a faint pool and a bright stretch of the rule follow the
+   pointer (--mx/--my, set in BaseLayout). Linked rows also nudge their title. */
+.row {
+  position: relative;
+}
+.row::before,
+.row::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out);
+}
+.row::before {
+  inset: 0 -1.5rem;
+  z-index: -1;
+  background: radial-gradient(
+    20rem 9rem at calc(var(--mx, 0px) + 1.5rem) var(--my, 50%),
+    var(--starlight),
+    transparent
+  );
+}
+.row::after {
+  inset: auto 0 -1px;
+  height: 1px;
+  background: radial-gradient(16rem 1rem at var(--mx, 0px) 50%, var(--signal), transparent);
+}
+a.row .font-display {
+  transition:
+    transform 400ms var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) {
+  .row:hover::before,
+  .row:hover::after {
+    opacity: 1;
+  }
+  a.row:hover .font-display {
+    transform: translateX(0.5rem);
+  }
+}
+a.row:is(:focus-visible, :active)::after {
+  opacity: 1;
+  background: var(--signal);
+}
+a.row:focus-visible .font-display {
+  transform: translateX(0.5rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  a.row .font-display {
+    transform: none !important;
     transition: none;
   }
 }

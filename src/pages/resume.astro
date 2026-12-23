@@ -4,7 +4,7 @@ import Button from '@/components/Button.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import Skills from '@/components/Skills.astro';
 import { SITE } from '@/site.config';
-import { ArrowUpRight, Award, Download, Mail, MapPin, Phone } from '@lucide/astro';
+import { Download, Mail, MapPin, Phone } from '@lucide/astro';
 import BrandIcon from '@/components/BrandIcon.astro';
 
 const experience = [
@@ -17,7 +17,7 @@ const experience = [
     ],
   },
   {
-    title: 'Programmer Analyst — Niagara College (ESS)',
+    title: 'Programmer Analyst, Niagara College (ESS)',
     details: 'Welland, ON · Jul 2023 – Jun 2026',
     bullets: [
       'Built an internal, recurring Career Fair registration system in C#, Blazor (.NET 10) and SQL Server, with APIs for vendor spot requests and an organizer dashboard for registrations, attendance, food requests and fundraising. Azure handled authentication; tests ran through Azure DevOps.',
@@ -27,7 +27,7 @@ const experience = [
     ],
   },
   {
-    title: 'Junior Developer (Co-op) — Digital Garage, MTO',
+    title: 'Junior Developer (Co-op), Digital Garage, MTO',
     details: 'St. Catharines, ON · May 2022 – Aug 2022',
     bullets: [
       'Delivered full-stack features for an internal web application using C#, React and SQL; refactored repeated logic into shared functions and split oversized functions into focused components.',
@@ -37,7 +37,7 @@ const experience = [
     ],
   },
   {
-    title: 'Junior Technical Analyst (Co-op) — MTO',
+    title: 'Junior Technical Analyst (Co-op), MTO',
     details: 'St. Catharines, ON · Jun 2020 – Aug 2020',
     bullets: [
       'Audited Azure resource groups and restructured tagging schemas to map asset utilization.',
@@ -64,12 +64,12 @@ const leadership = [
   {
     title: 'Computer Science Club President (2020–2021)',
     description:
-      'coordinated club executives and external stakeholders to plan hybrid workshops and deliver technical training.',
+      'Coordinated club executives and external stakeholders to plan hybrid workshops and deliver technical training.',
   },
   {
     title: 'International Collegiate Programming Contest (2021)',
     description:
-      'collaborated on algorithmic problems under runtime and data constraints.',
+      'Collaborated on algorithmic problems under runtime and data constraints.',
   },
 ];
 
@@ -77,12 +77,12 @@ const additionalExperience = [
   {
     title: 'Drop-in Tutor, Brock University (2022–2023)',
     description:
-      'designed and taught a C++ curriculum covering object-oriented programming and system logic.',
+      'Designed and taught a C++ curriculum covering object-oriented programming and system logic.',
   },
   {
     title: "Crew / Team Lead, McDonald's (2019–2023)",
     description:
-      'led kitchen operations and cross-functional teams; awarded Employee of the Year.',
+      'Led kitchen operations and cross-functional teams; awarded Employee of the Year.',
   },
 ];
 
@@ -90,12 +90,12 @@ const volunteerWork = [
   {
     title: 'Church Volunteer, St. Catharines (2019–2026)',
     description:
-      'operated graphics, lighting and audio for weekly services and led a weekly young-adults group.',
+      'Operated graphics, lighting and audio for weekly services and led a weekly young-adults group.',
   },
   {
     title: 'Canada Games 2022 Niagara (Aug 2022)',
     description:
-      'provided event technical support and coordinated meal distribution for volunteers.',
+      'Provided event technical support and coordinated meal distribution for volunteers.',
   },
 ];
 
@@ -132,11 +132,14 @@ const credentials: Credential[] = [
   },
 ];
 
+// A word joiner each side of the dash keeps "2020–2021" on one line.
+const keepYears = (title: string) => title.replace(/(\d)–(\d)/g, '$1\u2060–\u2060$2');
+
 const resumeSections = [
   { id: 'resume-overview', label: 'Overview' },
-  { id: 'resume-skills', label: 'Tool Belt' },
   { id: 'resume-experience', label: 'Experience' },
   { id: 'resume-projects', label: 'Projects' },
+  { id: 'resume-skills', label: 'Tool Belt' },
   { id: 'resume-education', label: 'Education' },
   { id: 'resume-credentials', label: 'Certificates & Badges' },
   { id: 'resume-leadership', label: 'Leadership' },
@@ -149,13 +152,12 @@ const resumeSections = [
   title="Resume"
   description={`Resume for ${SITE.name}, Software Engineer.`}
 >
-  <article class="resume-page mx-auto max-w-5xl px-6 pt-12 pb-24 sm:pt-20">
-    <header id="resume-overview" tabindex="-1" class="resume-intro border-line bg-surface rounded-3xl border p-6 sm:p-10">
+  <article class="resume-page wrap-anywhere mx-auto max-w-5xl px-6 pt-12 pb-24 sm:pt-20">
+    <header id="resume-overview" tabindex="-1" class="resume-intro">
       <div class="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
         <div class="max-w-2xl">
-          <p class="text-signal mb-4 font-mono text-xs tracking-[0.2em] uppercase">Resume</p>
-          <h1 class="font-display text-ink text-4xl font-medium sm:text-6xl">{SITE.name}</h1>
-          <p class="text-signal mt-2 font-display text-xl sm:text-2xl">Software Engineer — .NET Backend and Full Stack</p>
+          <h1 class="font-display text-ink text-3xl font-medium sm:text-4xl">{SITE.name}</h1>
+          <p class="text-signal mt-3 text-lg sm:text-xl">Software Engineer, .NET Backend and Full Stack</p>
           <p class="text-ink-soft mt-6 max-w-2xl leading-relaxed">
             Software engineer with 3 years of experience building backend and full-stack
             applications with C#, .NET, Blazor and SQL Server. Built APIs and internal systems,
@@ -170,12 +172,12 @@ const resumeSections = [
         </div>
       </div>
 
-      <div class="border-line text-ink-soft mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t pt-5 font-mono text-xs">
-        <span class="inline-flex items-center gap-1.5"><MapPin aria-hidden="true" size={13} stroke-width={1.75} />Kottayam, Kerala</span>
-        <a class="inline-flex items-center gap-1.5 hover:text-signal transition-colors" href={`mailto:${SITE.email}`}><Mail aria-hidden="true" size={13} stroke-width={1.75} /><!--email_off-->{SITE.email}<!--/email_off--></a>
-        <a class="inline-flex items-center gap-1.5 hover:text-signal transition-colors" href="tel:+919544759865"><Phone aria-hidden="true" size={13} stroke-width={1.75} />+91 95447 59865</a>
-        <a class="inline-flex items-center gap-1.5 hover:text-signal transition-colors" href={SITE.social[1].href}><BrandIcon name="github" size={12} />GitHub</a>
-        <a class="inline-flex items-center gap-1.5 hover:text-signal transition-colors" href={SITE.social[2].href}><BrandIcon name="linkedin" size={11} />LinkedIn</a>
+      <div class="border-line text-ink-soft mt-8 flex flex-wrap gap-x-6 gap-y-2 border-y py-5">
+        <span class="inline-flex items-center gap-1.5"><MapPin aria-hidden="true" size={15} stroke-width={1.75} />Kottayam, Kerala</span>
+        <a class="hover:text-signal inline-flex items-center gap-1.5 transition-colors" href={`mailto:${SITE.email}`}><Mail aria-hidden="true" size={15} stroke-width={1.75} /><!--email_off-->{SITE.email}<!--/email_off--></a>
+        <a class="hover:text-signal inline-flex items-center gap-1.5 transition-colors" href="tel:+919544759865"><Phone aria-hidden="true" size={15} stroke-width={1.75} />+91 95447 59865</a>
+        <a class="hover:text-signal inline-flex items-center gap-1.5 transition-colors" href={SITE.social[1].href}><BrandIcon name="github" size={14} />GitHub</a>
+        <a class="hover:text-signal inline-flex items-center gap-1.5 transition-colors" href={SITE.social[2].href}><BrandIcon name="linkedin" size={13} />LinkedIn</a>
       </div>
     </header>
 
@@ -225,19 +227,17 @@ const resumeSections = [
       </nav>
     </details>
 
-    <Skills id="resume-skills" />
-
     <section id="resume-experience" tabindex="-1" class="mt-14">
       <SectionHeading eyebrow="Experience" />
-      <div class="space-y-4">
+      <div class="border-line border-t">
         {experience.map((job) => (
-          <article class:list={["resume-role border-line bg-surface rounded-2xl border p-5 sm:p-7", { "resume-role-featured": experience.indexOf(job) === 0 }]}>
+          <article class="row border-line border-b py-7">
             <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
               <h3 class="font-display text-ink text-lg font-medium sm:text-xl">{job.title}</h3>
-              <p class="resume-date text-ink-soft shrink-0 font-mono text-xs">{job.details}</p>
+              <p class="text-ink-soft shrink-0 text-sm">{job.details}</p>
             </div>
-            <ul class="text-ink-soft mt-4 space-y-2 text-sm leading-relaxed">
-              {job.bullets.map((bullet) => <li class="flex gap-3"><span class="text-signal">•</span><span>{bullet}</span></li>)}
+            <ul class="text-ink-soft mt-4 max-w-3xl space-y-2 leading-relaxed">
+              {job.bullets.map((bullet) => <li class="flex gap-3"><span class="text-signal">•</span><span class="min-w-0">{bullet}</span></li>)}
             </ul>
           </article>
         ))}
@@ -246,21 +246,23 @@ const resumeSections = [
 
     <section id="resume-projects" tabindex="-1" class="mt-14">
       <SectionHeading eyebrow="Selected Python Projects" />
-      <div class="grid gap-4 md:grid-cols-2">
+      <div class="border-line grid grid-cols-1 gap-x-12 gap-y-8 border-t pt-6 md:grid-cols-2">
         {projects.map((project) => (
-          <article class="border-line bg-surface rounded-2xl border p-5 sm:p-7">
+          <article>
             <h3 class="font-display text-ink text-lg font-medium">{project.title}</h3>
-            <p class="text-ink-soft mt-3 text-sm leading-relaxed">{project.description}</p>
+            <p class="text-ink-soft mt-2 leading-relaxed">{project.description}</p>
           </article>
         ))}
       </div>
     </section>
 
+    <Skills id="resume-skills" />
+
     <section id="resume-education" tabindex="-1" class="mt-14">
       <SectionHeading eyebrow="Education" />
-      <div class="resume-education border-line bg-surface rounded-2xl border p-5 sm:p-7">
+      <div class="border-line border-t pt-6">
         <h3 class="font-display text-ink text-lg font-medium">Brock University</h3>
-        <p class="text-ink-soft mt-2 text-sm leading-relaxed">
+        <p class="text-ink-soft mt-2 max-w-3xl leading-relaxed">
           Honours B.Sc. Computer Science, Minor in Economics, Jan 2019 – Jan 2023. Dean's Honour
           List (years 1, 2, and 3).
         </p>
@@ -269,62 +271,39 @@ const resumeSections = [
 
     <section id="resume-credentials" tabindex="-1" class="mt-14">
       <SectionHeading eyebrow="Certificates & Badges" count={credentials.length} />
-      <div class="grid gap-4 md:grid-cols-2">
+      <ul class="border-line border-t">
         {credentials.map((credential) => (
-          <article class="resume-credential border-line bg-surface rounded-2xl border p-5 sm:p-6">
-            <div class="flex items-start gap-4">
-              <span class="resume-credential-mark grid size-12 shrink-0 place-items-center rounded-xl">
-                <Award aria-hidden="true" size={24} stroke-width={1.5} />
-              </span>
-              <div class="min-w-0 flex-1">
-                <p class="text-signal font-mono text-[0.625rem] tracking-[0.16em] uppercase">
-                  {credential.kind}
-                </p>
-                <h3 class="font-display text-ink mt-1 text-lg font-medium">
-                  {credential.title}
-                </h3>
-                <p class="text-ink-soft mt-1 text-sm">
-                  {credential.issuer}
-                  {credential.issued && <> · {credential.issued}</>}
-                </p>
-              </div>
+          <li class="row border-line flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b py-5">
+            <div>
+              <h3 class="font-display text-ink font-medium">{credential.title}</h3>
+              <p class="text-ink-soft mt-1 text-sm">
+                {[credential.issuer, credential.issued].filter(Boolean).join(', ')}
+              </p>
             </div>
-            {(credential.verificationUrl || credential.pdfUrl) && (
-              <div class="mt-5 flex flex-wrap gap-2 border-t border-line pt-4">
-                {credential.verificationUrl && (
-                  <a
-                    class="border-line text-ink-soft hover:border-signal hover:text-signal inline-flex items-center gap-2 rounded-full border px-3 py-2 font-mono text-[0.625rem] tracking-wide uppercase transition-colors"
-                    href={credential.verificationUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Verify badge <ArrowUpRight aria-hidden="true" size={12} stroke-width={1.75} />
-                  </a>
-                )}
-                {credential.pdfUrl && (
-                  <a
-                    class="border-line text-ink-soft hover:border-signal hover:text-signal inline-flex items-center gap-2 rounded-full border px-3 py-2 font-mono text-[0.625rem] tracking-wide uppercase transition-colors"
-                    href={credential.pdfUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    View PDF <ArrowUpRight aria-hidden="true" size={12} stroke-width={1.75} />
-                  </a>
-                )}
-              </div>
-            )}
-          </article>
+            <div class="flex gap-5">
+              {credential.verificationUrl && (
+                <a class="text-signal ink-link-rest text-sm" href={credential.verificationUrl} target="_blank" rel="noreferrer">
+                  Verify {credential.kind.toLowerCase()}
+                </a>
+              )}
+              {credential.pdfUrl && (
+                <a class="text-signal ink-link-rest text-sm" href={credential.pdfUrl} target="_blank" rel="noreferrer">
+                  View PDF
+                </a>
+              )}
+            </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
 
     <section id="resume-leadership" tabindex="-1" class="mt-14">
       <SectionHeading eyebrow="Extracurricular & Leadership" />
-      <div class="grid gap-4 md:grid-cols-2">
+      <div class="border-line grid grid-cols-1 gap-x-12 gap-y-8 border-t pt-6 md:grid-cols-2">
         {leadership.map((item) => (
-          <article class="border-line bg-surface rounded-2xl border p-5 sm:p-7">
-            <h3 class="font-display text-ink text-lg font-medium">{item.title}</h3>
-            <p class="text-ink-soft mt-3 text-sm leading-relaxed">{item.description}</p>
+          <article>
+            <h3 class="font-display text-ink text-lg font-medium">{keepYears(item.title)}</h3>
+            <p class="text-ink-soft mt-2 leading-relaxed">{item.description}</p>
           </article>
         ))}
       </div>
@@ -332,11 +311,11 @@ const resumeSections = [
 
     <section id="resume-additional" tabindex="-1" class="mt-14">
       <SectionHeading eyebrow="Additional Experience" />
-      <div class="grid gap-4 md:grid-cols-2">
+      <div class="border-line grid grid-cols-1 gap-x-12 gap-y-8 border-t pt-6 md:grid-cols-2">
         {additionalExperience.map((item) => (
-          <article class="border-line bg-surface rounded-2xl border p-5 sm:p-7">
-            <h3 class="font-display text-ink text-lg font-medium">{item.title}</h3>
-            <p class="text-ink-soft mt-3 text-sm leading-relaxed">{item.description}</p>
+          <article>
+            <h3 class="font-display text-ink text-lg font-medium">{keepYears(item.title)}</h3>
+            <p class="text-ink-soft mt-2 leading-relaxed">{item.description}</p>
           </article>
         ))}
       </div>
@@ -344,11 +323,11 @@ const resumeSections = [
 
     <section id="resume-volunteer" tabindex="-1" class="mt-14">
       <SectionHeading eyebrow="Volunteer Work" />
-      <div class="grid gap-4 md:grid-cols-2">
+      <div class="border-line grid grid-cols-1 gap-x-12 gap-y-8 border-t pt-6 md:grid-cols-2">
         {volunteerWork.map((item) => (
-          <article class="border-line bg-surface rounded-2xl border p-5 sm:p-7">
-            <h3 class="font-display text-ink text-lg font-medium">{item.title}</h3>
-            <p class="text-ink-soft mt-3 text-sm leading-relaxed">{item.description}</p>
+          <article>
+            <h3 class="font-display text-ink text-lg font-medium">{keepYears(item.title)}</h3>
+            <p class="text-ink-soft mt-2 leading-relaxed">{item.description}</p>
           </article>
         ))}
       </div>
@@ -362,17 +341,15 @@ const resumeSections = [
     z-index: 20;
     top: 50%;
     left: max(1rem, calc((100vw - 64rem) / 2 - 8.5rem));
-    width: 7.25rem;
+    width: 7.75rem;
     transform: translateY(-50%);
   }
 
   .resume-section-label {
     margin-bottom: 0.75rem;
     color: var(--color-ink-soft);
-    font-family: var(--font-mono);
-    font-size: 0.5625rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
   }
 
   .resume-section-rail ol {
@@ -384,8 +361,8 @@ const resumeSections = [
     display: block;
     padding: 0.4rem 0 0.4rem 0.75rem;
     color: var(--color-ink-soft);
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
     line-height: 1.35;
     transition: color 180ms ease;
   }
@@ -415,43 +392,6 @@ const resumeSections = [
 
   .resume-page [id^='resume-'] {
     scroll-margin-top: 7rem;
-  }
-
-  .resume-role {
-    position: relative;
-    transition: border-color 180ms ease;
-  }
-
-  .resume-role:hover {
-    border-color: color-mix(in srgb, var(--color-signal) 48%, var(--color-line));
-  }
-
-  .resume-role-featured {
-    border-left: 3px solid var(--color-signal);
-  }
-
-  .resume-date {
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--color-signal) 9%, var(--color-surface));
-    padding: 0.4rem 0.65rem;
-  }
-
-  .resume-education {
-    background: color-mix(in srgb, var(--color-signal) 4%, var(--color-surface));
-  }
-
-  .resume-credential {
-    border-top: 2px solid color-mix(in srgb, var(--color-signal) 42%, var(--color-line));
-    transition: border-color 180ms ease;
-  }
-
-  .resume-credential:hover {
-    border-color: color-mix(in srgb, var(--color-signal) 58%, var(--color-line));
-  }
-
-  .resume-credential-mark {
-    background: color-mix(in srgb, var(--color-signal) 10%, var(--color-surface));
-    color: var(--color-signal);
   }
 
   :global(html:has(.resume-page)) {
@@ -496,10 +436,9 @@ const resumeSections = [
       z-index: 30;
       top: 5rem;
       margin: 1rem 0 0.75rem;
-      border: 1px solid color-mix(in srgb, var(--color-signal) 42%, var(--color-line));
-      border-left: 3px solid var(--color-signal);
+      border: 1px solid var(--color-line);
       border-radius: 0.875rem;
-      background: color-mix(in srgb, var(--color-surface) 90%, var(--color-signal));
+      background: var(--color-surface);
     }
 
     .resume-section-menu summary {
@@ -510,22 +449,13 @@ const resumeSections = [
       padding: 0.65rem 0.9rem;
       color: var(--color-ink-soft);
       cursor: pointer;
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      letter-spacing: 0.08em;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
       list-style: none;
-      text-transform: uppercase;
     }
 
     .resume-section-menu summary::-webkit-details-marker {
       display: none;
-    }
-
-    .resume-section-menu summary span:first-child {
-      border-radius: 0.35rem;
-      background: color-mix(in srgb, var(--color-signal) 12%, var(--color-surface));
-      padding: 0.25rem 0.4rem;
-      color: var(--color-signal);
     }
 
     .resume-section-menu summary span:nth-child(2) {
@@ -564,8 +494,8 @@ const resumeSections = [
       border-radius: 0.5rem;
       padding: 0.65rem 0.7rem;
       color: var(--color-ink-soft);
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
       transition:
         background-color 180ms ease,
         color 180ms ease;
@@ -587,7 +517,6 @@ const resumeSections = [
       scroll-behavior: auto;
     }
 
-    .resume-role,
     .resume-section-menu summary svg {
       transition: none;
     }

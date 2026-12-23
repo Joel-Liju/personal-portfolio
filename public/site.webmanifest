@@ -1,6 +1,6 @@
 {
-  "name": "MyWebSite",
-  "short_name": "MySite",
+  "name": "Joel Liju Jacob",
+  "short_name": "Joel Jacob",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
@@ -15,7 +15,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#F7F5F0",
-  "background_color": "#F7F5F0",
+  "theme_color": "#05070e",
+  "background_color": "#05070e",
   "display": "standalone"
 }
