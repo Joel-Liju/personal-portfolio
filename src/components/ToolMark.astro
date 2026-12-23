@@ -1,0 +1,78 @@
+---
+export interface Tool {
+  label: string;
+  logo?: { src: string };
+  /** Letters shown when a tool has no logo of its own. */
+  mark?: string;
+  /**
+   * How the logo is adjusted to stay visible without a tile:
+   * white = one dark colour, turned white in dark mode; lift = brightened in
+   * dark mode; rim = outlined in dark mode; ink = too pale for light mode.
+   */
+  tone?: 'white' | 'lift' | 'rim' | 'ink';
+  /** Shown in the belt before a group is picked. */
+  recent?: boolean;
+}
+
+interface Props {
+  tool: Tool;
+}
+
+const { tool } = Astro.props;
+---
+
+{
+  tool.logo ? (
+    <img
+      class="tool-mark"
+      data-tone={tool.tone}
+      src={tool.logo.src}
+      alt=""
+      width="32"
+      height="32"
+      decoding="async"
+    />
+  ) : (
+    <span class="tool-mark tool-letters font-display" aria-hidden="true">
+      {tool.mark}
+    </span>
+  )
+}
+
+<style>
+  .tool-mark {
+    display: block;
+    width: var(--mark, 2rem);
+    height: var(--mark, 2rem);
+    object-fit: contain;
+  }
+  .tool-letters {
+    display: grid;
+    place-items: center;
+    font-size: calc(var(--mark, 2rem) * 0.38);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  /* Screen only: a logo turned white would vanish on paper. */
+  @media screen {
+    :global(.dark) [data-tone='white'] {
+      filter: brightness(0) invert(1);
+    }
+    :global(.dark) [data-tone='lift'] {
+      filter: brightness(1.6);
+    }
+    :global(.dark) [data-tone='rim'] {
+      filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+    }
+    :global(html:not(.dark)) [data-tone='ink'] {
+      filter: brightness(0);
+    }
+  }
+  @media print {
+    [data-tone='ink'] {
+      filter: brightness(0);
+    }
+  }
+</style>

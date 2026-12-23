@@ -320,3 +320,22 @@ a.row:focus-visible .font-display {
     transition: none;
   }
 }
+
+/* Paper: always the light palette, with nothing waiting to scroll into view. */
+@media print {
+  .dark {
+    color-scheme: light;
+
+    --paper: #ffffff;
+    --ink: #0c1533;
+    --ink-soft: #48516e;
+    --signal: #1648c8;
+    --line: #d5ddee;
+    --surface: #f4f7ff;
+  }
+  .motion-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
