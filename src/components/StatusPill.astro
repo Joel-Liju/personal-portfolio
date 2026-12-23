@@ -13,10 +13,10 @@ const {
   longitude = 76.5222,
   timezone = "Asia/Kolkata",
   locationName = "Kottayam, Kerala",
-  statusText = "Open to new roles · remote or relocation"
+  statusText = "Open to new roles, remote or relocation"
 } = Astro.props;
 
-const staticText = `${statusText} — ${locationName}`;
+const staticText = `${statusText} · ${locationName}`;
 const total = staticText.length;
 let idx = 0;
 const words = staticText.split(" ").map((word) => {
@@ -103,7 +103,7 @@ const words = staticText.split(" ").map((word) => {
 </script>
 
 <style>
-  .status-line { font: 0.75rem/1.6 var(--font-mono); color: var(--ink-soft); margin: 0; }
+  .status-line { font: 0.875rem/1.6 var(--font-body); color: var(--ink-soft); margin: 0; }
   .dot { display: inline-block; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--signal); margin-right: 0.6rem; vertical-align: middle; }
   .w { white-space: nowrap; }
   .caret { display: inline-block; position: relative; width: 0; }

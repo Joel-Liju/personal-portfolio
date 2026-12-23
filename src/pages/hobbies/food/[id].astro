@@ -25,38 +25,37 @@ const formattedDate = formatDate(date);
   <article class="mx-auto max-w-5xl px-6 pt-16 pb-24 sm:pt-24">
     <a
       href="/hobbies/food"
-      class="text-ink-soft hover:text-signal font-mono text-xs transition-colors"
+      class="text-ink-soft hover:text-signal text-sm transition-colors"
     >
       ← All recipes
     </a>
 
-    <p class="text-ink-soft mt-8 font-mono text-xs tracking-[0.2em] uppercase">Recipe</p>
-    <h1 class="font-display text-ink mt-3 max-w-2xl text-4xl font-medium sm:text-5xl">
+    <h1 class="font-display text-ink mt-6 max-w-2xl text-4xl font-medium sm:text-5xl">
       {title}
     </h1>
     <p class="text-ink-soft mt-4 max-w-2xl leading-relaxed">{summary}</p>
 
-    <dl class="border-line mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-line sm:grid-cols-4 lg:grid-cols-5">
-      <div class="bg-surface px-4 py-4 sm:px-5">
-        <dt class="text-ink-soft font-mono text-[11px] uppercase tracking-wide">Prep</dt>
-        <dd class="font-display text-ink mt-1 text-lg">{prepTime}</dd>
+    <dl class="border-line mt-8 flex flex-wrap gap-x-10 gap-y-4 border-y py-5">
+      <div>
+        <dt class="text-ink-soft text-sm">Prep</dt>
+        <dd class="text-ink mt-0.5">{prepTime}</dd>
       </div>
-      <div class="bg-surface px-4 py-4 sm:px-5">
-        <dt class="text-ink-soft font-mono text-[11px] uppercase tracking-wide">Cook</dt>
-        <dd class="font-display text-ink mt-1 text-lg">{cookTime}</dd>
+      <div>
+        <dt class="text-ink-soft text-sm">Cook</dt>
+        <dd class="text-ink mt-0.5">{cookTime}</dd>
       </div>
-      <div class="bg-surface px-4 py-4 sm:px-5">
-        <dt class="text-ink-soft font-mono text-[11px] uppercase tracking-wide">Serves</dt>
-        <dd class="font-display text-ink mt-1 text-lg">{servings}</dd>
+      <div>
+        <dt class="text-ink-soft text-sm">Serves</dt>
+        <dd class="text-ink mt-0.5">{servings}</dd>
       </div>
-      <div class="bg-surface px-4 py-4 sm:px-5">
-        <dt class="text-ink-soft font-mono text-[11px] uppercase tracking-wide">Added</dt>
-        <dd class="font-display text-ink mt-1 text-lg">{formattedDate}</dd>
+      <div>
+        <dt class="text-ink-soft text-sm">Added</dt>
+        <dd class="text-ink mt-0.5">{formattedDate}</dd>
       </div>
       {typeof rating === 'number' && (
-        <div class="bg-surface px-4 py-4 sm:px-5">
-          <dt class="text-ink-soft font-mono text-[11px] uppercase tracking-wide">Rating</dt>
-          <dd class="font-display text-ink mt-1 text-lg">{rating}/5</dd>
+        <div>
+          <dt class="text-ink-soft text-sm">Rating</dt>
+          <dd class="text-ink mt-0.5">{rating}/5</dd>
         </div>
       )}
     </dl>
@@ -64,7 +63,7 @@ const formattedDate = formatDate(date);
     {description.length > 0 && (
       <ul class="mt-4 flex flex-wrap gap-2" aria-label="Recipe tags">
         {description.map((desc) => (
-          <li class="border-line text-ink-soft rounded-full border bg-surface/70 px-3 py-1 font-mono text-[11px]">
+          <li class="border-line text-ink-soft rounded-full border bg-surface/70 px-3 py-1 text-xs">
             {desc}
           </li>
         ))}
@@ -78,7 +77,7 @@ const formattedDate = formatDate(date);
             <li>
               <a
                 href={`#${heading.slug}`}
-                class="border-line text-ink-soft hover:border-signal hover:text-signal inline-flex rounded-full border px-3 py-2 font-mono text-xs transition-colors"
+                class="border-line text-ink-soft hover:border-signal hover:text-signal inline-flex rounded-full border px-3 py-2 text-sm transition-colors"
               >
                 {heading.text}
               </a>
@@ -98,9 +97,9 @@ const formattedDate = formatDate(date);
           href={url}
           target="_blank"
           rel="noreferrer"
-          class="text-signal mt-10 inline-flex font-mono text-xs hover:underline"
+          class="text-signal mt-10 inline-flex text-sm hover:underline"
         >
-          View original recipe in a new tab →
+          View original recipe in a new tab
         </a>
       )
     }

@@ -11,13 +11,13 @@ const allRecipes = (await getCollection('recipes', ({ data }) => !data.draft)).s
 
 <BaseLayout title="Recipes" description="A collection of recipes I enjoy making.">
   <section class="mx-auto max-w-5xl px-6 pt-16 pb-24 sm:pt-24">
-    <a href="/hobbies" class="text-ink-soft hover:text-signal font-mono text-xs transition-colors">
+    <a href="/hobbies" class="text-ink-soft hover:text-signal text-sm transition-colors">
       ← All hobbies
     </a>
 
     <h1 class="font-display text-ink mt-6 text-4xl font-medium sm:text-5xl">Recipes</h1>
     <p class="text-ink-soft mt-4 max-w-xl leading-relaxed">
-      A collection of recipes I enjoy making, with notes to make them easier to revisit.
+      Dishes I cook at home, with my own notes on each.
     </p>
 
     <div class="mt-12">
@@ -27,7 +27,7 @@ const allRecipes = (await getCollection('recipes', ({ data }) => !data.draft)).s
           allRecipes.map((entry) => (
             <a
               href={`/hobbies/food/${entry.id}`}
-              class="group border-line hover:border-signal grid grid-cols-[1fr_auto] items-center gap-4 border-b py-5 transition-colors sm:gap-6"
+              class="row group border-line grid grid-cols-[1fr_auto] items-center gap-4 border-b py-5 transition-colors sm:gap-6"
             >
               <span class="min-w-0">
                 <span class="font-display text-ink group-hover:text-signal block text-lg transition-colors">
@@ -36,14 +36,8 @@ const allRecipes = (await getCollection('recipes', ({ data }) => !data.draft)).s
                 <span class="text-ink-soft mt-1 block text-sm">{entry.data.summary}</span>
               </span>
               <span class="flex items-center gap-4">
-                <span class="text-ink-soft hidden font-mono text-[11px] sm:block">
+                <span class="text-ink-soft hidden text-xs sm:block">
                   {formatDate(entry.data.date, 'compact')}
-                </span>
-                <span
-                  aria-hidden="true"
-                  class="text-ink-soft group-hover:text-signal transition-all group-hover:translate-x-1"
-                >
-                  →
                 </span>
               </span>
             </a>

@@ -1,0 +1,159 @@
+---
+/**
+ * A star field that bends around the mouse the way light bends around a mass,
+ * and is otherwise still. Sits behind every page.
+ */
+---
+
+<canvas
+  data-sky
+  class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-lvh w-full"
+  aria-hidden="true"></canvas>
+
+<script>
+  type Star = { x: number; y: number; size: number; alpha: number; colour: string };
+  type Field = {
+    canvas: HTMLCanvasElement;
+    ctx: CanvasRenderingContext2D;
+    ratio: number;
+    stars: Star[];
+  };
+
+  let fields: Field[] = [];
+
+  function makeField(canvas: HTMLCanvasElement): Field[] {
+    const ctx = canvas.getContext('2d');
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    if (!ctx || !width || !height) return [];
+
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+
+    const dark = document.documentElement.classList.contains('dark');
+    // Seeded, so the sky is the same on every page and visit.
+    let seed = 1977;
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    // Star colours follow temperature: blue-white, white, yellow, orange.
+    const colours = dark
+      ? ['#aac4ff', '#ffffff', '#ffffff', '#fff1c9', '#ffc28a']
+      : ['#1648c8', '#2b3766'];
+
+    const stars = Array.from({ length: Math.round((width * height) / 3500) }, () => {
+      const x = random() * width;
+      const y = random() * height;
+      // Keep stars faint behind the text column so they never look like punctuation.
+      const quiet = Math.abs(x - width / 2) < 540 ? 0.45 : 1;
+      const magnitude = random() ** 6 * quiet;
+      return {
+        x,
+        y,
+        size: 0.4 + magnitude * 1.3,
+        alpha: (dark ? 0.28 : 0.12) + magnitude * (dark ? 0.7 : 0.3),
+        colour: colours[Math.floor(random() * colours.length)]!,
+      };
+    });
+    return [{ canvas, ctx, ratio, stars }];
+  }
+
+  // The lens: where it is, where it is heading, and how strong it is (0 to 1).
+  const lens = { x: 0, y: 0, toX: 0, toY: 0, pull: 0, toPull: 0 };
+  const RADIUS = 34; // px, the ring a star straight behind the lens is bent into
+  const REACH = 240; // px, stars further away stay put
+
+  function paint({ canvas, ctx, ratio, stars }: Field) {
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const box = lens.pull ? canvas.getBoundingClientRect() : { left: 0, top: 0 };
+    for (const star of stars) {
+      let { x, y, alpha } = star;
+      if (lens.pull) {
+        const dx = x + box.left - lens.x;
+        const dy = y + box.top - lens.y;
+        const d = Math.hypot(dx, dy) || 1;
+        if (d < REACH) {
+          // Point-lens equation: the image of a star at d appears at (d + sqrt(d² + 4R²)) / 2.
+          const bent = (d + Math.sqrt(d * d + 4 * RADIUS * RADIUS)) / 2;
+          const near = (1 - d / REACH) * lens.pull;
+          x += (dx / d) * (bent - d) * near;
+          y += (dy / d) * (bent - d) * near;
+          alpha = Math.min(1, alpha * (1 + near));
+        }
+      }
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = star.colour;
+      ctx.beginPath();
+      ctx.arc(x, y, star.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  const drawAll = () => {
+    fields = [...document.querySelectorAll<HTMLCanvasElement>('canvas[data-sky]')].flatMap(
+      makeField,
+    );
+    fields.forEach(paint);
+  };
+
+  let frame = 0;
+  // Runs only while the lens is moving, then stops.
+  function step() {
+    lens.x += (lens.toX - lens.x) * 0.14;
+    lens.y += (lens.toY - lens.y) * 0.14;
+    lens.pull += (lens.toPull - lens.pull) * 0.08;
+    const settled =
+      Math.hypot(lens.toX - lens.x, lens.toY - lens.y) < 0.2 &&
+      Math.abs(lens.toPull - lens.pull) < 0.005;
+    if (settled) lens.pull = lens.toPull;
+    fields.forEach(paint);
+    frame = settled ? 0 : requestAnimationFrame(step);
+  }
+  const wake = () => (frame ||= requestAnimationFrame(step));
+
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  window.addEventListener(
+    'pointermove',
+    (event) => {
+      if (event.pointerType === 'touch' || still.matches) return;
+      lens.toX = event.clientX;
+      lens.toY = event.clientY;
+      // Appear where the pointer is instead of flying in from its last place.
+      if (lens.pull < 0.01) [lens.x, lens.y] = [event.clientX, event.clientY];
+      lens.toPull = 1;
+      wake();
+    },
+    { passive: true },
+  );
+  const release = () => {
+    if (!lens.pull && !lens.toPull) return;
+    lens.toPull = 0;
+    wake();
+  };
+  document.documentElement.addEventListener('pointerleave', release);
+  still.addEventListener('change', release);
+
+  let wasDark = document.documentElement.classList.contains('dark');
+  new MutationObserver(() => {
+    const dark = document.documentElement.classList.contains('dark');
+    if (dark === wasDark) return;
+    wasDark = dark;
+    drawAll();
+  }).observe(document.documentElement, { attributeFilter: ['class'] });
+
+  drawAll();
+  let resizeTimer: ReturnType<typeof setTimeout>;
+  let lastWidth = window.innerWidth;
+  window.addEventListener(
+    'resize',
+    () => {
+      // Phones fire resize when the address bar hides; only width changes matter.
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(drawAll, 150);
+    },
+    { passive: true },
+  );
+  document.addEventListener('astro:after-swap', drawAll);
+</script>

@@ -1,11 +1,31 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
 
 const recipes = await getCollection('recipes', ({ data }) => !data.draft);
 const boardGames = await getCollection('boardGames', ({ data }) => !data.draft);
 const wines = await getCollection('wines', ({ data }) => !data.draft);
+
+const hobbies = [
+  {
+    href: '/hobbies/food',
+    title: 'Recipes',
+    text: 'What I cook at home.',
+    count: recipes.length,
+  },
+  {
+    href: '/hobbies/board-games',
+    title: 'Board games',
+    text: 'With player counts and how long each one takes.',
+    count: boardGames.length,
+  },
+  {
+    href: '/hobbies/wine',
+    title: 'Wine',
+    text: "Tasting notes on bottles I've tried.",
+    count: wines.length,
+  },
+];
 ---
 
 <BaseLayout
@@ -13,84 +33,30 @@ const wines = await getCollection('wines', ({ data }) => !data.draft);
   description="A few things I enjoy away from the keyboard: recipes, board games, and wine."
 >
   <section class="mx-auto max-w-5xl px-6 pt-16 pb-24 sm:pt-24">
-    <p class="text-ink-soft mb-6 font-mono text-xs tracking-[0.2em] uppercase">
-      A little off the clock
+    <h1 class="font-display text-ink max-w-3xl text-3xl leading-[1.15] font-medium sm:text-5xl">
+      Away from the keyboard
+    </h1>
+    <p class="text-ink-soft mt-4 max-w-xl text-lg">
+      Recipes, board games and wine: what I get up to when I'm not coding.
     </p>
 
-    <div class="grid gap-10 md:grid-cols-[1fr_16rem] md:items-end">
-      <h1 class="font-display text-ink max-w-3xl text-5xl leading-[1.05] font-medium sm:text-7xl">
-        Good food, good games, good company.
-      </h1>
-      <p class="text-ink-soft max-w-sm leading-relaxed">
-        A few things I enjoy away from the keyboard: recipes worth making again, board games worth
-        bringing to the table, and wine worth remembering.
-      </p>
-    </div>
-
-    <div class="mt-16">
-      <SectionHeading eyebrow="Things I enjoy" count={3} />
-
-      <div class="grid gap-4 md:grid-cols-3">
-        <a
-          href="/hobbies/food"
-          class="group border-line hover:border-signal bg-surface flex min-h-64 flex-col border p-6 transition-colors"
-        >
-          <span class="text-signal font-mono text-xs">01 / COOKING</span>
-          <span
-            class="font-display text-ink group-hover:text-signal mt-10 text-3xl transition-colors"
+    <div class="border-line mt-12 border-t">
+      {
+        hobbies.map(({ href, title, text, count }) => (
+          <a
+            href={href}
+            class="row group border-line grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 border-b py-7 transition-colors"
           >
-            Recipes
-          </span>
-          <span class="text-ink-soft mt-3 leading-relaxed">
-            A growing collection of dishes, notes, and things I want to make again.
-          </span>
-          <span class="text-signal mt-auto pt-8 font-mono text-xs">
-            Browse {recipes.length}
-            {recipes.length === 1 ? ' recipe' : ' recipes'}
-            <span aria-hidden="true">→</span>
-          </span>
-        </a>
-
-        <a
-          href="/hobbies/board-games"
-          class="group border-line hover:border-signal bg-surface flex min-h-64 flex-col border p-6 transition-colors"
-        >
-          <span class="text-signal font-mono text-xs">02 / GAME NIGHT</span>
-          <span
-            class="font-display text-ink group-hover:text-signal mt-10 text-3xl transition-colors"
-          >
-            Board games
-          </span>
-          <p class="text-ink-soft mt-3 leading-relaxed">
-            Clever turns, friendly competition, and the games that bring everyone to the table.
-          </p>
-          <span class="text-signal mt-auto pt-8 font-mono text-xs">
-            Browse {boardGames.length}
-            {boardGames.length === 1 ? ' game' : ' games'}
-            <span aria-hidden="true">→</span>
-          </span>
-        </a>
-
-        <a
-          href="/hobbies/wine"
-          class="group border-line hover:border-signal bg-surface flex min-h-64 flex-col border p-6 transition-colors"
-        >
-          <span class="text-signal font-mono text-xs">03 / TASTING NOTES</span>
-          <span
-            class="font-display text-ink group-hover:text-signal mt-10 text-3xl transition-colors"
-          >
-            Wine
-          </span>
-          <p class="text-ink-soft mt-3 leading-relaxed">
-            Bottles to remember, flavors to explore, and the occasional pairing worth repeating.
-          </p>
-          <span class="text-signal mt-auto pt-8 font-mono text-xs">
-            Browse {wines.length}
-            {wines.length === 1 ? ' wine' : ' wines'}
-            <span aria-hidden="true">→</span>
-          </span>
-        </a>
-      </div>
+            <div>
+              <h2 class="font-display text-ink group-hover:text-signal text-lg font-medium transition-colors sm:text-2xl">
+                {title}
+              </h2>
+              <span class="text-ink-soft mt-2 block">{text}</span>
+            </div>
+            <span class="text-ink-soft text-sm">{count}</span>
+          </a>
+        ))
+      }
     </div>
   </section>
 </BaseLayout>

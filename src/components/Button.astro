@@ -1,18 +1,17 @@
 ---
 interface Props {
   href?: string;
-  variant?: 'solid' | 'ghost' | 'accent';
+  variant?: 'solid' | 'ghost';
   class?: string;
 }
 
 const { href, variant = 'solid', class: className } = Astro.props;
 
 const base =
-  'inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors';
+  'inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition duration-200 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100';
 const variants = {
   solid: 'bg-ink text-paper hover:bg-signal',
   ghost: 'border border-line text-ink hover:border-signal hover:text-signal',
-  accent: 'border-2 border-signal bg-surface text-ink hover:border-ink hover:bg-ink hover:text-paper',
 };
 
 const classes = [base, variants[variant], className].filter(Boolean).join(' ');

@@ -3,6 +3,7 @@ import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import { SITE } from '@/site.config';
 import '@/styles/global.css';
+import Sky from '@/components/Sky.astro';
 import BaseHead from '@/components/BaseHead.astro';
 
 interface Props {
@@ -20,6 +21,7 @@ const { title, description = SITE.description, image = '/og-image.png' } = Astro
     <BaseHead title={title} description={description} image={image} />
   </head>
   <body id="top" class="bg-paper text-ink">
+    <Sky />
     <Header />
     <main class="site-main">
       <slot />
@@ -105,7 +107,7 @@ const { title, description = SITE.description, image = '/og-image.png' } = Astro
   function revealPassedTargets() {
     if (revealFrame) return;
     revealFrame = window.requestAnimationFrame(() => {
-      document.querySelectorAll<HTMLElement>('.site-main [data-reveal], .site-main [data-rule]').forEach((target) => {
+      document.querySelectorAll<HTMLElement>('.site-main [data-reveal]').forEach((target) => {
         if (target.getBoundingClientRect().top < window.innerHeight * 1.1) {
           target.classList.add('is-visible');
         }
@@ -130,7 +132,7 @@ const { title, description = SITE.description, image = '/og-image.png' } = Astro
       });
     });
 
-    const targets = main.querySelectorAll<HTMLElement>('[data-reveal], [data-rule]');
+    const targets = main.querySelectorAll<HTMLElement>('[data-reveal]');
     document.documentElement.classList.add('motion-ready');
     pageRevealObserver?.disconnect();
 
@@ -149,6 +151,20 @@ const { title, description = SITE.description, image = '/og-image.png' } = Astro
     targets.forEach((target) => pageRevealObserver?.observe(target));
     revealPassedTargets();
   }
+
+  // Tell the row under the pointer where to put its light (see .row in global.css).
+  document.addEventListener(
+    'pointermove',
+    (event) => {
+      if (event.pointerType === 'touch' || !(event.target instanceof Element)) return;
+      const row = event.target.closest<HTMLElement>('.row');
+      if (!row) return;
+      const box = row.getBoundingClientRect();
+      row.style.setProperty('--mx', `${event.clientX - box.left}px`);
+      row.style.setProperty('--my', `${event.clientY - box.top}px`);
+    },
+    { passive: true }
+  );
 
   window.addEventListener('scroll', revealPassedTargets, { passive: true });
   window.addEventListener('resize', revealPassedTargets, { passive: true });

@@ -61,7 +61,6 @@ const socialImage = new URL(image || '/og-image.png', Astro.site);
 {/* Fonts API (Astro 5.x+)*/}
 <Font cssVariable="--ff-display" preload />
 <Font cssVariable="--ff-body" preload />
-<Font cssVariable="--ff-mono" />
 
 {/* Theme Toggle Script */}
 <script is:inline>
@@ -71,13 +70,13 @@ const socialImage = new URL(image || '/og-image.png', Astro.site);
     (function () {
     const stored = localStorage.getItem('theme');
     const theme =
-        stored ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        stored ?? 'dark';
     document.documentElement.classList.toggle('dark', theme === 'dark');
     })();
     document.addEventListener('astro:after-swap', () => {
         document.documentElement.classList.remove('theme-switching');
         const stored = localStorage.getItem('theme');
-        const theme = stored ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const theme = stored ?? 'dark';
         document.documentElement.classList.toggle('dark', theme === 'dark');
     });
 </script>
