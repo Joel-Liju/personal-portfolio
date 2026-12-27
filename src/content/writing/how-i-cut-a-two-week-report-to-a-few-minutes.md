@@ -15,7 +15,7 @@ When I was a Programmer Analyst at Niagara College, I built reporting for four d
 
 The report covered the benefits each person was receiving. Someone pulled the data from the database and built several Excel reports from it. They compared those reports against each other to make sure the numbers were right, then stitched them together into the final one.
 
-That took nearly two weeks.
+That took nearly two weeks each time, and the report ran twice a year.
 
 ## Tracing the old process
 

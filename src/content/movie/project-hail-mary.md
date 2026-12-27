@@ -11,6 +11,7 @@ genres:
   - Comedy
   - Drama
 duration: 156 min
+rating: 9
 url: https://www.imdb.com/title/tt12042730/
 draft: false
 ---
