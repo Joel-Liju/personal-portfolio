@@ -1,5 +1,6 @@
 ---
 title: "Butter Chicken"
+category: "Curries and biriyani"
 summary: "Yogurt-marinated chicken simmers in a mellow tomato, cream, and garam masala sauce for a comforting curry made to spoon over basmati rice."
 date: 2026-10-26
 prepTime: "10 minutes"

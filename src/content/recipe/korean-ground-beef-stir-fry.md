@@ -1,5 +1,6 @@
 ---
 title: "Korean Ground Beef Stir Fry"
+category: "Mains"
 summary: "Ground beef and broccoli get tossed in a sweet-savory soy, sesame, and garlic sauce for a quick skillet meal over rice or noodles."
 date: 2026-10-26
 prepTime: "10 minutes"

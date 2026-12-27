@@ -1,5 +1,6 @@
 ---
-title: "Creamy Garlic Chicken Parmesan Spanish with Rice"
+title: "Creamy Garlic Parmesan Chicken with Spinach Rice"
+category: "Mains"
 summary: "Seared chicken is served over garlic-Parmesan cream rice folded with spinach for an easy, hearty one-skillet dinner."
 date: 2026-10-26
 prepTime: "10 minutes"

@@ -1,8 +1,14 @@
 ---
 import ThemeToggle from '@/components/ThemeToggle.astro';
 import { SITE, NAV_LINKS } from '@/site.config';
+import { getPublishedPosts } from '@/utils/writing';
 
 const currentPath = Astro.url.pathname;
+// Writing joins the nav, after Work, once a post is published.
+const hasWriting = (await getPublishedPosts()).length > 0;
+const navLinks = NAV_LINKS.flatMap((link) =>
+  hasWriting && link.href === '/work' ? [link, { label: 'Writing', href: '/writing' }] : [link],
+);
 ---
 
 <header data-site-header class="site-header border-line bg-paper/90 sticky top-0 z-40 border-b backdrop-blur">
@@ -28,7 +34,7 @@ const currentPath = Astro.url.pathname;
 
     <nav id="primary-navigation" class="primary-navigation flex items-center gap-5" aria-label="Primary">
       {
-        NAV_LINKS.map((link) => {
+        navLinks.map((link) => {
           const isActive = currentPath === link.href || currentPath.startsWith(`${link.href}/`);
           return (
             <a

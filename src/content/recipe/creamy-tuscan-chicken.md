@@ -1,5 +1,6 @@
 ---
 title: "Creamy Tuscan Chicken"
+category: "Mains"
 summary: "Golden chicken simmers with cherry tomatoes, spinach, herbs, and a creamy Parmesan sauce for a one-pan Tuscan-inspired dinner."
 date: 2026-10-26
 prepTime: "15 minutes"

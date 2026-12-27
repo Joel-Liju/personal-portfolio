@@ -1,5 +1,6 @@
 ---
 title: "Egg Roast (Naadan)"
+category: "Curries and biriyani"
 summary: "Boiled eggs simmer with softened onions, mustard, fennel, and warm spices in this comforting Kerala-style Naadan egg roast."
 date: 2026-10-26
 prepTime: "5 minutes"

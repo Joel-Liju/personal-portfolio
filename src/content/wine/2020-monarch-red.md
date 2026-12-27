@@ -1,11 +1,16 @@
 ---
 title: "2020 Monarch Red"
-summary: "off-dry · plum · red-berry-aromas"
+summary: "An off-dry red blend from Pelee Island, with plum and red berry aromas."
+colour: "Red"
+sweetness: "Off-dry"
+tasting:
+  - "Plum"
+  - "Red berries"
 date: "2026-05-30"
 producer: "Pelee Island"
 url: "https://www.peleeisland.com/product/monarch-red-vqa/"
 varietal: "Chambourcin, Lemberger, Zweigelt"
-region: "Niagara"
+region: "Pelee Island"
 vintage: 2020
 rating: 4
 tags:

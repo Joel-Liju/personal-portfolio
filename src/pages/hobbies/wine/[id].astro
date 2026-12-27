@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { ArrowLeft } from '@lucide/astro';
 import { formatDate } from '@/utils/formatDate';
+import { wineFacts } from '@/utils/labels';
 
 export async function getStaticPaths() {
   const wines = await getCollection('wines', ({ data }) => !data.draft);
@@ -17,7 +18,7 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, summary, date, producer, varietal, region, vintage, rating, tags, url } = entry.data;
+const { title, summary, date, producer, varietal, region, vintage, rating, url } = entry.data;
 const { Content, headings } = await render(entry);
 ---
 
@@ -38,14 +39,22 @@ const { Content, headings } = await render(entry);
         <dt class="text-ink-soft text-sm">Producer</dt>
         <dd class="text-ink mt-0.5">{producer}</dd>
       </div>
-      <div>
-        <dt class="text-ink-soft text-sm">Varietal</dt>
-        <dd class="text-ink mt-0.5">{varietal}</dd>
-      </div>
+      {varietal && (
+        <div>
+          <dt class="text-ink-soft text-sm">Varietal</dt>
+          <dd class="text-ink mt-0.5">{varietal}</dd>
+        </div>
+      )}
       <div>
         <dt class="text-ink-soft text-sm">Region</dt>
         <dd class="text-ink mt-0.5">{region}</dd>
       </div>
+      {wineFacts(entry.data).map(([label, value]) => (
+        <div>
+          <dt class="text-ink-soft text-sm">{label}</dt>
+          <dd class="text-ink mt-0.5">{value}</dd>
+        </div>
+      ))}
       {vintage && (
         <div>
           <dt class="text-ink-soft text-sm">Vintage</dt>
@@ -63,16 +72,6 @@ const { Content, headings } = await render(entry);
         <dd class="text-ink mt-0.5">{formatDate(date)}</dd>
       </div>
     </dl>
-
-    {tags.length > 0 && (
-      <ul class="mt-4 flex flex-wrap gap-2" aria-label="Wine tags">
-        {tags.map((tag) => (
-          <li class="border-line text-ink-soft rounded-full border bg-surface/70 px-3 py-1 text-xs">
-            {tag}
-          </li>
-        ))}
-      </ul>
-    )}
 
     {headings.length > 0 && (
       <nav class="mt-8" aria-label="Page sections">

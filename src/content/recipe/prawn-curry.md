@@ -1,5 +1,6 @@
 ---
 title: "Prawn Curry"
+category: "Curries and biriyani"
 summary: "Prawns simmer in a South Indian-style tomato and onion masala with green chilies, curry leaves, coriander, and coconut."
 date: 2026-10-26
 prepTime: "40 minutes"

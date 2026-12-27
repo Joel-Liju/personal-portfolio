@@ -1,5 +1,6 @@
 ---
 title: "Cajun Shrimp"
+category: "Mains"
 summary: "Paprika, garlic, and cayenne season tender shrimp for a quick Cajun-inspired main with easy-to-adjust heat."
 date: 2026-10-26
 prepTime: "5 minutes"

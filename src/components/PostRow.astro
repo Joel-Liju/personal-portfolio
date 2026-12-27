@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import EntryRow from '@/components/EntryRow.astro';
+import { formatDate } from '@/utils/formatDate';
+
+interface Props {
+  entry: CollectionEntry<'writing'>;
+  as?: 'h2' | 'h3';
+}
+
+const { entry, as } = Astro.props;
+const { title, description, date, draft } = entry.data;
+---
+
+<EntryRow
+  href={`/writing/${entry.id}`}
+  title={title}
+  summary={description}
+  meta={[...(draft ? ['Draft'] : []), formatDate(date, 'medium')]}
+  as={as}
+/>

@@ -2,7 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { ArrowLeft } from '@lucide/astro';
-import { formatDate } from '@/utils/formatDate';
+import { playersLabel } from '@/utils/labels';
 
 export async function getStaticPaths() {
   const games = await getCollection('boardGames', ({ data }) => !data.draft);
@@ -17,7 +17,7 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, summary, date, minPlayers, maxPlayers, playTime, complexity, tags, url } =
+const { title, summary, date, minPlayers, maxPlayers, playTime, complexity, status, whyILikeIt, tags, url } =
   entry.data;
 const { Content, headings } = await render(entry);
 ---
@@ -37,19 +37,29 @@ const { Content, headings } = await render(entry);
     <dl class="border-line mt-8 flex flex-wrap gap-x-10 gap-y-4 border-y py-5">
       <div>
         <dt class="text-ink-soft text-sm">Players</dt>
-        <dd class="text-ink mt-0.5">{minPlayers}–{maxPlayers}</dd>
+        <dd class="text-ink mt-0.5">{playersLabel(minPlayers, maxPlayers)}</dd>
       </div>
+      {playTime && (
+        <div>
+          <dt class="text-ink-soft text-sm">Play time</dt>
+          <dd class="text-ink mt-0.5">{playTime}</dd>
+        </div>
+      )}
+      {complexity && (
+        <div>
+          <dt class="text-ink-soft text-sm">Complexity</dt>
+          <dd class="text-ink mt-0.5">{complexity}</dd>
+        </div>
+      )}
+      {status && (
+        <div>
+          <dt class="text-ink-soft text-sm">Status</dt>
+          <dd class="text-ink mt-0.5">{status}</dd>
+        </div>
+      )}
       <div>
-        <dt class="text-ink-soft text-sm">Play time</dt>
-        <dd class="text-ink mt-0.5">{playTime}</dd>
-      </div>
-      <div>
-        <dt class="text-ink-soft text-sm">Complexity</dt>
-        <dd class="text-ink mt-0.5">{complexity}</dd>
-      </div>
-      <div>
-        <dt class="text-ink-soft text-sm">Added</dt>
-        <dd class="text-ink mt-0.5">{formatDate(date)}</dd>
+        <dt class="text-ink-soft text-sm">Released</dt>
+        <dd class="text-ink mt-0.5">{date.getUTCFullYear()}</dd>
       </div>
     </dl>
 
@@ -78,6 +88,13 @@ const { Content, headings } = await render(entry);
           ))}
         </ul>
       </nav>
+    )}
+
+    {whyILikeIt && (
+      <p class="text-ink mt-10 max-w-3xl text-lg leading-relaxed">
+        <span class="text-ink-soft block text-sm">Why I like it</span>
+        {whyILikeIt}
+      </p>
     )}
 
     <div class="prose prose-sm sm:prose-base mt-10 max-w-3xl">

@@ -1,5 +1,6 @@
 ---
-title: "Philly cheese steak sandwich"
+title: "Philly Cheesesteak Sandwich"
+category: "Burgers and sandwiches"
 summary: "Thin-sliced steak, peppers, and onions fill a toasted roll with garlicky mayonnaise and melted cheese for a hearty Philly-style sandwich."
 date: 2026-10-26
 prepTime: "10 minutes"

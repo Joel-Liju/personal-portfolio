@@ -5,6 +5,10 @@ summary: A short impression of this bottle (160 characters max).
 date: 2026-01-01
 producer: Producer name
 varietal: Grape or blend
+colour: Red # Red, White or Rosé
+sweetness: Dry # Dry, Off-dry, Semi-sweet or Sweet
+tasting: # Flavours and aromas you noticed
+  - Plum
 region: Wine region
 vintage: 2020
 rating: 4

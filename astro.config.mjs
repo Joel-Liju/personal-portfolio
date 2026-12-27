@@ -15,6 +15,14 @@ export default defineConfig({
   // Prefetches internal links on hover/viewport entry for near-instant navigation.
   prefetch: true,
 
+  // Both colour sets are written as CSS variables; global.css picks one per theme.
+  markdown: {
+    shikiConfig: {
+      themes: { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' },
+      defaultColor: false,
+    },
+  },
+
   vite: {
     plugins: [tailwindcss()],
   },

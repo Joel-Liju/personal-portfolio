@@ -1,6 +1,8 @@
 ---
 title: "2020 Sextant Cabernet Sauvignon"
-summary: "off-dry"
+summary: "An off-dry California Cabernet Sauvignon that tasted very good with blue cheese."
+colour: "Red"
+sweetness: "Off-dry"
 date: "2026-05-30"
 producer: "Sextant"
 url: "https://www.wine.com/product/sextant-cabernet-sauvignon-2020/987881"

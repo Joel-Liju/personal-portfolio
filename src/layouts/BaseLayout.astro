@@ -11,15 +11,17 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
+  /** Set on posts, for article social tags. */
+  article?: { date: Date; updated?: Date; tags: string[] };
 }
 
-const { title, description = SITE.description, image = '/og-image.png' } = Astro.props;
+const { title, description = SITE.description, image = '/og-image.png', article } = Astro.props;
 ---
 
 <!doctype html>
 <html lang={SITE.locale}>
   <head>
-    <BaseHead title={title} description={description} image={image} />
+    <BaseHead title={title} description={description} image={image} article={article} />
   </head>
   <body id="top" class="bg-paper text-ink">
     <Sky />

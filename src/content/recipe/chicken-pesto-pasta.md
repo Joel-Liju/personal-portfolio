@@ -1,5 +1,6 @@
 ---
 title: "Chicken Pesto Pasta"
+category: "Pasta"
 summary: "Juicy chicken and pasta are tossed with basil pesto, garlic, and fresh basil for a bright, satisfying weeknight dinner."
 date: 2026-10-26
 prepTime: "5 minutes"

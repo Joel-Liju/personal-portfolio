@@ -1,5 +1,6 @@
 ---
 title: "Creamy Garlic Chicken Over Rice"
+category: "Mains"
 summary: "Chicken, rice, garlic, cream, and Parmesan simmer together in one pan for a savory, comforting dinner with minimal cleanup."
 date: 2026-10-26
 prepTime: "5 minutes"

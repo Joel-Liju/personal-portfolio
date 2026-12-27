@@ -1,5 +1,6 @@
 ---
 title: "Spicy Vodka Pasta"
+category: "Pasta"
 summary: "Rigatoni meets a creamy tomato-vodka sauce with gochujang, Fresno chilies, crisp guanciale, and pecorino for a spicy, savory twist."
 date: 2026-10-26
 prepTime: "15 minutes"

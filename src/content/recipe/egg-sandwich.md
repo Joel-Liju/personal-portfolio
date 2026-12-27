@@ -1,5 +1,6 @@
 ---
-title: "Egg sandwich"
+title: "Egg Sandwich"
+category: "Burgers and sandwiches"
 summary: "Soft-boiled eggs become a creamy, peppery filling with mayonnaise, Dijon, and chives for a simple, satisfying sandwich."
 date: 2026-10-26
 prepTime: "10 minutes"

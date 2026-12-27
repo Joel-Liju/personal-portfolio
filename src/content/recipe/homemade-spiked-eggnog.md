@@ -1,5 +1,6 @@
 ---
 title: "Homemade Spiked Eggnog"
+category: "Baking, dips and drinks"
 summary: "A rich homemade eggnog blends eggs, sugar, half-and-half, and cream with a splash of spirits for a festive, warmly spiced drink."
 date: 2026-10-26
 prepTime: "5 minutes"

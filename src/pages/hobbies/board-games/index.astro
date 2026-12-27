@@ -2,16 +2,25 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { ArrowLeft } from '@lucide/astro';
+import EntryRow from '@/components/EntryRow.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
+import { GAME_STATUSES } from '@/content.config';
+import { countLabel, playersLabel } from '@/utils/labels';
 
 const games = (await getCollection('boardGames', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+  (a, b) => a.data.title.localeCompare(b.data.title),
 );
+
+const headings = { Owned: 'On my shelf', Played: 'Played', 'Want to play': 'Want to play' };
+const shelves = GAME_STATUSES.map((status) => ({
+  heading: headings[status],
+  games: games.filter((game) => game.data.status === status),
+})).filter((shelf) => shelf.games.length > 0);
 ---
 
 <BaseLayout
   title="Board games"
-  description="Board games I enjoy, with player counts, play times, and notes."
+  description="Board games I own, have played or want to play, with player counts and notes."
 >
   <section class="mx-auto max-w-5xl px-6 pt-16 pb-24 sm:pt-24">
     <a href="/hobbies" class="text-ink-soft hover:text-signal text-sm transition-colors">
@@ -20,33 +29,31 @@ const games = (await getCollection('boardGames', ({ data }) => !data.draft)).sor
 
     <h1 class="font-display text-ink mt-6 text-4xl font-medium sm:text-5xl">Board games</h1>
     <p class="text-ink-soft mt-4 max-w-xl leading-relaxed">
-      Games I play, with player counts and how long they take.
+      Games I own, games I've played, and games I'd like to play.
     </p>
 
-    <div class="mt-12">
-      <SectionHeading eyebrow="Game shelf" count={games.length} />
+    <div class="mt-12 space-y-16">
       {
-        games.length > 0 ? (
-          <div>
-            {games.map((game) => (
-              <a
-                href={`/hobbies/board-games/${game.id}`}
-                class="row group border-line grid grid-cols-[1fr_auto] items-center gap-4 border-b py-5 transition-colors sm:gap-6"
-              >
-                <span class="min-w-0">
-                  <span class="font-display text-ink group-hover:text-signal block text-lg transition-colors">
-                    {game.data.title}
-                  </span>
-                  <span class="text-ink-soft mt-1 block text-sm">{game.data.summary}</span>
-                </span>
-                <span class="flex items-center gap-4">
-                  <span class="text-ink-soft hidden text-xs sm:block">
-                    {game.data.minPlayers}–{game.data.maxPlayers} players · {game.data.playTime}
-                  </span>
-                </span>
-              </a>
-            ))}
-          </div>
+        shelves.length > 0 ? (
+          shelves.map((shelf) => (
+            <div>
+              <SectionHeading
+                eyebrow={shelf.heading}
+                countText={countLabel(shelf.games.length, 'game')}
+              />
+              {shelf.games.map((game) => (
+                <EntryRow
+                  href={`/hobbies/board-games/${game.id}`}
+                  title={game.data.title}
+                  summary={game.data.whyILikeIt ?? game.data.summary}
+                  meta={[
+                    playersLabel(game.data.minPlayers, game.data.maxPlayers),
+                    ...(game.data.playTime ? [game.data.playTime] : []),
+                  ]}
+                />
+              ))}
+            </div>
+          ))
         ) : (
           <p class="text-ink-soft py-6 leading-relaxed">
             No games added yet. Start your shelf with the

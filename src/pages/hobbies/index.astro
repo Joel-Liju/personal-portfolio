@@ -1,43 +1,51 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { countLabel } from '@/utils/labels';
 
 const recipes = await getCollection('recipes', ({ data }) => !data.draft);
 const boardGames = await getCollection('boardGames', ({ data }) => !data.draft);
 const wines = await getCollection('wines', ({ data }) => !data.draft);
+const movies = await getCollection('movies', ({ data }) => !data.draft);
 
 const hobbies = [
   {
     href: '/hobbies/food',
     title: 'Recipes',
-    text: 'What I cook at home.',
-    count: recipes.length,
+    text: 'Dishes I cook at home, with ingredients, steps and my own notes.',
+    count: countLabel(recipes.length, 'recipe'),
   },
   {
     href: '/hobbies/board-games',
     title: 'Board games',
-    text: 'With player counts and how long each one takes.',
-    count: boardGames.length,
+    text: 'Games I own, have played or want to play, with player counts and notes.',
+    count: countLabel(boardGames.length, 'game'),
   },
   {
     href: '/hobbies/wine',
     title: 'Wine',
-    text: "Tasting notes on bottles I've tried.",
-    count: wines.length,
+    text: "Bottles I've tried, with how each one tastes and my rating.",
+    count: countLabel(wines.length, 'wine'),
+  },
+  {
+    href: '/hobbies/movies',
+    title: 'Movies',
+    text: "Movies I've watched, with my thoughts on some, and ones I still want to see.",
+    count: countLabel(movies.length, 'movie'),
   },
 ];
 ---
 
 <BaseLayout
   title="Hobbies"
-  description="A few things I enjoy away from the keyboard: recipes, board games, and wine."
+  description="A few things I enjoy away from the keyboard: recipes, board games, wine, and movies."
 >
   <section class="mx-auto max-w-5xl px-6 pt-16 pb-24 sm:pt-24">
     <h1 class="font-display text-ink max-w-3xl text-3xl leading-[1.15] font-medium sm:text-5xl">
       Away from the keyboard
     </h1>
     <p class="text-ink-soft mt-4 max-w-xl text-lg">
-      Recipes, board games and wine: what I get up to when I'm not coding.
+      Recipes, board games, wine and movies: what I get up to when I'm not coding.
     </p>
 
     <div class="border-line mt-12 border-t">
@@ -51,9 +59,9 @@ const hobbies = [
               <h2 class="font-display text-ink group-hover:text-signal text-lg font-medium transition-colors sm:text-2xl">
                 {title}
               </h2>
-              <span class="text-ink-soft mt-2 block">{text}</span>
+              <p class="text-ink-soft mt-2">{text}</p>
             </div>
-            <span class="text-ink-soft text-sm">{count}</span>
+            <p class="text-ink-soft text-sm">{count}</p>
           </a>
         ))
       }

@@ -3,18 +3,21 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/Button.astro';
 import WorkRow from '@/components/WorkRow.astro';
+import PostRow from '@/components/PostRow.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import StatusPill from '../components/StatusPill.astro';
 import TiltPortrait from '@/components/TiltPortrait.astro';
 import BlackHole from '@/components/BlackHole.astro';
 
 import { SITE } from '@/site.config';
+import { getPublishedPosts } from '@/utils/writing';
 
 const allWork = await getCollection('work', ({ data }) => !data.draft);
 const sorted = [...allWork].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const featured = sorted.filter((entry) => entry.data.featured);
 const rest = sorted.filter((entry) => !entry.data.featured);
 const selected = [...featured, ...rest].slice(0, 5);
+const latestPosts = (await getPublishedPosts()).slice(0, 3);
 ---
 
 <BaseLayout title={SITE.name}>
@@ -67,6 +70,28 @@ const selected = [...featured, ...rest].slice(0, 5);
         )
       }
     </section>
+
+    {
+      latestPosts.length > 0 && (
+        <section id="writing" class="mx-auto max-w-5xl px-6 pb-20">
+          <div data-reveal>
+            <SectionHeading eyebrow="Latest writing" />
+          </div>
+          <div>
+            {latestPosts.map((entry, index) => (
+              <div data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+                <PostRow entry={entry} />
+              </div>
+            ))}
+          </div>
+          <div data-reveal class="mt-6">
+            <a href="/writing" class="text-signal ink-link">
+              All writing
+            </a>
+          </div>
+        </section>
+      )
+    }
 
     <section id="about" class="mx-auto grid max-w-5xl items-center gap-10 px-6 pt-8 pb-20 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-16">
       <TiltPortrait class="mx-auto w-full max-w-[15rem]">

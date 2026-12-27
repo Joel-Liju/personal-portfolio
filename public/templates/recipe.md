@@ -1,5 +1,6 @@
 # Copy this file to src/content/recipe/your-recipe-id.md, then fill in your details.
 title: Recipe name
+category: Mains # Mains, Curries and biriyani, Pasta, Burgers and sandwiches, Breakfast, or "Baking, dips and drinks"
 summary: A short description of the dish (160 characters max).
 date: 2026-01-01
 prepTime: 15 minutes

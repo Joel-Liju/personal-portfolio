@@ -5,6 +5,11 @@ summary: It is a very sweet, peachy, with a note  of apple. It is lighter and sw
 date: 2026-04-20
 producer: Ravine
 varietal: Riesling
+colour: White
+sweetness: Sweet
+tasting:
+  - Peach
+  - Golden apple
 region: Niagara
 vintage: 2024
 rating: 3

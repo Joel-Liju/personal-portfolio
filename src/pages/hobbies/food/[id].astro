@@ -2,7 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { ArrowLeft } from '@lucide/astro';
-import { formatDate } from '@/utils/formatDate';
+import { tagLabel } from '@/utils/labels';
 
 export async function getStaticPaths() {
   const entries = await getCollection('recipes', ({ data }) => !data.draft);
@@ -17,9 +17,10 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, summary, date, description, prepTime, cookTime, servings, rating, url } = entry.data;
+const { title, summary, category, description, prepTime, cookTime, servings, rating, url } = entry.data;
 const { Content, headings } = await render(entry);
-const formattedDate = formatDate(date);
+// Every entry is a recipe, so that tag says nothing here.
+const recipeTags = [...new Set(description.map(tagLabel))].filter((tag) => tag !== 'Recipe');
 ---
 
 <BaseLayout title={title} description={summary}>
@@ -38,6 +39,10 @@ const formattedDate = formatDate(date);
 
     <dl class="border-line mt-8 flex flex-wrap gap-x-10 gap-y-4 border-y py-5">
       <div>
+        <dt class="text-ink-soft text-sm">Category</dt>
+        <dd class="text-ink mt-0.5">{category}</dd>
+      </div>
+      <div>
         <dt class="text-ink-soft text-sm">Prep</dt>
         <dd class="text-ink mt-0.5">{prepTime}</dd>
       </div>
@@ -49,10 +54,6 @@ const formattedDate = formatDate(date);
         <dt class="text-ink-soft text-sm">Serves</dt>
         <dd class="text-ink mt-0.5">{servings}</dd>
       </div>
-      <div>
-        <dt class="text-ink-soft text-sm">Added</dt>
-        <dd class="text-ink mt-0.5">{formattedDate}</dd>
-      </div>
       {typeof rating === 'number' && (
         <div>
           <dt class="text-ink-soft text-sm">Rating</dt>
@@ -61,11 +62,11 @@ const formattedDate = formatDate(date);
       )}
     </dl>
 
-    {description.length > 0 && (
+    {recipeTags.length > 0 && (
       <ul class="mt-4 flex flex-wrap gap-2" aria-label="Recipe tags">
-        {description.map((desc) => (
+        {recipeTags.map((tag) => (
           <li class="border-line text-ink-soft rounded-full border bg-surface/70 px-3 py-1 text-xs">
-            {desc}
+            {tag}
           </li>
         ))}
       </ul>

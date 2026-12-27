@@ -2,11 +2,16 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { ArrowLeft } from '@lucide/astro';
+import EntryRow from '@/components/EntryRow.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
-import { formatDate } from '@/utils/formatDate';
+import { RECIPE_CATEGORIES } from '@/content.config';
+import { countLabel } from '@/utils/labels';
 
 const allRecipes = (await getCollection('recipes', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+  (a, b) => a.data.title.localeCompare(b.data.title),
+);
+const categories = RECIPE_CATEGORIES.filter((category) =>
+  allRecipes.some((entry) => entry.data.category === category),
 );
 ---
 
@@ -22,29 +27,84 @@ const allRecipes = (await getCollection('recipes', ({ data }) => !data.draft)).s
     </p>
 
     <div class="mt-12">
-      <SectionHeading eyebrow="All recipes" count={allRecipes.length} />
-      <div>
+      <SectionHeading
+        eyebrow="All recipes"
+        countText={countLabel(allRecipes.length, 'recipe')}
+      />
+      {/* Hidden until the script below runs, so without JavaScript every recipe simply shows. */}
+      <div
+        id="recipe-filter"
+        class="mb-4 flex flex-wrap gap-2 [&[hidden]]:hidden"
+        role="group"
+        aria-label="Filter recipes by category"
+        hidden
+      >
+        {
+          ['All', ...categories].map((category, index) => (
+            <button
+              type="button"
+              data-filter={index === 0 ? '' : category}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+              class="border-line text-ink-soft hover:border-signal hover:text-signal aria-pressed:border-signal aria-pressed:text-signal inline-flex cursor-pointer rounded-full border px-3 py-2 text-sm transition-colors"
+            >
+              {category}
+            </button>
+          ))
+        }
+      </div>
+      <p id="recipe-filter-status" class="sr-only" role="status"></p>
+      <div id="recipe-list">
         {
           allRecipes.map((entry) => (
-            <a
-              href={`/hobbies/food/${entry.id}`}
-              class="row group border-line grid grid-cols-[1fr_auto] items-center gap-4 border-b py-5 transition-colors sm:gap-6"
-            >
-              <span class="min-w-0">
-                <span class="font-display text-ink group-hover:text-signal block text-lg transition-colors">
-                  {entry.data.title}
-                </span>
-                <span class="text-ink-soft mt-1 block text-sm">{entry.data.summary}</span>
-              </span>
-              <span class="flex items-center gap-4">
-                <span class="text-ink-soft hidden text-xs sm:block">
-                  {formatDate(entry.data.date, 'compact')}
-                </span>
-              </span>
-            </a>
+            <div data-category={entry.data.category}>
+              <EntryRow
+                href={`/hobbies/food/${entry.id}`}
+                title={entry.data.title}
+                summary={entry.data.summary}
+                meta={[entry.data.category]}
+              />
+            </div>
           ))
         }
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  function initRecipeFilter() {
+    const filter = document.querySelector<HTMLElement>('#recipe-filter');
+    const status = document.querySelector<HTMLElement>('#recipe-filter-status');
+    const count = document.querySelector<HTMLElement>('[data-count]');
+    if (!filter || !status || !count || filter.dataset.bound) return;
+    filter.dataset.bound = 'true';
+    filter.hidden = false;
+
+    const buttons = filter.querySelectorAll<HTMLButtonElement>('button');
+    const recipes = document.querySelectorAll<HTMLElement>('#recipe-list [data-category]');
+
+    filter.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button');
+      if (!button) return;
+      const category = button.dataset.filter;
+      let shown = 0;
+      recipes.forEach((recipe) => {
+        recipe.hidden = Boolean(category) && recipe.dataset.category !== category;
+        if (recipe.hidden) return;
+        shown += 1;
+        // Rows below the fold haven't had their scroll-in reveal yet, so show them now.
+        recipe.closest('[data-reveal]')?.classList.add('is-visible');
+        recipe
+          .querySelectorAll('[data-reveal]')
+          .forEach((element) => element.classList.add('is-visible'));
+      });
+      buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+      const label = `${shown} ${shown === 1 ? 'recipe' : 'recipes'}`;
+      count.textContent = label;
+      status.textContent = `Showing ${label}`;
+    });
+  }
+
+  initRecipeFilter();
+  document.addEventListener('astro:page-load', initRecipeFilter);
+</script>

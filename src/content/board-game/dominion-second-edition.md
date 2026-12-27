@@ -6,6 +6,8 @@ minPlayers: 2
 maxPlayers: 4
 playTime: 30 minutes
 complexity: Medium Light
+status: Owned
+whyILikeIt: "It is one of the most dynamic games I've played: the base game is OK, but the expansions change it so much, and in a good way, that it is infinitely playable."
 tags:
   - deck-building
   - hand-management

@@ -1,5 +1,6 @@
 ---
 title: "Homemade Chilli"
+category: "Mains"
 summary: "Ground beef, kidney beans, and tomatoes simmer into a hearty, warming stovetop chili made for an easy, filling meal."
 date: 2026-10-26
 prepTime: "10 minutes"
