@@ -53,6 +53,14 @@
   --font-body: var(--ff-body);
 }
 
+/* Zen Dots comes in one weight, so never let the browser fake a bolder one.
+   The extra spacing keeps its wide T from touching the letter before it. */
+.font-display,
+.prose :where(h2, h3, h4) {
+  font-synthesis-weight: none;
+  letter-spacing: 0.015em;
+}
+
 @layer base {
   * {
     border-color: var(--line);
@@ -67,7 +75,6 @@
 
   h1,
   h2 {
-    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
@@ -150,7 +157,7 @@
 }
 .prose :where(h2, h3, h4) {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
 }
 .ink-link,
 .ink-link-rest,
