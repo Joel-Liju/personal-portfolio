@@ -1,0 +1,28 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  summary: string;
+  /** Short facts: beside the title on wide screens, under the summary on phones. */
+  meta?: string[];
+  as?: 'h2' | 'h3';
+}
+
+const { href, title, summary, meta = [], as: Tag = 'h3' } = Astro.props;
+---
+
+<a
+  href={href}
+  class="row group border-line grid items-center gap-x-8 gap-y-2 border-b py-5 transition-colors sm:grid-cols-[minmax(0,1fr)_auto]"
+>
+  <div class="min-w-0">
+    <Tag
+      class="font-display text-ink group-hover:text-signal group-focus-visible:text-signal text-lg leading-snug transition-colors"
+    >
+      {title}
+    </Tag>
+    <p class="text-ink-soft mt-1 text-sm">{summary}</p>
+    <slot />
+  </div>
+  {meta.length > 0 && <p class="text-ink-soft text-sm sm:text-right">{meta.join(' · ')}</p>}
+</a>

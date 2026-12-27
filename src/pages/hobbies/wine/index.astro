@@ -2,7 +2,9 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { ArrowLeft } from '@lucide/astro';
+import EntryRow from '@/components/EntryRow.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
+import { countLabel, wineFacts } from '@/utils/labels';
 import { formatDate } from '@/utils/formatDate';
 
 const wines = (await getCollection('wines', ({ data }) => !data.draft)).sort(
@@ -22,27 +24,25 @@ const wines = (await getCollection('wines', ({ data }) => !data.draft)).sort(
     </p>
 
     <div class="mt-12">
-      <SectionHeading eyebrow="Tasting notes" count={wines.length} />
+      <SectionHeading eyebrow="Tasting notes" countText={countLabel(wines.length, 'wine')} />
       {
         wines.length > 0 ? (
           <div>
             {wines.map((wine) => (
-              <a
+              <EntryRow
                 href={`/hobbies/wine/${wine.id}`}
-                class="row group border-line grid grid-cols-[1fr_auto] items-center gap-4 border-b py-5 transition-colors sm:gap-6"
+                title={wine.data.title}
+                summary={wine.data.summary}
+                meta={[wine.data.region, formatDate(wine.data.date, 'compact')]}
               >
-                <span class="min-w-0">
-                  <span class="font-display text-ink group-hover:text-signal block text-lg transition-colors">
-                    {wine.data.title}
-                  </span>
-                  <span class="text-ink-soft mt-1 block text-sm">{wine.data.summary}</span>
-                </span>
-                <span class="flex items-center gap-4">
-                  <span class="text-ink-soft hidden text-xs sm:block">
-                    {wine.data.region} · {formatDate(wine.data.date, 'compact')}
-                  </span>
-                </span>
-              </a>
+                <p class="text-ink-soft mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                  {wineFacts(wine.data).map(([label, value]) => (
+                    <span>
+                      {label}: <span class="text-ink">{value}</span>
+                    </span>
+                  ))}
+                </p>
+              </EntryRow>
             ))}
           </div>
         ) : (

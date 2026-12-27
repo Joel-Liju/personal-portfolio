@@ -1,5 +1,6 @@
 ---
 title: "Spinach Dip"
+category: "Baking, dips and drinks"
 summary: "Chopped spinach, sour cream, and mayonnaise make a creamy cold dip, seasoned with leek soup mix and crunchy water chestnuts."
 date: 2026-10-26
 prepTime: "15 minutes"

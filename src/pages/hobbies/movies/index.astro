@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ArrowLeft } from '@lucide/astro';
+import EntryRow from '@/components/EntryRow.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { MOVIE_STATUSES } from '@/content.config';
+import { countLabel } from '@/utils/labels';
+
+const movies = (await getCollection('movies', ({ data }) => !data.draft)).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title, 'en', { numeric: true }),
+);
+const groups = MOVIE_STATUSES.map((status) => ({
+  status,
+  movies: movies.filter((movie) => movie.data.status === status),
+})).filter((group) => group.movies.length > 0);
+---
+
+<BaseLayout
+  title="Movies"
+  description="Movies I've watched, with my thoughts on some, and ones I still want to see."
+>
+  <section class="mx-auto max-w-5xl px-6 pt-16 pb-24 sm:pt-24">
+    <a href="/hobbies" class="text-ink-soft hover:text-signal text-sm transition-colors">
+      <ArrowLeft
+        aria-hidden="true"
+        size={14}
+        stroke-width={1.75}
+        class="inline-block shrink-0 align-[-0.15em]"
+      /> All hobbies
+    </a>
+
+    <h1 class="font-display text-ink mt-6 text-4xl font-medium sm:text-5xl">Movies</h1>
+    <p class="text-ink-soft mt-4 max-w-xl leading-relaxed">
+      Movies I've watched, and ones I still want to see.
+    </p>
+
+    <div class="mt-12 space-y-16">
+      {
+        groups.map((group) => (
+          <div>
+            <SectionHeading
+              eyebrow={group.status}
+              countText={countLabel(group.movies.length, 'movie')}
+            />
+            {group.movies.map((movie) => (
+              <EntryRow
+                href={`/hobbies/movies/${movie.id}`}
+                title={movie.data.title}
+                summary={movie.data.summary}
+                meta={[
+                  String(movie.data.year),
+                  ...movie.data.genres.slice(0, 1),
+                  ...(movie.data.rating === undefined ? [] : [`${movie.data.rating}/10`]),
+                ]}
+              />
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

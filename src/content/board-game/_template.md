@@ -2,11 +2,13 @@
 # Copy this file to src/content/board-game/your-game-id.md, then fill in your details.
 title: Game title
 summary: A short description of the game (160 characters max).
-date: 2026-01-01
+date: 2026-01-01 # Release date; only the year is shown.
 minPlayers: 2
 maxPlayers: 4
 playTime: 45 minutes
 complexity: Medium
+status: Owned # Owned, Played or Want to play
+whyILikeIt: One sentence on why you like it. # Optional
 tags:
   - strategy
 url: https://boardgamegeek.com/

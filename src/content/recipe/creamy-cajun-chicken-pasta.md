@@ -1,5 +1,6 @@
 ---
 title: "Creamy Cajun Chicken Pasta"
+category: "Pasta"
 summary: "Chicken and linguine are coated in a creamy Cajun-seasoned sauce for a comforting pasta dinner with a customizable kick."
 date: 2026-10-26
 prepTime: "10 minutes"

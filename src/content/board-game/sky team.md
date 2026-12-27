@@ -7,6 +7,8 @@ minPlayers: 2
 maxPlayers: 2
 playTime: 20 minutes
 complexity: Medium
+status: Owned
+whyILikeIt: "It is one of the most intense multiplayer games I've come across: you have to say a lot without saying a single word, and finding creative ways to do that is funny."
 tags:
     - cooperative
     - dice-rolling

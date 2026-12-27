@@ -1,5 +1,6 @@
 ---
-title: "Chocolate Chip Cookie"
+title: "Chocolate Chip Cookies"
+category: "Baking, dips and drinks"
 summary: "Buttery chocolate chip cookies combine brown and white sugar, vanilla, and semisweet chocolate, with optional walnuts for extra crunch."
 date: 2026-10-26
 prepTime: "20 minutes"

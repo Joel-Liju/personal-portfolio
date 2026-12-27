@@ -1,5 +1,6 @@
 ---
 title: "Sticky Honey Pork"
+category: "Mains"
 summary: "Quick-seared strips of pork get coated in a sticky honey, soy, garlic, and sesame glaze with a gentle kick of red pepper."
 date: 2026-10-26
 prepTime: "10 minutes"

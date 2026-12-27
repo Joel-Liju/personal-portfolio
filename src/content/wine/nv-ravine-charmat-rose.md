@@ -1,17 +1,22 @@
 ---
 title: "NV Ravine Charmat Rosé"
-summary: "dry · crab-apple · grapefruit · cherry"
+summary: "A dry sparkling rosé from Ravine: carbonated grapefruit with a scent of cough syrup."
+colour: "Rosé"
+sweetness: "Dry"
+tasting:
+  - "Crab apple"
+  - "Grapefruit"
+  - "Cherry"
 date: "2026-04-21"
 producer: "Ravine"
 url: "https://ravinevineyard.com/collections/rose-wines"
-varietal: "Rosé"
 region: "Niagara"
 rating: 3.8
 tags:
   - "rosé"
-draft: true
+draft: false
 ---
 
 ## Notes
-Ally Carbonated grapefruit
-Joel carbonated grapefruit with a scent of cough syrup
+
+Carbonated grapefruit with a scent of cough syrup

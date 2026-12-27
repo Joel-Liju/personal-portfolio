@@ -1,5 +1,6 @@
 ---
 title: "Crispy Chicken Shawarma"
+category: "Burgers and sandwiches"
 summary: "Broiled chicken thighs get crisp, spiced edges before being rolled in pita with toum, pickles, red sauce, and pomegranate molasses."
 date: 2026-10-26
 prepTime: "15 minutes"

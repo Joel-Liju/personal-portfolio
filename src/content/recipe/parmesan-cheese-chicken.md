@@ -1,5 +1,6 @@
 ---
-title: "Parmesan cheese chicken"
+title: "Parmesan Chicken"
+category: "Mains"
 summary: "Chicken breasts get a savory panko and Parmesan coating for a crisp, golden main that pairs easily with a weeknight side."
 date: 2026-10-26
 prepTime: "25 minutes"

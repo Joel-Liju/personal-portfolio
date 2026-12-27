@@ -1,5 +1,6 @@
 ---
-title: "Cajun chicken dairy free"
+title: "Dairy-Free Cajun Chicken Pasta"
+category: "Pasta"
 summary: "A one-pan Cajun pasta with chicken, smoky sausage, fire-roasted tomatoes, and coconut cream for a hearty dairy-free dinner with a kick."
 date: 2026-10-26
 prepTime: "10 minutes"

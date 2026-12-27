@@ -1,5 +1,6 @@
 ---
 title: "Biriyani"
+category: "Curries and biriyani"
 summary: "Fragrant chicken biryani layers marinated chicken with spiced basmati rice, saffron milk, and aromatics, then steams until tender and beautifully perfumed."
 date: 2026-10-26
 prepTime: "1 hour 15 minutes"

@@ -1,5 +1,6 @@
 ---
-title: "Grilled Pineapple Kabobs"
+title: "Grilled Chicken and Pineapple Kabobs"
+category: "Mains"
 summary: "Grilled chicken, pineapple, and red onion soak up a cilantro-lime marinade sweetened with honey and warmed with fresh ginger."
 date: 2026-10-26
 prepTime: "10 minutes (plus 1 hour marinating time)"

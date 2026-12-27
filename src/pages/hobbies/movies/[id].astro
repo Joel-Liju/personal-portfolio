@@ -1,0 +1,106 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ArrowLeft } from '@lucide/astro';
+
+export async function getStaticPaths() {
+  const movies = await getCollection('movies', ({ data }) => !data.draft);
+  return movies.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'movies'>;
+}
+
+const { entry } = Astro.props;
+const { title, summary, year, status, directors, genres, duration, rating, spoilers, url } =
+  entry.data;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={title} description={summary}>
+  <article class="mx-auto max-w-5xl px-6 pt-16 pb-24 sm:pt-24">
+    <a href="/hobbies/movies" class="text-ink-soft hover:text-signal text-sm transition-colors">
+      <ArrowLeft
+        aria-hidden="true"
+        size={14}
+        stroke-width={1.75}
+        class="inline-block shrink-0 align-[-0.15em]"
+      /> All movies
+    </a>
+
+    <h1 class="font-display text-ink mt-6 max-w-2xl text-4xl font-medium sm:text-5xl">{title}</h1>
+    <p class="text-ink-soft mt-4 max-w-2xl leading-relaxed">{summary}</p>
+
+    <dl class="border-line mt-8 flex flex-wrap gap-x-10 gap-y-4 border-y py-5">
+      <div>
+        <dt class="text-ink-soft text-sm">Status</dt>
+        <dd class="text-ink mt-0.5">{status}</dd>
+      </div>
+      {
+        typeof rating === 'number' && (
+          <div>
+            <dt class="text-ink-soft text-sm">My rating</dt>
+            <dd class="text-ink mt-0.5">{rating}/10</dd>
+          </div>
+        )
+      }
+      <div>
+        <dt class="text-ink-soft text-sm">Released</dt>
+        <dd class="text-ink mt-0.5">{year}</dd>
+      </div>
+      {
+        directors.length > 0 && (
+          <div>
+            <dt class="text-ink-soft text-sm">Directed by</dt>
+            <dd class="text-ink mt-0.5">{directors.join(', ')}</dd>
+          </div>
+        )
+      }
+      {
+        duration && (
+          <div>
+            <dt class="text-ink-soft text-sm">Length</dt>
+            <dd class="text-ink mt-0.5">{duration}</dd>
+          </div>
+        )
+      }
+      {
+        genres.length > 0 && (
+          <div>
+            <dt class="text-ink-soft text-sm">Genre</dt>
+            <dd class="text-ink mt-0.5">{genres.join(', ')}</dd>
+          </div>
+        )
+      }
+    </dl>
+
+    {
+      spoilers && (
+        <p class="text-ink mt-8 text-sm">
+          Spoiler warning: my thoughts give away parts of the story.
+        </p>
+      )
+    }
+
+    <div class="prose prose-sm sm:prose-base mt-10 max-w-3xl">
+      <Content />
+    </div>
+
+    {
+      url && (
+        <a
+          href={url}
+          target="_blank"
+          rel="noreferrer"
+          class="text-signal mt-10 inline-flex text-sm hover:underline"
+        >
+          View on IMDb in a new tab
+        </a>
+      )
+    }
+  </article>
+</BaseLayout>

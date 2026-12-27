@@ -1,5 +1,6 @@
 ---
 title: "Fisherman's Soup"
+category: "Mains"
 summary: "Tilapia and shrimp simmer with tomatoes, peppers, carrots, herbs, and capers in a bright, hearty seafood soup."
 date: 2026-10-26
 prepTime: "15 minutes"

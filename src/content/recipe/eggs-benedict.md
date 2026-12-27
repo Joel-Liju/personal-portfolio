@@ -1,5 +1,6 @@
 ---
 title: "Eggs Benedict"
+category: "Breakfast"
 summary: "Toasted English muffins, Canadian bacon, and poached eggs come together under a buttery, lemony hollandaise for a classic brunch."
 date: 2026-10-26
 prepTime: "20 minutes"

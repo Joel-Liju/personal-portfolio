@@ -2,11 +2,13 @@
 interface Props {
   eyebrow: string;
   count?: number;
+  /** Replaces "29 in total", for example "29 recipes". */
+  countText?: string;
   /** Use h1 when this heading titles the page. */
   as?: 'h1' | 'h2';
 }
 
-const { eyebrow, count, as: Tag = 'h2' } = Astro.props;
+const { eyebrow, count, countText, as: Tag = 'h2' } = Astro.props;
 ---
 
 <div class="mb-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -16,5 +18,11 @@ const { eyebrow, count, as: Tag = 'h2' } = Astro.props;
       Tag === 'h1' ? 'text-3xl sm:text-4xl' : 'text-xl sm:text-2xl',
     ]}>{eyebrow}</Tag
   >
-  {typeof count === 'number' && <span class="text-ink-soft text-sm">{count} in total</span>}
+  {
+    (countText || typeof count === 'number') && (
+      <span class="text-ink-soft text-sm" data-count>
+        {countText ?? `${count} in total`}
+      </span>
+    )
+  }
 </div>

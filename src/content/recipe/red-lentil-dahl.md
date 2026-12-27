@@ -1,5 +1,6 @@
 ---
 title: "Red Lentil Dahl"
+category: "Curries and biriyani"
 summary: "Red lentils simmer with onion, garlic, ginger, and warming spices into a naturally hearty, comforting plant-based dahl."
 date: 2026-10-26
 prepTime: "5 minutes"

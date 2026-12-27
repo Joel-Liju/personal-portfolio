@@ -1,5 +1,6 @@
 ---
 title: Banana Bread
+category: "Baking, dips and drinks"
 summary: A buttery banana loaf made with plenty of overripe bananas, with an appealing golden-brown finish and easy chocolate-chip or nut variations.
 date: 2026-05-01
 prepTime: 15 minutes

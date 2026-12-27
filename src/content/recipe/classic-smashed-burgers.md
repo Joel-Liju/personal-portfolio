@@ -1,5 +1,6 @@
 ---
 title: "Classic Smashed Burgers"
+category: "Burgers and sandwiches"
 summary: "Smash 80/20 chuck patties on a hot skillet for crisp, lacy edges, then stack with American cheese on toasted buns."
 date: 2026-10-26
 prepTime: "10 minutes"

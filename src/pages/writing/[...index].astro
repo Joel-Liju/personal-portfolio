@@ -1,0 +1,40 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostRow from '@/components/PostRow.astro';
+import { getPublishedPosts, getVisiblePosts } from '@/utils/writing';
+
+// A rest route, so that /writing is only built once there is a post to list.
+export async function getStaticPaths() {
+  const posts = await getVisiblePosts();
+  return posts.length > 0 ? [{ params: { index: undefined } }] : [];
+}
+
+const posts = await getVisiblePosts();
+const hasFeed = (await getPublishedPosts()).length > 0;
+---
+
+<BaseLayout
+  title="Writing"
+  description="Notes by Joel Liju Jacob on backend work and turning slow, manual processes into reliable software."
+>
+  <section class="mx-auto max-w-5xl px-6 pt-16 pb-24 sm:pt-24">
+    <h1 class="font-display text-ink text-3xl font-medium sm:text-4xl">Writing</h1>
+    <p class="text-ink-soft mt-4 max-w-xl leading-relaxed">
+      Notes on backend work and turning slow, manual processes into reliable software.
+    </p>
+
+    <div class="border-line mt-12 border-t">
+      {posts.map((entry) => <PostRow entry={entry} as="h2" />)}
+    </div>
+
+    {
+      hasFeed && (
+        <p class="mt-8">
+          <a href="/rss.xml" class="text-signal ink-link">
+            Subscribe by RSS
+          </a>
+        </p>
+      )
+    }
+  </section>
+</BaseLayout>

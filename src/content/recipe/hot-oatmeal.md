@@ -1,5 +1,6 @@
 ---
 title: "Hot Oatmeal"
+category: "Breakfast"
 summary: "A simple bowl of rolled oats simmers with water or milk until soft, ready for fruit, cream, or other favorite toppings."
 date: 2026-10-26
 prepTime: "10 minutes"
