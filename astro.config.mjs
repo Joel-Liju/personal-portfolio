@@ -26,14 +26,14 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Unbounded',
+      name: 'Zen Dots',
       cssVariable: '--ff-display',
-      weights: ['400', '500'],
+      weights: ['400'],
       subsets: ['latin'],
     },
     {
       provider: fontProviders.google(),
-      name: 'Figtree',
+      name: 'Exo 2',
       cssVariable: '--ff-body',
       weights: ['400', '500', '600'],
       subsets: ['latin'],

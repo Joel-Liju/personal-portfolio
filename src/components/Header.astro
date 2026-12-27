@@ -1,5 +1,6 @@
 ---
 import ThemeToggle from '@/components/ThemeToggle.astro';
+import Logo from '@/components/Logo.astro';
 import { SITE, NAV_LINKS } from '@/site.config';
 
 const currentPath = Astro.url.pathname;
@@ -7,8 +8,8 @@ const currentPath = Astro.url.pathname;
 
 <header data-site-header class="site-header border-line bg-paper/90 sticky top-0 z-40 border-b backdrop-blur">
   <div class="header-inner mx-auto flex max-w-5xl items-center justify-between gap-x-4 px-6 py-4">
-    <a href="/" class="font-display text-ink ink-link text-sm font-medium sm:text-base">
-      {SITE.name}
+    <a href="/" class="text-ink max-w-[calc(100%-3.5rem)] shrink-0" aria-label={SITE.name}>
+      <Logo class="block h-auto w-52 max-w-full sm:w-60" />
     </a>
 
     <button
